@@ -1,0 +1,13 @@
+{
+  "name": "synthetic-100",
+  "triples": 3944,
+  "assets": 50,
+  "missions": 50,
+  "units": 100,
+  "views": 200,
+  "entries": 100,
+  "claims": 18,
+  "source_hashes": {},
+  "graph_sha256": "a5509511d9aac0a9d78755795b91e872133477daaf914631bb7dafe03c02ac6a",
+  "json_sha256": "4f991d3f3f4f80f047a4ab776a12478b11e22f498229fe437c918193786ee130"
+}

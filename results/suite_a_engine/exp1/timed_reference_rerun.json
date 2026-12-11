@@ -1,0 +1,137 @@
+{
+  "working_directory": "<REPO_ROOT>/work_suite_a/timed-reference-ms8v8a0y/engine",
+  "archive_sha256": "0301a345ef6f3a2bf0d7469e72d36c8a0bd1310778e349895848fc8c8e58aff1",
+  "historical_input_only": [
+    "exp4_scalability.json",
+    "exp4_summary.csv",
+    "exp5_incremental.json",
+    "exp5_summary.csv"
+  ],
+  "stages": [
+    {
+      "phase": "compile",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "g++",
+        "-O3",
+        "-std=c++20",
+        "src/pace_cpp.cpp",
+        "-o",
+        "pace_cpp",
+        "-ljson-c",
+        "-lcrypto"
+      ],
+      "exit": 0,
+      "wall_s": 14.057059152,
+      "peak_rss_MiB": 627.75390625,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "ecosystem",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "<WORKSTATION_PATH>",
+        "src/verify_suites.py",
+        "1"
+      ],
+      "exit": 0,
+      "wall_s": 44.591311546,
+      "peak_rss_MiB": 220.53125,
+      "stdout": "DAGM2007 6900 18\nBSData 394 18\nMPDD 1346 18\nVisA-Unified 10821 18\nAeBAD 2160 18\nLSWD 3999 18\nSODM 3650 18\nVisA-Publisher 10821 18\nInspecSafe-V1 3234 20\n",
+      "stderr": ""
+    },
+    {
+      "phase": "controlled",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "<WORKSTATION_PATH>",
+        "src/verify_suites.py",
+        "3"
+      ],
+      "exit": 0,
+      "wall_s": 3.8477347140000004,
+      "peak_rss_MiB": 44.2578125,
+      "stdout": "case release_unit_disjoint\ncase physical_crosswalk_disjoint\ncase runtime_declared_rgb\ncase declared_rgb\ncase context_explicitly_allowed\ncase unrelated_attribute_added\ncase zero_join_exact_fact\ncase paired_headers_present\ncase paired_payload_validated\ncase single_modality_positive_in_union_inventory\ncase optional_modality_does_not_block_rgb\ncase allowed_source_alias\ncase same_unit_crosses_split\ncase same_view_two_units\ncase different_ids_same_physical_group\ncase empty_inventory\ncase required_attribute_missing\ncase crosswalk_one_unit_two_groups\ncase manifest_exposes_level\ncase runtime_exposes_undeclared_alias\ncase alias_name_admitted_but_source_forbidden\ncase bag_size_name_admitted_but_source_forbidden\ncase lineage_cycle\ncase complete_inventory_unpaired_anomaly\ncase single_modality_zero_hidden_by_union_count\ncase negative_join_count\ncase duplicate_join_record\ncase payload_corrupt\ncase payload_not_synchronized\ncase duplicate_payload_record\ncase revision_mismatch\ncase snapshot_hash_mismatch\ncase payload_hash_mismatch\ncase incomplete_inventory\ncase missing_snapshot_hash\ncase missing_evidence_hash\ncase physical_crosswalk_missing\ncase physical_crosswalk_incomplete\ncase wrong_crosswalk_scope\ncase trace_absent\ncase trace_partial\ncase trace_loader_hash_absent\ncase unknown_input_source\ncase incomplete_zero_join\ncase partially_unknown_join\ncase wrong_modality_scope\ncase union_count_not_all_modalities\ncase single_modality_missing_from_union_count\ncase payload_evidence_missing\ncase payload_validity_unknown\ncase unit_ba_equal_unit_mass\ncase unit_ba_frame_weight_mismatch\ncase frame_ba_is_allowed_when_declared\ncase frame_ba_inverse_weights_mismatch\ncase unit_balanced_frame_is_separate_estimand\ncase missing_prediction\ncase duplicate_prediction\ncase missing_weight\ncase negative_weight\ncase partial_target_view_mapping\ncase wrong_label_within_unit\ncase missing_class_BA_undefined\ncase within_unit_prediction_not_constant\ncase wrong_metric\ncase weights_digest_mismatch\ncase scoring_wrong_evidence_scope\ncase scoring_cannot_relabel_claim_as_physical\ncase scoring_cannot_relabel_task_as_physical\ncase unit_decision_cannot_use_view_none\ncase majority_requires_explicit_tie_rule\ncase partial_global_positive_target_coverage\ncase independent_full_inventory_requirement\ncase missing_explicit_target_not_dropped\ncase partial_zero_is_not_negative_evidence\ncase local_complete_zero_is_counterexample\ncase known_zero_precedes_other_unknown\ncase partial_crosswalk_observed_counterexample\ncase partial_crosswalk_no_counterexample_unknown\ncase majority_m2_tie0\ncase majority_m2_tie1\ncase majority_m3_tie0\ncase majority_m3_tie1\ncase majority_m4_tie0\ncase majority_m4_tie1\ncase majority_m5_tie0\ncase majority_m5_tie1\ncase majority_m7_tie0\ncase majority_m7_tie1\ncase majority_m11_tie0\ncase majority_m11_tie1\ncase inversion_model_0\ncase inversion_model_1\ncase drift_0\ncase drift_1\ncase drift_2\ncase drift_3\ncase drift_4\ncase drift_5\ncase drift_6\ncase drift_7\ncase drift_8\ncase drift_9\ncase drift_10\ncase drift_11\ncase origin_dag_0\ncase origin_dag_1\ncase origin_dag_2\ncase origin_dag_3\ncase origin_dag_4\ncase origin_dag_5\ncase origin_dag_6\ncase origin_dag_7\ncase origin_dag_8\ncase origin_dag_9\ncase origin_dag_10\ncase origin_dag_11\ncase crosswalk_0\ncase crosswalk_1\ncase crosswalk_2\ncase crosswalk_3\ncase crosswalk_4\ncase crosswalk_5\ncase crosswalk_6\ncase crosswalk_7\ncase crosswalk_8\ncase crosswalk_9\ncase crosswalk_10\ncase crosswalk_11\ncase class_support_0\ncase class_support_1\ncase class_support_2\ncase class_support_3\ncase class_support_4\ncase class_support_5\ncase class_support_6\ncase class_support_7\ncase delta_0\ncase delta_1\ncase delta_2\ncase delta_3\ncase delta_4\ncase delta_5\ncase delta_6\ncase delta_7\ncase bound_report_0\ncase bound_report_1\ncase bound_report_2\ncase bound_report_3\ncase bound_report_4\ncase bound_report_5\ncase bound_report_6\ncase bound_report_7\ncase acquisition_0\ncase acquisition_1\ncase acquisition_2\ncase acquisition_3\ncase acquisition_4\ncase acquisition_5\ncase acquisition_6\ncase acquisition_7\nbad []\nlegacy/new 78 82\n",
+      "stderr": ""
+    },
+    {
+      "phase": "controlled_interop",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "<WORKSTATION_PATH>",
+        "src/shacl_interop.py"
+      ],
+      "exit": 0,
+      "wall_s": 1.2771079200000002,
+      "peak_rss_MiB": 59.15625,
+      "stdout": "agreements 160 / 160\n",
+      "stderr": ""
+    },
+    {
+      "phase": "replay",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "<WORKSTATION_PATH>",
+        "src/retain_replay.py"
+      ],
+      "exit": 0,
+      "wall_s": 14.342974882,
+      "peak_rss_MiB": 123.515625,
+      "stdout": "replayed 195 bundles; 2204 saved statements\n",
+      "stderr": ""
+    },
+    {
+      "phase": "original_gate",
+      "argv": [
+        "taskset",
+        "-c",
+        "45",
+        "nice",
+        "-n",
+        "10",
+        "<WORKSTATION_PATH>",
+        "src/finalize.py"
+      ],
+      "exit": 0,
+      "wall_s": 3.627978718,
+      "peak_rss_MiB": 50.73046875,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "replicate_byte_identity": {
+    "exp1_ecosystem_audit.json": true,
+    "exp3_ablations_160.json": true,
+    "replay_manifest.json": true,
+    "replay_witnesses.jsonl.gz": true,
+    "shacl_interoperability.json": true,
+    "verification_gate.json": true,
+    "native_binary": true
+  }
+}

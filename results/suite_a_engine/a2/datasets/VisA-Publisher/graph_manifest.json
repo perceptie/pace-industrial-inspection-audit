@@ -1,0 +1,15 @@
+{
+  "name": "VisA-Publisher",
+  "triples": 140765,
+  "assets": 0,
+  "missions": 0,
+  "units": 10821,
+  "views": 10821,
+  "entries": 10821,
+  "claims": 18,
+  "source_hashes": {
+    "inputs/evidence/revision_20261011/external/source/split_csv/1cls.csv": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995"
+  },
+  "graph_sha256": "29b1ab7f566f11b771da439367adaa29924d6520b0c151602dcacba3bb0da36d",
+  "json_sha256": "32d5e5d187117a651b83bd2f67601cdbe8a0bdabedf9bc3999d40f90558b0438"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "InspecSafe-V1",
+  "triples": 65921,
+  "assets": 0,
+  "missions": 0,
+  "units": 3234,
+  "views": 5013,
+  "entries": 3234,
+  "claims": 20,
+  "source_hashes": {
+    "inputs/evidence/revision_20261010/metadata/reconstructed_units.csv": "4c3d84e22e080053c111afeae0a5ea2ee8138e3883d18d2ec58a00127ddb3622",
+    "inputs/evidence/revision_20261010/contract/case_study_input.json": "c8b9043df2a786c89d763699ccd58b3fd9a9b887139c93ce2e743cbdc40c7ee2",
+    "inputs/evidence/revision_20261010/metadata/test_predictions.jsonl": "9f819714ba761cad47a583975c5036ca232e6f6ccfad98dd978bd23bdb3ff855",
+    "inputs/evidence/revision_20261010/metadata/release_unit_availability.jsonl": "821dadd92fd444f37680eecc1bf2ef6dc20fe14e075649b219849095869a2c87",
+    "inputs/evidence/revision_20261011/runtime/repaired_original_task.trace.json": "a9be9c7ba0b14e56f54de685177f922e3c4cc2917ef98e60ef27c385e08055e0"
+  },
+  "graph_sha256": "727296eb5d5d27dd13b9ae7fcdf3240f17246c85a2fd3bf32ebe1c44bc50c898",
+  "json_sha256": "0ddb13814455d636e9d0030962141f285f3e604413604e6b252d22d5a836dcaf"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "AeBAD",
+  "triples": 30334,
+  "assets": 0,
+  "missions": 0,
+  "units": 2160,
+  "views": 2160,
+  "entries": 2160,
+  "claims": 18,
+  "source_hashes": {
+    "inputs/unified_iad_metadata.csv": "2b7a74d45cec8be3e3a0fa56c5a6f7b763361512d644b544870e09b5853495b6"
+  },
+  "graph_sha256": "a0c777e0b613ca0862e31d9cb658fb01d853deff37c5cae87f51b58f096eb0b2",
+  "json_sha256": "b09851ba9e24c7d8ea664af25cdabc9ad220f6d41030d8f2a6eb88e882afbae3"
+}

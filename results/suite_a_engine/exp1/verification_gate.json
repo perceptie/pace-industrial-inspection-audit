@@ -1,0 +1,182 @@
+{
+  "host": "<LINUX_WORKSTATION>",
+  "assertion_failures": 0,
+  "checks": {
+    "input_file_transfers": {
+      "passed": 289,
+      "total": 289
+    },
+    "ecosystem_expected": {
+      "passed": 164,
+      "total": 164
+    },
+    "ecosystem_canonical_verdict_and_scores": {
+      "passed": 164,
+      "total": 164
+    },
+    "controlled_expected": {
+      "passed": 160,
+      "total": 160
+    },
+    "controlled_canonical_verdict_and_scores": {
+      "passed": 160,
+      "total": 160
+    },
+    "score_fixture_theorems": {
+      "passed": 14,
+      "total": 14
+    },
+    "majority_boundary_fixtures": {
+      "passed": 12,
+      "total": 12
+    },
+    "covariance_scale_skew": {
+      "passed": 7,
+      "total": 7
+    },
+    "majority_exhaustive": {
+      "passed": 20,
+      "total": 20
+    },
+    "ranking_inversions": {
+      "passed": 2,
+      "total": 2
+    },
+    "r4_resident_dual_failure": {
+      "passed": 2,
+      "total": 2
+    },
+    "r3_incremental_drift": {
+      "passed": 14,
+      "total": 14
+    },
+    "r2_incremental_closure": {
+      "passed": 4,
+      "total": 4
+    },
+    "r2_additional_boundary_cases": {
+      "passed": 7,
+      "total": 7
+    },
+    "historical_seven_ablation_counts": {
+      "passed": 7,
+      "total": 7
+    },
+    "ecosystem_full_python_sql_contract": {
+      "passed": 164,
+      "total": 164
+    },
+    "controlled_full_python_sql_contract": {
+      "passed": 160,
+      "total": 160
+    },
+    "ecosystem_full_incremental_contract": {
+      "passed": 164,
+      "total": 164
+    },
+    "controlled_full_incremental_contract": {
+      "passed": 160,
+      "total": 160
+    },
+    "ecosystem_original_support": {
+      "passed": 164,
+      "total": 164
+    },
+    "controlled_original_support": {
+      "passed": 160,
+      "total": 160
+    },
+    "semantic_sql_replay_in_suites": {
+      "passed": 324,
+      "total": 324
+    },
+    "round1_adversarial_cases": {
+      "passed": 13,
+      "total": 13
+    },
+    "round2_adversarial_cases": {
+      "passed": 7,
+      "total": 7
+    },
+    "round3_adversarial_cases": {
+      "passed": 5,
+      "total": 5
+    },
+    "round4_adversarial_cases": {
+      "passed": 1,
+      "total": 1
+    },
+    "historical_artifacts_intact": {
+      "passed": 4,
+      "total": 4
+    },
+    "round1_adversarial_identity_and_contract": {
+      "passed": 1,
+      "total": 1
+    },
+    "round2_ledger_identity_and_contract": {
+      "passed": 1,
+      "total": 1
+    },
+    "prior_194_bundle_identities_and_contracts": {
+      "passed": 1,
+      "total": 1
+    },
+    "original_bound_bundle_identities": {
+      "passed": 169,
+      "total": 169
+    },
+    "adversarial_saved_digest_parity": {
+      "passed": 26,
+      "total": 26
+    },
+    "all_saved_sql_executions": {
+      "passed": 195,
+      "total": 195
+    },
+    "all_saved_bundle_tamper_rejections": {
+      "passed": 195,
+      "total": 195
+    },
+    "timing_rows": {
+      "passed": 540,
+      "total": 540
+    },
+    "scale_three_backend_results": {
+      "passed": 135,
+      "total": 135
+    },
+    "stream_canonical_full_vs_delta": {
+      "passed": 420,
+      "total": 420
+    },
+    "stream_cross_language": {
+      "passed": 210,
+      "total": 210
+    },
+    "shacl_interop": {
+      "passed": 160,
+      "total": 160
+    },
+    "sql_witness_replays": {
+      "passed": 195,
+      "total": 195
+    },
+    "tamper_challenges": {
+      "passed": 17,
+      "total": 17
+    },
+    "retained_ledger": {
+      "passed": 1,
+      "total": 1
+    },
+    "cli_deterministic_replay": {
+      "passed": 4,
+      "total": 4
+    },
+    "cli_help_without_pythonpath": {
+      "passed": 2,
+      "total": 2
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "synthetic-2500",
+  "triples": 96224,
+  "assets": 1250,
+  "missions": 1250,
+  "units": 2500,
+  "views": 5000,
+  "entries": 2500,
+  "claims": 18,
+  "source_hashes": {},
+  "graph_sha256": "71a7ee14f924026aa63200fe0d1ba96a9df77afafff8eef90b1e8c0b6745be5f",
+  "json_sha256": "6bcc95573d6139c6329085b386ac0439e2ba648b0174be3332d4cff03fe25ab4"
+}

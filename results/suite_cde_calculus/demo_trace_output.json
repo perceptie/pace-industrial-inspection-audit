@@ -1,0 +1,218 @@
+{
+  "dataset": "InspecSafe",
+  "scope": "S3",
+  "pair": [
+    "MV-AttnMIL-R50 / bag",
+    "ResNet-18-Frozen-LP / frame"
+  ],
+  "metric": "BA",
+  "verify": {
+    "snapshot_sha256": "cff5913811092f9378040f7121a604be1ae72870ececd4860d535c2661348423",
+    "unknown": "NOT_EVALUABLE",
+    "canonical_witness": [
+      "scope.mapping",
+      "coal_conveyor-Level01-SuspendedRail-002243",
+      "[\"physical_site\",\"coal_conveyor-Level01-SuspendedRail-002243\"]"
+    ],
+    "s3_mapping_witness": [
+      "scope.mapping",
+      "coal_conveyor-Level01-SuspendedRail-002243",
+      "[\"physical_site\",\"coal_conveyor-Level01-SuspendedRail-002243\"]"
+    ],
+    "suspects": 383
+  },
+  "quantify": {
+    "outer": [
+      "-2904/60635",
+      "33973/775590"
+    ],
+    "kappa": 3,
+    "lower_at_2": "193/348750",
+    "gap_at_3": "-181/696250",
+    "deleted_at_3": [
+      "coal_conveyor-Level02-SuspendedRail-002314",
+      "coal_conveyor-Level04-SuspendedRail-000016",
+      "coal_conveyor-Level04-SuspendedRail-000034"
+    ]
+  },
+  "repair": {
+    "threshold": "1/1000000000",
+    "unlocked_margin_deficit": "580800012127/12127000000000",
+    "minimum_unit_locks": 113,
+    "locked_ids": [
+      "coal_conveyor-Level04-SuspendedRail-000016",
+      "coal_conveyor-Level04-SuspendedRail-000034",
+      "coal_conveyor-Level04-SuspendedRail-000106",
+      "coal_conveyor-Level04-SuspendedRail-000110",
+      "coal_conveyor-Level04-SuspendedRail-000119",
+      "coal_conveyor-Level04-SuspendedRail-000136",
+      "oil_chemical-Level04-Wheeled-000361",
+      "power-Level04-Wheeled-000480",
+      "tunnel-Level04-SuspendedRail-000523",
+      "metallurgy-Level04-Wheeled-000217",
+      "oil_chemical-Level04-Wheeled-000351",
+      "coal_conveyor-Level02-SuspendedRail-002314",
+      "coal_conveyor-Level01-SuspendedRail-002243",
+      "coal_conveyor-Level01-SuspendedRail-002244",
+      "coal_conveyor-Level01-SuspendedRail-002245",
+      "coal_conveyor-Level01-SuspendedRail-002246",
+      "coal_conveyor-Level01-SuspendedRail-002247",
+      "coal_conveyor-Level01-SuspendedRail-002248",
+      "coal_conveyor-Level01-SuspendedRail-002249",
+      "coal_conveyor-Level01-SuspendedRail-002250",
+      "coal_conveyor-Level01-SuspendedRail-002251",
+      "coal_conveyor-Level01-SuspendedRail-002252",
+      "coal_conveyor-Level01-SuspendedRail-002253",
+      "coal_conveyor-Level01-SuspendedRail-002263",
+      "coal_conveyor-Level01-SuspendedRail-002264",
+      "coal_conveyor-Level01-SuspendedRail-002265",
+      "coal_conveyor-Level01-SuspendedRail-002266",
+      "coal_conveyor-Level01-SuspendedRail-002267",
+      "coal_conveyor-Level01-SuspendedRail-002268",
+      "coal_conveyor-Level01-SuspendedRail-002269",
+      "coal_conveyor-Level01-SuspendedRail-002270",
+      "coal_conveyor-Level01-SuspendedRail-002272",
+      "coal_conveyor-Level01-SuspendedRail-002273",
+      "coal_conveyor-Level01-SuspendedRail-002274",
+      "coal_conveyor-Level01-SuspendedRail-002275",
+      "coal_conveyor-Level01-SuspendedRail-002281",
+      "coal_conveyor-Level01-SuspendedRail-002288",
+      "coal_conveyor-Level01-SuspendedRail-002289",
+      "coal_conveyor-Level01-SuspendedRail-002290",
+      "coal_conveyor-Level01-SuspendedRail-002292",
+      "coal_conveyor-Level02-SuspendedRail-002295",
+      "coal_conveyor-Level02-SuspendedRail-002300",
+      "coal_conveyor-Level02-SuspendedRail-002306",
+      "coal_conveyor-Level02-SuspendedRail-002307",
+      "coal_conveyor-Level02-SuspendedRail-002308",
+      "coal_conveyor-Level02-SuspendedRail-002313",
+      "coal_conveyor-Level02-SuspendedRail-002315",
+      "oil_chemical-Level01-Wheeled-002321",
+      "oil_chemical-Level01-Wheeled-002323",
+      "oil_chemical-Level01-Wheeled-002329",
+      "oil_chemical-Level01-Wheeled-002331",
+      "oil_chemical-Level01-Wheeled-002347",
+      "oil_chemical-Level01-Wheeled-002349",
+      "oil_chemical-Level01-Wheeled-002350",
+      "oil_chemical-Level01-Wheeled-002351",
+      "oil_chemical-Level01-Wheeled-002354",
+      "oil_chemical-Level01-Wheeled-002355",
+      "oil_chemical-Level01-Wheeled-002356",
+      "oil_chemical-Level01-Wheeled-002372",
+      "oil_chemical-Level01-Wheeled-002373",
+      "oil_chemical-Level01-Wheeled-002374",
+      "oil_chemical-Level01-Wheeled-002376",
+      "oil_chemical-Level01-Wheeled-002377",
+      "oil_chemical-Level01-Wheeled-002380",
+      "oil_chemical-Level01-Wheeled-002381",
+      "oil_chemical-Level01-Wheeled-002382",
+      "power-Level01-SuspendedRail-002393",
+      "power-Level02-SuspendedRail-002404",
+      "power-Level02-SuspendedRail-002405",
+      "power-Level02-SuspendedRail-002406",
+      "power-Level02-SuspendedRail-002407",
+      "power-Level02-SuspendedRail-002411",
+      "power-Level02-SuspendedRail-002412",
+      "tunnel-Level01-SuspendedRail-002414",
+      "tunnel-Level01-SuspendedRail-002415",
+      "tunnel-Level01-SuspendedRail-002416",
+      "tunnel-Level01-SuspendedRail-002417",
+      "tunnel-Level01-SuspendedRail-002418",
+      "tunnel-Level01-SuspendedRail-002419",
+      "tunnel-Level01-SuspendedRail-002420",
+      "tunnel-Level01-SuspendedRail-002421",
+      "tunnel-Level01-SuspendedRail-002422",
+      "tunnel-Level01-SuspendedRail-002423",
+      "tunnel-Level01-SuspendedRail-002424",
+      "tunnel-Level01-SuspendedRail-002426",
+      "tunnel-Level01-SuspendedRail-002428",
+      "tunnel-Level01-SuspendedRail-002429",
+      "tunnel-Level01-SuspendedRail-002430",
+      "tunnel-Level01-SuspendedRail-002431",
+      "tunnel-Level01-SuspendedRail-002432",
+      "tunnel-Level01-SuspendedRail-002433",
+      "tunnel-Level01-SuspendedRail-002434",
+      "tunnel-Level01-SuspendedRail-002435",
+      "tunnel-Level01-SuspendedRail-002436",
+      "tunnel-Level01-SuspendedRail-002437",
+      "tunnel-Level01-SuspendedRail-002438",
+      "tunnel-Level01-SuspendedRail-002439",
+      "tunnel-Level01-SuspendedRail-002440",
+      "tunnel-Level01-SuspendedRail-002441",
+      "tunnel-Level01-SuspendedRail-002442",
+      "tunnel-Level01-SuspendedRail-002443",
+      "tunnel-Level01-SuspendedRail-002444",
+      "tunnel-Level01-SuspendedRail-002445",
+      "tunnel-Level01-SuspendedRail-002446",
+      "tunnel-Level01-SuspendedRail-002447",
+      "tunnel-Level01-SuspendedRail-002448",
+      "tunnel-Level01-SuspendedRail-002449",
+      "tunnel-Level01-SuspendedRail-002450",
+      "tunnel-Level01-SuspendedRail-002451",
+      "tunnel-Level01-SuspendedRail-002452",
+      "tunnel-Level01-SuspendedRail-002453",
+      "tunnel-Level01-SuspendedRail-002454",
+      "tunnel-Level01-SuspendedRail-002455"
+    ],
+    "certified_lower": "51/653720",
+    "role": "conditional retention plan; no observations have been committed"
+  },
+  "act": {
+    "policy": "PACE-VoI-Minimax, single unresolved BA pair",
+    "top_unit": "coal_conveyor-Level02-SuspendedRail-002314",
+    "normalized_worst_case_gain": "2559366969/107806655375",
+    "candidate_was_proposed_lock": true,
+    "global_s3_argmax_verified": true,
+    "example_compatible_world_deleted": [
+      "coal_conveyor-Level02-SuspendedRail-002314"
+    ],
+    "example_compatible_world_gap": "953/698750",
+    "revised_conditional_plan_lower": "-2929/1301900",
+    "revised_plan_deficit": "29290013019/13019000000000",
+    "source": "simulated concrete audit response for interface replay",
+    "crosswalk_add": [
+      [
+        "physical_site",
+        "coal_conveyor-Level02-SuspendedRail-002314",
+        "demo-observed-physical-site"
+      ],
+      [
+        "physical_site",
+        "coal_conveyor-Level01-SuspendedRail-002486",
+        "demo-observed-physical-site"
+      ]
+    ],
+    "after_snapshot_sha256": "4a436be87db8ae8f5b2fb899e8d83f570133b2e832de4bdc2a108ded886df80d",
+    "after_verdict": "UNSUPPORTED",
+    "witness": [
+      "split.disjoint",
+      "demo-observed-physical-site",
+      "[\"test\",\"train\"]"
+    ],
+    "before_worlds": "2^383",
+    "after_worlds": "2^382",
+    "outer": [
+      "-2904/60635",
+      "8039/193125"
+    ]
+  },
+  "cross_stage_verification": {
+    "input_sha256": {
+      "inspec.npz": "9b808c791c4a9ce003e786c7310a68721c8156b6fefb7069791c3a7d6b40cf93",
+      "canonical_queries.json": "3a150784c5f53342d66c4626b28c47ff5e0fa8b6f36270fb50b6f293d6d0f7c2",
+      "uniform_0.0_single_1-5-BA.json": "b0df77d9588f9362ea5b218e5a5c97f6ee1ff3647e7dca74a230bc5befd43750",
+      "trajectory_replay.json": "4d3456f44c0fe9be1018807bcfe1db07fb9d42d9b3b12ece9f1c03de8869ced8"
+    },
+    "exact_certified_uniform_repair_cost": 113,
+    "active_engine_pre_observation": [
+      "-2904/60635",
+      "33973/775590"
+    ],
+    "active_engine_post_observation": [
+      "-2904/60635",
+      "8039/193125"
+    ],
+    "replayed_active_trajectories": 5220,
+    "field_response": "simulated"
+  }
+}

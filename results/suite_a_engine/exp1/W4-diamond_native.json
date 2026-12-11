@@ -1,0 +1,14 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "38",
+    "<REPO_ROOT>/work_suite_a/engine/pace_cpp",
+    "audit"
+  ],
+  "binary_sha256": "1d45a42c07838e1fdb1030188fc998169b0045664a0d35cffd439494c2785dcb",
+  "elapsed_s": 470.24186730800005,
+  "exit": 0,
+  "stdout": "[{\"id\":\"W4-diamond\",\"support\":\"SUPPORTED\",\"scores\":null}]\n",
+  "stderr": ""
+}

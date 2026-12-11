@@ -1,0 +1,15 @@
+{
+  "name": "MPDD",
+  "triples": 18938,
+  "assets": 0,
+  "missions": 0,
+  "units": 1346,
+  "views": 1346,
+  "entries": 1346,
+  "claims": 18,
+  "source_hashes": {
+    "inputs/unified_iad_metadata.csv": "2b7a74d45cec8be3e3a0fa56c5a6f7b763361512d644b544870e09b5853495b6"
+  },
+  "graph_sha256": "3212a324615e769e9a2b11fa5049e44e327661db0d766ae6f6a88fdaf68eb29a",
+  "json_sha256": "6c149f2948c38f6d589e4fc87e7209a687c280df4bd2cd4497d9b9d9d223fc82"
+}

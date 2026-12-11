@@ -1,0 +1,5 @@
+- Five-layer PROV-O/SHACL model enforces three-valued auditing across 9 releases.
+- Native C++20 runs 132× faster than pySHACL at 10k units (1M synth. in 54 ms).
+- Causal retraining on 15 RGB configurations quantifies near-duplicate rank flips.
+- Exact minimax closes 3,988 deletion queries; 74 repair MILPs reach 0.00% gap.
+- Simulated closed-loop patrols cut mission cost 33–39% with zero false certs.
