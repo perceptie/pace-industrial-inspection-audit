@@ -3,7 +3,7 @@ import math
 import os
 from mathutils import Vector
 
-OUT_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig1_blender_tunnel.png")
+OUT_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rail_passes.png")
 os.makedirs(os.path.dirname(OUT_PNG), exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -11,10 +11,10 @@ scene = bpy.context.scene
 
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
-scene.cycles.samples = 64
+scene.cycles.samples = 24
 scene.cycles.use_denoising = True
-scene.render.resolution_x = 2200
-scene.render.resolution_y = 1350
+scene.render.resolution_x = 2000
+scene.render.resolution_y = 1130
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'
@@ -57,7 +57,7 @@ mat_floor    = make_mat("Floor",    "#B8C3CC", roughness=0.82, metallic=0.0)
 mat_walkway  = make_mat("Walkway",  "#8F9DA9", roughness=0.75, metallic=0.05)
 mat_steel    = make_mat("Steel",    "#4A5968", roughness=0.38, metallic=0.55)
 mat_navy     = make_mat("Navy",     "#173B57", roughness=0.38, metallic=0.18)
-mat_navy_g   = make_mat("NavyG",    "#3A617F", roughness=0.42, metallic=0.10, alpha=0.68)
+mat_navy_g   = make_mat("NavyG",    "#3A617F", roughness=0.42, metallic=0.10, alpha=0.91)
 mat_teal     = make_mat("Teal",     "#006E65", roughness=0.34, metallic=0.18)
 mat_vermil   = make_mat("Vermil",   "#A9421A", roughness=0.35, metallic=0.12)
 mat_ochre    = make_mat("Ochre",    "#C79214", roughness=0.40, metallic=0.15)
@@ -65,8 +65,8 @@ mat_dark     = make_mat("Dark",     "#1E2830", roughness=0.48, metallic=0.25)
 mat_lamp     = make_mat("Lamp",     "#FFFDF5", roughness=0.20, metallic=0.0, emit="#FFF9E6", emit_str=2.2)
 mat_pipe_b   = make_mat("PipeBlue", "#687D90", roughness=0.42, metallic=0.40)
 
-mat_frustum_rail = make_mat("FrustumRail", "#D49B1A", roughness=0.25, metallic=0.0, alpha=0.18)
-mat_frustum_whl  = make_mat("FrustumWhl",  "#00857A", roughness=0.25, metallic=0.0, alpha=0.15)
+mat_frustum_rail = make_mat("FrustumRail", "#D49B1A", roughness=0.25, metallic=0.0, alpha=0.34)
+mat_frustum_whl  = make_mat("FrustumWhl",  "#00857A", roughness=0.25, metallic=0.0, alpha=0.37)
 mat_frustum_edge = make_mat("FrustumEdge", "#9E6D04", roughness=0.30, metallic=0.10)
 mat_lidar_edge   = make_mat("LidarEdge",   "#006E65", roughness=0.30, metallic=0.10)
 
@@ -165,18 +165,26 @@ for xi in [0.6, 2.2, 3.8, 5.4, 7.0, 8.6, 9.8]:
 # =====================================================================
 # 2. PHYSICAL FACILITY ASSETS (Fire Hydrant Cabinet + Electrical Box + Conveyor)
 # =====================================================================
+# Same geometry at two sites: appearance is deliberately ambiguous.
 HX, HY = 5.35, 2.30
-add_box("HydrantCabinet", (HX, HY, 1.12), (0.78, 0.34, 1.06), mat_vermil)
-add_box("HydrantTrim",    (HX, HY - 0.175, 1.12), (0.64, 0.025, 0.92), mat_dark)
-add_box("HydrantGlass",   (HX, HY - 0.188, 1.24), (0.52, 0.015, 0.44), mat_concrete)
-add_cyl("HydrantReel",    (HX, HY - 0.198, 1.24), 0.145, 0.035, mat_vermil, rot=(math.pi/2, 0, 0))
-add_box("ElecBox",        (8.05, HY, 1.18), (0.72, 0.30, 0.88), mat_steel)
-add_box("ElecWarn",       (8.05, HY - 0.155, 1.30), (0.24, 0.015, 0.24), mat_ochre)
-add_box("ConveyorFrame",  (2.25, 1.90, 0.48), (2.10, 0.56, 0.16), mat_steel)
-for rx in [1.40, 1.70, 2.00, 2.30, 2.60, 2.90, 3.20]:
-    add_cyl(f"Roller_{rx}", (rx, 1.90, 0.59), 0.06, 0.52, mat_dark, rot=(math.pi/2, 0, 0))
-
-# =====================================================================
+ceramic=make_mat("Ceramic","#EBF0ED")
+band=make_mat("Band","#254C79")
+add_box("TiledFacing",(5.2,2.405,1.55),(10.3,.1,3.05),mat_walkway)
+for ix in range(34):
+    for iz in range(10):
+        add_box("Wall tile",(.25+ix*.3,2.34,.205+iz*.3),(.292,.042,.292),band if iz==4 else ceramic)
+for x in [2.05,HX,8.65]:
+    add_box("Enclosure",(x,2.20,1.38),(.82,.22,1.22),mat_steel)
+    add_box("Door",(x,2.083,1.38),(.77,.03,1.16),mat_rib)
+    add_box("Identification plate",(x,2.06,1.70),(.50,.02,.115),mat_vermil)
+    add_box("Handle",(x-.30,2.04,1.25),(.04,.05,.26),mat_dark)
+    add_rod("Conduit",(x,2.22,.25),(x,2.22,.83),.06,mat_steel)
+    for iz in range(4):
+        add_box("Vent",(x+.095,2.057,1.04+.049*iz),(.33,.018,.022),mat_steel)
+    add_cyl("Beacon",(x,2.18,2.13),.075,.205,mat_teal)
+    add_cyl("Extinguisher",(x+.76,2.16,1.22),.106,.46,mat_vermil)
+    add_cyl("Valve",(x+.76,2.16,1.495),.044,.105,mat_dark)
+    add_box("Grip",(x+.77,2.16,1.545),(.195,.06,.05),mat_dark)
 # 3. OVERHEAD 1-D SUSPENDED-RAIL TRACK + TWO CONSECUTIVE CARRIAGE POSITIONS
 # =====================================================================
 TY, TZ = 0.05, 3.55
@@ -203,8 +211,8 @@ def build_rail_robot(prefix, x_pos, ghost=False):
     lens.data.materials.append(mat_dark)
     return cam_pos
 
-c1 = build_rail_robot("RailCar_t1", 3.25, ghost=False)
-c2 = build_rail_robot("RailCar_t2", 4.65, ghost=True)
+c1 = build_rail_robot("RailCar_t1", 3.72, ghost=False)
+c2 = build_rail_robot("RailCar_t2", 6.88, ghost=True)
 
 def add_frustum(name, origin, target_center, half_w, half_h, mat_face, mat_wire, depth_frac=0.95):
     d_vec = (target_center - origin)
@@ -231,49 +239,21 @@ def add_frustum(name, origin, target_center, half_w, half_h, mat_face, mat_wire,
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(mat_face)
 
-add_frustum("RailFrustum_t1", c1, Vector((HX - 0.07, HY - 0.18, 1.15)), 0.34, 0.42, mat_frustum_rail, mat_frustum_edge, 0.96)
-add_frustum("RailFrustum_t2", c2, Vector((HX + 0.07, HY - 0.18, 1.15)), 0.32, 0.40, mat_frustum_rail, mat_frustum_edge, 0.96)
-
-# =====================================================================
-# 4. WHEELED MOBILE INSPECTOR WITH 360-DEG TEAL LIDAR + FRONT CAMERA
-# =====================================================================
-WX, WY = 6.55, -0.58
-add_box("WheeledChassis", (WX, WY, 0.34), (1.06, 0.68, 0.26), mat_teal)
-add_box("WheeledTop",     (WX - 0.04, WY, 0.51), (0.84, 0.56, 0.12), mat_navy)
-for dx in (-0.36, 0.36):
-    for dy in (-0.38, 0.38):
-        add_cyl(f"Wheel_{dx}_{dy}", (WX + dx, WY + dy, 0.20), 0.20, 0.15, mat_dark, rot=(math.pi/2, 0, 0))
-        add_cyl(f"Hub_{dx}_{dy}",   (WX + dx, WY + dy, 0.20), 0.09, 0.16, mat_steel, rot=(math.pi/2, 0, 0))
-add_cyl("Mast",        (WX + 0.10, WY, 0.79), 0.055, 0.48, mat_steel)
-add_cyl("LiDARBase",   (WX + 0.10, WY, 1.05), 0.135, 0.07, mat_dark)
-add_cyl("LiDARTurret", (WX + 0.10, WY, 1.15), 0.13,  0.14, mat_teal)
-add_cyl("LiDARBand",   (WX + 0.10, WY, 1.15), 0.134, 0.05, mat_dark)
-add_box("CamBar",      (WX + 0.10, WY + 0.12, 0.91), (0.28, 0.14, 0.12), mat_dark)
-
-lidar_c = Vector((WX + 0.10, WY, 1.15))
-for r_ring in [0.95, 1.60]:
-    n_r = 40
-    pts = [Vector((lidar_c.x + r_ring * math.cos(2*math.pi*k/n_r),
-                   lidar_c.y + r_ring * math.sin(2*math.pi*k/n_r),
-                   lidar_c.z)) for k in range(n_r)]
-    for k in range(n_r):
-        if k % 2 == 0:
-            add_rod(f"LidarRing_{r_ring}_{k}", pts[k], pts[(k+1)%n_r], 0.011, mat_lidar_edge)
-
-w_cam = Vector((WX + 0.10, WY + 0.16, 0.91))
-add_frustum("WheeledFrustum", w_cam, Vector((HX, HY - 0.18, 1.10)), 0.29, 0.34, mat_frustum_whl, mat_lidar_edge, 0.95)
+add_frustum("RailFrustum_t1", c1, Vector((HX - 0.07, HY - 0.25, 1.36)), 0.34, 0.42, mat_frustum_rail, mat_frustum_edge, 0.96)
+add_frustum("RailFrustum_t2", c2, Vector((HX + 0.07, HY - 0.25, 1.36)), 0.32, 0.40, mat_frustum_whl, mat_lidar_edge, 0.96)
 
 # =====================================================================
 # 5. CAMERA & BALANCED ARCHITECTURAL LIGHTING (Zero Blowout!)
 # =====================================================================
 cam_data = bpy.data.cameras.new("MainCam")
-cam_data.lens = 36.0
+cam_data.type = "ORTHO"
+cam_data.ortho_scale=8.4
 cam_obj = bpy.data.objects.new("MainCam", cam_data)
 bpy.context.collection.objects.link(cam_obj)
 scene.camera = cam_obj
 
-cam_loc = Vector((1.55, -6.95, 2.70))
-cam_tgt = Vector((5.15,  0.85, 1.72))
+cam_loc = Vector((4.15, -9.3, 3.10))
+cam_tgt = Vector((5.24, 1.30, 2.03))
 cam_obj.location = cam_loc
 cam_obj.rotation_euler = (cam_tgt - cam_loc).to_track_quat('-Z', 'Y').to_euler()
 
@@ -287,8 +267,8 @@ def add_area_light(name, loc, target, energy, size, color="#FFFFFF"):
     lo.location = Vector(loc)
     lo.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 
-add_area_light("KeyLight",  (1.5, -7.2, 5.8), (5.2, 1.0, 1.4), energy=360, size=5.0, color="#FFFDF8")
-add_area_light("FillLight", (9.8, -5.0, 3.6), (5.0, 1.0, 1.4), energy=150, size=4.5, color="#EAF2FA")
+add_area_light("KeyLight",  (1.5, -7.2, 5.8), (5.2, 1.0, 1.4), energy=690, size=5.0, color="#FFFDF8")
+add_area_light("FillLight", (9.8, -5.0, 3.6), (5.0, 1.0, 1.4), energy=480, size=4.5, color="#EAF2FA")
 
 scene.render.filepath = OUT_PNG
 bpy.ops.render.render(write_still=True)

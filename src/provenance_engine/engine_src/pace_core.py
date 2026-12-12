@@ -6,7 +6,6 @@ import hashlib,json,sys
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(path) for path in (ROOT/'legacy', ROOT/'inputs/code/active') if path.is_dir()]
-import task_evidence_contract_v3 as legacy
 from metrics import exact,uniform_terms,ba,auc
 from contract import Issues, authorize, compact, rational, routes, legacy_semantic
 P='SUPPORTED';U='NOT_EVALUABLE';X='UNSUPPORTED'
@@ -255,6 +254,7 @@ def evaluate_claim(q, a, ab=None):
 
 def evaluate(b, ab=None):
     if 'audit' not in b:
+        import task_evidence_contract_v3 as legacy
         report = legacy.evaluate(b, ablation=ab)
         if ab is None:
             claims = {q['id']: q for q in b['claims']}
@@ -274,6 +274,7 @@ def evaluate(b, ab=None):
 
 def verify(b,report):
     if 'audit' not in b and all('claim_id' not in r for r in report.get('claims', [])):
+        import task_evidence_contract_v3 as legacy
         return legacy.evaluate(b)==report
     return evaluate(b)==report
 def scale(u,s,d,k):

@@ -1,6 +1,6 @@
 # External Public Datasets, Pretrained Weights, and Staged Media Manifest
 
-Underlying raw inspection image archives and third-party pretrained model checkpoints are not redistributed due to upstream licenses and file size. All downstream evaluation panels (`results/suite_b_vision/panels/`), 195 deterministic SQL replay witness bundles (`results/suite_a_engine/exp1/replay_witnesses.jsonl.gz`), 15 W3C PROV-O/SHACL instance graphs & manifests (`results/suite_a_engine/a2/datasets/`), and exact minimax/MILP/active certificates required to verify every table, figure, and theorem in the manuscript are included directly in this companion artifact.
+Underlying raw inspection image archives and third-party pretrained model checkpoints are not redistributed due to upstream licenses and file size. All downstream evaluation panels (`results/suite_b_vision/panels/`), 195 deterministic SQL replay witness bundles (`results/suite_a_engine/exp1/replay_witnesses.jsonl.gz`), 15 W3C PROV-O/SHACL instance graphs & manifests (`results/suite_a_engine/a2/datasets/`), and exact minimax/MILP/active certificates are included for checking the archived results. The audit replays the conveyor example from the released predictions. It does not retrain networks or rerun every archived solver job.
 
 ## Public Industrial Visual Inspection Releases (9 Audited Projections, 8 Dataset Families)
 
@@ -28,8 +28,10 @@ Note on provenance boundaries: raw upstream image archives are distributed by th
 9. **SODM** (`3,650` units; Jonas Werheid, *Simplified Object Detection for Manufacturing: Introducing a Low-Resolution Dataset*, Zenodo version 1.0, 2024, `doi:10.5281/zenodo.10731976`: https://zenodo.org/records/10731976).
    - Audited via `Unified-IAD` commit `87f18eb2f0f39d4f649a5f07eb264178fb3c0c33` (`unified_iad_metadata.csv`); Suite A2 `graph_sha256 = 02aaf1db723891d3e0f80ab01f9fc7f3f9125722a4b7cc9c872f7ac8a3bbdd24`.
 
-## Staged Figure 6 Photographic Thumbnails
-The six resized reference JPEG thumbnails in `supplementary/figures/thumbnails/` (`tunnel-Level01-SuspendedRail-{003062,002429}-001.jpg`, `tunnel-Level04-SuspendedRail-{002059,000489}-004.jpg`, and `coal_conveyor-Level03-SuspendedRail-{002316,002317}-001.jpg`) are extracted from **InspecSafe-V1** (Liu et al., *Scientific Data* 13, 2026, `doi:10.1038/s41597-026-07796-x`; Hugging Face dataset card https://huggingface.co/datasets/Tetrabot2026/InspecSafe-V1, commit `f3cb7d3e7827c1afc1c5bfd0524257984bba46ab`, CC-BY-4.0) solely to render Fig. 6(a) without requiring the full raw image archive.
+## Case reconstruction and photographic sources
+
+The release ledger has 2,424 training records. The RGB ledger has 2,341, of which 2,334 were used for fitting. The 83 numeric suffixes in `scripts/replay_case.py` are the set difference between the two ledgers. The replay uses them to reconstruct the training scope for the archived audit, along with the 383 screened test records. The reply about the location of unit 002314 is simulated.
+The six resized reference JPEG thumbnails in `supplementary/figures/thumbnails/` (`tunnel-Level01-SuspendedRail-{003062,002429}-001.jpg`, `tunnel-Level04-SuspendedRail-{002059,000489}-004.jpg`, and `coal_conveyor-Level03-SuspendedRail-{002316,002317}-001.jpg`) are extracted from **InspecSafe-V1** (Liu et al., *Scientific Data* 13, 2026, `doi:10.1038/s41597-026-07796-x`; Hugging Face dataset card https://huggingface.co/datasets/Tetrabot2026/InspecSafe-V1, commit `f3cb7d3e7827c1afc1c5bfd0524257984bba46ab`, CC-BY-4.0) for the visual audit. The Level04 pair appears in Figure 1 and the graphical abstract. The rail scene is a separate Blender illustration.
 
 ## Official Pretrained Vision Backbones (`torchvision 0.21.0`)
 All seven ImageNet-1K checkpoints were loaded with strict key-and-shape verification (`strict=True`). Exact `torchvision 0.21.0` weight enumerations (note `IMAGENET1K_V2` for ResNet-50 and MobileNetV3-Large), official checkpoint filenames, and SHA-256 digests:

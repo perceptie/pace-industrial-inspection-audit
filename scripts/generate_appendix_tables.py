@@ -10,6 +10,7 @@ import csv
 import json
 import os
 import pathlib
+from fractions import Fraction
 
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
@@ -29,7 +30,8 @@ def _default_results() -> pathlib.Path:
 
 
 DEFAULT_RES = _default_results()
-DEFAULT_OUT = (SCRIPT_DIR / ".." / "supplementary" / "appendix_tables.tex").resolve()
+DEFAULT_OUT = (SCRIPT_DIR / "sections" / "appendix_tables.tex" if (SCRIPT_DIR / "sections").is_dir()
+               else SCRIPT_DIR.parent / "supplementary" / "appendix_tables.tex")
 
 
 def tex_esc(s: str) -> str:
@@ -62,15 +64,18 @@ def build_tables(RES: pathlib.Path) -> str:
         for k in range(4):
             eco_agg[s][k] += vals[k]
     for s, vals in eco_overall.items():
-        assert eco_agg[s] == vals, f"S1 ecosystem sum mismatch for {s}: {eco_agg[s]} != {vals}"
-    assert eco_agg["PACE"][0] == 164 and eco_agg["Flat"][0] == 60, f"Unexpected S1 counts: {dict(eco_agg)}"
+        if not (eco_agg[s] == vals):
+            raise ValueError(f"S1 ecosystem sum mismatch for {s}: {eco_agg[s]} != {vals}")
+    if not (eco_agg["PACE"][0] == 164 and eco_agg["Flat"][0] == 60):
+        raise ValueError(f"Unexpected S1 counts: {dict(eco_agg)}")
     ctrl_map = {row["system"]: int(row["correct"]) for row in e3["summary"]}
     abls = [
         (row["system"].replace("without_", ""), int(row["correct"]), int(row["n"]) - int(row["correct"]))
         for row in e3["summary"]
         if row["system"].startswith("without_")
     ]
-    assert len(abls) == 7, f"Expected 7 controlled ablations, got {len(abls)}"
+    if not (len(abls) == 7):
+        raise ValueError(f"Expected 7 controlled ablations, got {len(abls)}")
     abls.sort(key=lambda x: (-x[2], x[0]))
     sys_order = ["Flat", "Tabular-Deequ", "SHACL-2V", "PACE"]
     s1_lines = []
@@ -78,6 +83,10 @@ def build_tables(RES: pathlib.Path) -> str:
         if idx < len(sys_order):
             sn = sys_order[idx]
             c, fa, fb, de = eco_agg[sn]
+            open_pass = sum(r["oracle"]=="NOT_EVALUABLE" and r["systems"][sn]=="SUPPORTED" for r in e1["claims"])
+            fa -= open_pass
+            if c + fa + fb + de != len(e1["claims"]):
+                raise ValueError(f"Non-disjoint error counts for {sn}")
             cc = ctrl_map[sn]
             if sn == "PACE":
                 lhs = f"\\textbf{{PACE}} & $\\mathbf{{{c}}}$ & $\\mathbf{{{fa}}}$ & $\\mathbf{{{fb}}}$ & $\\mathbf{{{de}}}$ & $\\mathbf{{{cc}}}$"
@@ -93,10 +102,10 @@ def build_tables(RES: pathlib.Path) -> str:
         s1_lines.append(f"{lhs} & {rhs} \\\\")
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Ecosystem baseline comparison ($164$ claims) and $7$-mechanism controlled ablations ($160$ cases $\\times 7 = 1{,}120$ runs), aggregated directly from \\texttt{exp1\\_ecosystem\\_audit.json} and \\texttt{exp3\\_ablations\\_160.json}.}\n"
+        "\\caption{Agreement with the release contracts and the effect of removing one mechanism at a time. Errors are disjoint. False passes and blocks concern decidable claims. Forced verdicts concern the 79 open claims, of which Flat, Tabular-Deequ and SHACL-2V pass 44, 25 and 18 respectively. The right side uses controlled cases.}\n"
         "\\label{tab:s1-ablation}\n\\scriptsize\n"
         "\\begin{tabular}{@{}lrrrrr@{\\hspace{14pt}}lrr@{}}\n\\toprule\n"
-        "System & Eco./164 & False App. & False Blk. & Decid.\\ Err. & Ctrl./160 & Ablated mechanism & Correct/160 & Errors/160 \\\\\n\\midrule\n"
+        "System & Eco./164 & False pass & False block & Forced & Ctrl./160 & Ablated mechanism & Correct/160 & Errors/160 \\\\\n\\midrule\n"
         + "\n".join(s1_lines)
         + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
     )
@@ -119,7 +128,7 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        f"\\caption{{Itemized {len(s2_lines)} adversarial bundle divergences between reference six-field backends (Python/SQLite/Delta, ${fa['matched']['python_sql_delta_six']}/{fa['total']}$ exact parity) and the archived legacy three-field \\texttt{{pace\\_cpp}} CLI (${fa['matched']['cpp_support']}/{fa['total']}$ support parity, ${fa['matched']['cpp_six']}/{fa['total']}$ strict six-field parity). Both $25$-layer lineage stress tests completed cleanly (\\texttt{{W4-diamond}}: ${w4d_s:.2f}\\text{{ s}}$; \\texttt{{W4-cycle}}: ${w4c_s:.2f}\\text{{ s}}$).}}\n"
+        "\\caption{The ten adversarial disagreements in the legacy three-field interface. The current Python, SQLite and incremental paths agree on all six fields of 355 records.}\n"
         "\\label{tab:s2-cpp-audit}\n\\scriptsize\n"
         "\\begin{tabular}{@{}llll@{}}\n\\toprule\n"
         "Adversarial bundle & Claim ID & Reference (Py/SQL/Delta) & Archived \\texttt{pace\\_cpp} CLI \\\\\n\\midrule\n"
@@ -151,7 +160,7 @@ def build_tables(RES: pathlib.Path) -> str:
         )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Synthetic million-unit scaling cold-start full audit latency (median s / peak RSS MiB) and resident $0.1\\%$ crosswalk IVM latency (C++20 ms and speedup ratios relative to resident full rebuild; $882$ runs, $126/126$ exact rational parity).}\n"
+        "\\caption{Cold full audit time in seconds and peak resident memory in MiB. The final columns compare resident updates affecting 0.1\\% of crosswalk entries with a resident rebuild. Seven repetitions per cell.}\n"
         "\\label{tab:s3-a1}\n\\scriptsize\n"
         "\\begin{tabular}{@{}rrrrrr@{}}\n\\toprule\n"
         "Units $N$ & Python (s/MiB) & SQLite (s/MiB) & C++20 (s/MiB) & C++20 IVM ms (speedup) & Py / SQLite IVM \\\\\n\\midrule\n"
@@ -174,7 +183,7 @@ def build_tables(RES: pathlib.Path) -> str:
         )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Five-seed official \\texttt{InspecSafe-V1} test means ($810$ units / $1{,}250$ views) under unit scoring ($U$) and equal-frame scoring ($F$) across all $16$ configurations (sorted by unit BA).}\n"
+        "\\caption{Unit and frame scores on InspecSafe-V1, averaged over five seeds. Each entry gives $U$ followed by $F$. The metadata control is excluded from the RGB ranking.}\n"
         "\\label{tab:s4-scores}\n\\scriptsize\n"
         "\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n"
         "Configuration & BA ($U$ / $F$) & AUROC ($U$ / $F$) & F1 ($U$ / $F$) & Brier ($U$ / $F$) \\\\\n\\midrule\n"
@@ -211,7 +220,7 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Programmatically verified Theorem~3 Radon--Nikodym density and covariance/ratio residuals across all $300$ canonical and $330$ expanded nonpooled model--protocol cells (excluding $50$ derived \\texttt{loso\\_pooled} summaries; all $380$ cells have maximum residual $3.886\\times 10^{-15}$). Quotient and cross-multiplied Precision/F1 identities are reported separately.}\n"
+        "\\caption{Numerical residuals for the change of scoring measure. The expanded panel covers $16\\times5$ official and $5\\times10\\times5$ held-out scene cells. The original 300 omit six additional official configurations. Metallurgy lacks anomalies. Maxima use defined entries only. The source file also reports pooled scores.}\n"
         "\\label{tab:s5-rn}\n\\scriptsize\n"
         "\\begin{tabular}{@{}llrrrr@{}}\n\\toprule\n"
         "Identity family & Metric / algebraic term & Defined & Undef. & Max res.\\ (300) & Max res.\\ (330) \\\\\n\\midrule\n"
@@ -241,7 +250,7 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Stratified near-duplicate concentration and fine-tuned test accuracy across \\texttt{InspecSafe-V1} scenes and platforms, \\texttt{MPDD} metal-part classes, and \\texttt{AeBAD} domain-shift regimes.}\n"
+        "\\caption{Where visually close views occur. The unit counts use at least one qualifying view pair. The external training splits have only normal examples. At threshold 0.5 both fine-tuning groups there predict normal throughout, so their accuracies equal one minus prevalence.}\n"
         "\\label{tab:s6-strata}\n\\scriptsize\n"
         "\\begin{tabular}{@{}llrrrrr@{}}\n\\toprule\n"
         "Dataset & Stratum & Units / Views & Prev.\\ ($U$/$F$) & $S_1/S_2/S_3$ near & CNN-FT acc. & Modern-FT acc. \\\\\n\\midrule\n"
@@ -259,48 +268,57 @@ def build_tables(RES: pathlib.Path) -> str:
             float(r["estimate"]), float(r["ci95_low"]), float(r["ci95_high"]), int(r["agreeing_seeds"])
         )
 
-    def fmt_did(d, met):
-        est, lo, hi, ag = d[met]
-        return f"${est:+.4f}$ $[{lo:+.4f},{hi:+.4f}]$ ({ag}/5)"
+    def interaction_lines(lines, name, entries, metrics):
+        values = [entries[m] for m in metrics]
+        lines.append(tex_esc(name) + " & " + " & ".join(
+            f"${est:+.4f}$ ({ag}/5)" for est,lo,hi,ag in values) + r"\\")
+        lines.append(" & " + " & ".join(
+            f"$[{lo:+.4f},{hi:+.4f}]$" for est,lo,hi,ag in values) + r"\\[1pt]")
 
     grp_lines = []
     target_names = ["FT5", "LP2", "MIL", "ModernFT3", "ModernLP3", "FT8", "LP5", "FT5-LP2", "ModernFT3-ModernLP3", "FT8-LP5"]
     for sc in ["S1", "S2", "S3"]:
+        grp_lines.append(r"\midrule\multicolumn{4}{@{}l}{\textbf{Scope $" + sc.replace("S","S_") + r"$}}\\[2pt]")
         for nm in target_names:
-            for (tp, s, n), d in by_rec.items():
-                if s == sc and n == nm:
-                    grp_lines.append(
-                        f"{sc} & \\texttt{{{tex_esc(nm)}}} & {fmt_did(d,'BA')} & {fmt_did(d,'F1')} & {fmt_did(d,'Brier')} \\\\"
-                    )
-                    break
+            matches = [d for (tp,s,n),d in by_rec.items() if s == sc and n == nm]
+            if len(matches) != 1:
+                raise ValueError(f"Missing or ambiguous group {sc} {nm}")
+            interaction_lines(grp_lines, nm, matches[0], ["BA","F1","Brier"])
     parts.append(
-        "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Fixed-test causal near-duplicate retraining: group-level and paired-contrast Difference-in-Differences (DiD, $95\\%$ paired stratified unit-bootstrap CI, and agreeing seeds out of $5$) across $S_1$, $S_2$, and $S_3$.}\n"
-        "\\label{tab:s7-did-group}\n\\scriptsize\\setlength{\\tabcolsep}{3.5pt}\n\\resizebox{\\linewidth}{!}{%\n"
-        "\\begin{tabular}{@{}llccc@{}}\n\\toprule\n"
-        "Scope & Group / Contrast & BA DiD [95\\% CI] (seeds) & F1 DiD [95\\% CI] (seeds) & Brier DiD [95\\% CI] (seeds) \\\\\n\\midrule\n"
+        "\\clearpage\n\\begin{table}[!htbp]\n\\centering\n"
+        "\\caption{Interactions for training groups and contrasts. Each upper line gives the estimate and number of seeds agreeing in sign. Each lower line gives the paired 95\\% pointwise interval. Brier is a loss. Modern groups comprise ConvNeXt, Swin and ViT.}\n"
+        "\\label{tab:s7-did-group}\n\\footnotesize\\setlength{\\tabcolsep}{4pt}\\renewcommand{\\arraystretch}{0.95}\n"
+        "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lccc@{}}\n\\toprule\n"
+        "Group or contrast & BA & F1 & Brier \\\\\n"
         + "\n".join(grp_lines)
-        + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n"
+        + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
     )
+
+    def compact_model(name):
+        name, sampling = name.split(" / ")
+        for long_name, stem in [("MV-AttnMIL-R50","MIL"), ("Unsup-Mahalanobis-R50","Mahalanobis"),
+                                ("ResNet-","R"), ("Frozen-",""), ("MobileNetV3-Large","MobileNet"),
+                                ("ConvNeXt-Tiny","ConvNeXt"), ("Swin-Tiny","Swin"), ("ViT-B16","ViT")]:
+            name=name.replace(long_name,stem)
+        return name.replace("-FT", " FT").replace("-LP"," LP") + (" (u)" if sampling=="unit-balanced" else "")
 
     mod_lines = []
     for sc in ["S2", "S3"]:
+        mod_lines.append(r"\midrule\multicolumn{4}{@{}l}{\textbf{Scope $" + sc.replace("S","S_") + r"$}}\\[2pt]")
         for (tp, s, nm), d in sorted(by_rec.items()):
-            if s == sc and tp == "configuration":
-                mod_lines.append(
-                    f"{sc} & \\texttt{{{tex_esc(nm)}}} & {fmt_did(d,'BA')} & {fmt_did(d,'AUROC')} & {fmt_did(d,'F1')} \\\\"
-                )
+            if s != sc or tp != "configuration":
+                continue
+            interaction_lines(mod_lines, compact_model(nm), d, ["BA","AUROC","F1"])
     parts.append(
-        "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Per-configuration $S_2$ and $S_3$ causal retraining DiD across all $15$ RGB models (including \\texttt{Unsup-Mahalanobis-R50}) on the fixed $810$-unit \\texttt{InspecSafe-V1} test set.}\n"
-        "\\label{tab:s8-did-model}\n\\scriptsize\\setlength{\\tabcolsep}{3.2pt}\n\\resizebox{\\linewidth}{!}{%\n"
-        "\\begin{tabular}{@{}llccc@{}}\n\\toprule\n"
-        "Scope & Model configuration & BA DiD [95\\% CI] & AUROC DiD [95\\% CI] & F1 DiD [95\\% CI] \\\\\n\\midrule\n"
+        "\\clearpage\n\\begin{table}[!htbp]\n\\centering\n"
+        "\\caption{Interactions for all 15 configurations. The upper line gives the estimate and number of training seeds agreeing in sign. The lower line gives a paired 95\\% pointwise interval conditional on those fits. The suffix (u) denotes unit-balanced sampling. A negative interaction indicates a relative loss on flagged units.}\n"
+        "\\label{tab:s8-did-model}\n\\footnotesize\\setlength{\\tabcolsep}{6pt}\\renewcommand{\\arraystretch}{0.96}\n"
+        "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lccc@{}}\n\\toprule\n"
+        "Model & BA & AUROC & F1 \\\\\n"
         + "\n".join(mod_lines)
-        + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n"
+        + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
     )
 
-    # ------------------------------------------------------------------
     # Table S9: Complete 48-Row Expanded Partial-Order & Top-k Breakdown
     # ------------------------------------------------------------------
     kl = json.loads((RES / "suite_cde_calculus/expanded_modern_kappa_landscape.json").read_text())
@@ -308,19 +326,20 @@ def build_tables(RES: pathlib.Path) -> str:
     def fmt_k(v):
         return r"$\infty$" if v is None else f"${int(v)}$"
 
+    ties = collections.Counter((r["dataset"],r["scope"],m) for r in kl["pairs"] for m,d in r["metrics"].items() if Fraction(d["nominal"])==0)
     s9_lines = []
     for o in kl["orders"]:
         s9_lines.append(
             f"\\texttt{{{o['dataset']}}} & {o['scope']} & {o['metric']} & ${o['pairs']}$ & "
-            f"${o['weak_dominance_edges']}$ & ${len(o['hasse_covers'])}$ & "
+            f"${ties[o['dataset'],o['scope'],o['metric']]}$ & ${o['weak_dominance_edges']}$ & ${len(o['hasse_covers'])}$ & "
             f"{fmt_k(o['top_breakdown']['1']['kappa'])} & {fmt_k(o['top_breakdown']['3']['kappa'])} \\\\"
         )
     parts.append(
         "\\clearpage\n"
-        "\\begin{longtable}{@{}lllrrrrr@{}}\n"
-        "\\caption{Complete expanded partial-order (non-reversible/weak dominance edges; BA and Brier counts equal strict dominance) and Top-1 / Top-3 minimum breakdown budget ($\\kappa^*$) summary across all $48$ dataset--scope--metric combinations ($3{,}120$ expanded deletion evaluations closed).}\\label{tab:s9-kappa}\\\\\n"
-        "\\toprule\nDataset & Scope & Metric & Pairs & Weak dom. & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endfirsthead\n"
-        "\\toprule\nDataset & Scope & Metric & Pairs & Weak dom. & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endhead\n"
+        "\\begin{longtable}{@{}lllrrrrrr@{}}\n"
+        "\\caption{Non-reversals and first defeats in the expanded panels. Ties are nominal. Safe counts initial leads that cannot reverse, allowing subsequent ties. A cover is an edge of the transitive reduction. Infinite budgets are scope-specific.}\\label{tab:s9-kappa}\\\\\n"
+        "\\toprule\nDataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endfirsthead\n"
+        "\\toprule\nDataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endhead\n"
         "\\bottomrule\n\\endfoot\n"
         + "\n".join(s9_lines)
         + "\n\\end{longtable}\n\\clearpage\n"
@@ -359,7 +378,7 @@ def build_tables(RES: pathlib.Path) -> str:
         )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Complete Stage~3 real-world MILP optimality proofs ($24/24$ at $0.00\\%$ reported gap in \\texttt{HiGHS~1.16.1}) and $50/50$ synthetic multi-row MILP scalability summary.}\n"
+        "\\caption{Reported solver optima for 24 release-based instances and cost and time comparisons for 50 synthetic instances. The solver reported zero gap throughout these two groups.}\n"
         "\\label{tab:s10-repair}\n\\scriptsize\n"
         "\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n"
         "Cost & $\\varepsilon$ & Bundle & OPT & Dual bd. & Gap & \\texttt{HiGHS} (s) & Greedy/OPT & Union/OPT \\\\\n\\midrule\n"
@@ -389,14 +408,46 @@ def build_tables(RES: pathlib.Path) -> str:
                 f"${rho_str}$ & ${pf*100:.0f}\\%$ & ${cost:,.1f}$ & ${sav:.2f}\\%$ & "
                 f"${t1_20:.0f}\\%$ & ${t3_20:.0f}\\%$ & ${ba_auc:.2f}\\%$ & ${sc_auc:.2f}\\%$ \\\\"
             )
+    strategies = [
+        ("PACE-OpenLoop-NoPrune","Fixed, unpruned"),
+        ("PACE-Static-Prune","Fixed with pruning"),
+        ("PACE-VoI-ClosedLoop","Adaptive, full"),
+        ("PACE-ClosedLoop-NoRankVoI","Without ranking gain"),
+        ("PACE-Adaptive-NoScenePrune","Without scene pruning"),
+        ("Nearest-Neighbor-Patrol","Nearest neighbour"),
+        ("Random-Feasible","Random feasible")]
+    policies=[]
+    for key, label in strategies:
+        values=[]
+        for rho_str in ["0.5","1.0","2.0"]:
+            data=json.loads((RES/f"suite_cde_calculus/E/robot_pareto_rho_{rho_str}.json").read_text())
+            for pf in [0.,.15,.30]:
+                rows=[r for r in data["rows"] if r["policy"]==key and r["retry"]==pf]
+                if len(rows)!=20 or len({r["seed"] for r in rows})!=20:
+                    raise ValueError("Expected 20 distinct matched worlds")
+                saving=sum(100*(1-r["cost"]/r["ref_openloop_cost"]) for r in rows)/len(rows)
+                early=sum(r["epsilon"]["0.01"]["relative"][data["relative"].index(.2)][0] for r in rows)/len(rows)
+                values.append((saving,early))
+        def format_cell(x):
+            return f"{0.0 if abs(x)<.005 else x:.2f}"
+        policies.append(label + " & " + " & ".join(format_cell(v) for v,e in values)+ r"\\")
+        policies.append(r"\quad Early leader & "+" & ".join(f"{e:.0f}" for v,e in values)+r"\\[2pt]")
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Complete nine-regime heterogeneous multi-robot closed-loop verification sensitivity at $\\varepsilon=0.01$ ($20$ paired worlds $\\times$ $7$ schedulers per cell; $1{,}260$ total missions; pooled across all $6$ tolerances: $851{,}748{,}503$ pair + $62{,}887{,}204$ rank checks, of which $\\varepsilon=0.01$ contributes $140{,}976{,}058$ + $5{,}953{,}323$; $0$ false certifications across all regimes).}\n"
+        "\\caption{Simulated patrols at $\\varepsilon=0.01$. Each cell uses 20 matched worlds. Early attainment uses 20\\% of each unpruned patrol cost. Panel (a) integrates BA and scene progress up to the full reference cost. Panel (b) pairs mean savings with early leader rates, both in percent. Negative savings indicate higher cost.}\n"
         "\\label{tab:s11-robots}\n\\scriptsize\n"
+        "\\textbf{(a) Adaptive patrol with ranking and scene feedback}\\\\[4pt]\n"
         "\\begin{tabular}{@{}rrrrrrrr@{}}\n\\toprule\n"
-        "Rail ratio $\\rho$ & Fail rate $p_{\\text{fail}}$ & CL Cost & Paired saving & 20\\% Top-1 & 20\\% Top-3 & BA AUC & Scene AUC \\\\\n\\midrule\n"
+        "Rail ratio $\\rho$ & Failure & Total cost & Paired saving & Early top 1 & Early top 3 & BA AUC & Scene AUC \\\\\n\\midrule\n"
         + "\n".join(s11_lines)
-        + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+        + "\n\\bottomrule\n\\end{tabular}\\\\[10pt]\n"
+        "\\textbf{(b) All seven schedules}\\\\[4pt]\n"
+        "\\setlength{\\tabcolsep}{3.2pt}\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrrrrrrr@{}}\\toprule\n"
+        " & \\multicolumn{3}{c}{$\\rho=0.5$} & \\multicolumn{3}{c}{$\\rho=1$} & \\multicolumn{3}{c}{$\\rho=2$}\\\\\n"
+        "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){8-10}\n"
+        "Policy / failure rate" + " & 0\\% & 15\\% & 30\\%" * 3 + "\\\\\n\\midrule\n"
+        + "\n".join(policies)
+        + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
     )
     return "\n".join(parts)
 

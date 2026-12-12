@@ -1,0 +1,170 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,array,booktabs,longtable,graphicx,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certifying model rankings in industrial inspection with uncertain asset identity. Online technical appendix},pdfauthor={Zixi Wang, Weimin Wu}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\E}{\mathbb E}
+\setlength{\LTcapwidth}{0.96\linewidth}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Certifying model rankings in industrial inspection\\with uncertain asset identity}\\[5pt]
+{\large Online technical appendix}\\[5pt]
+\href{https://orcid.org/0009-0005-0050-1598}{Zixi Wang} and
+\href{https://orcid.org/0000-0002-1958-1920}{Weimin Wu}\\
+{\small State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control,\\ Zhejiang University, Hangzhou 310027, China}
+\end{center}
+
+\section{From observations to scores}
+
+\subsection{When an audit answer survives an edit (Theorems 1 and 2)}
+
+A claim specifies a target, a predicate and the fields required to interpret it. For example, a statement about all units in a named release requires a binding to that release, including the expected membership of the target. An absent location is sufficient to fail a completeness test on a location column. For a disjointness test, the same absence leaves a pair unresolved. A verified collision anywhere in the bound target suffices to refute disjointness.
+
+Let $\Omega(E)$ be the nonempty family of completions consistent with evidence $E$. Each affirmative local certificate for $u$ implies $P_u(w)$ for every $w\in\Omega(E)$. The analogous negative certificate implies $\neg P_u(w)$ throughout. Complete affirmative coverage proves the conjunction by universal introduction. One negative certificate proves its negation. An unresolved answer makes neither assertion. For a consistent extension by $e$, $\Omega(E\cup\{e\})=\{w\in\Omega(E): w\models e\}$. Induction proves persistence. A change in the meaning of a key or the removal of an observation is a revision of $E$ and calls for replay.
+
+For replay, let $R^-$ and $R^+$ be the removed and inserted multisets. For each affected key, subtract $\sum_{r\in R^-}g(r)$ and add $\sum_{r\in R^+}g(r)$ to its old additive statistic. Keep multiplicities for supported links. Removing one path to a member need not remove that member. Take the union of old and new dependency edges when computing the affected closure. Recompute affected recursive components from their base facts to the least fixed point, so a cycle cannot retain a fact after its last external support disappears. In condensation order, all predecessor relations are now identical to full evaluation. This proves equality of derived relations and candidate witness sets. A fixed priority and lexicographic minimum produce the same selected witness even if the previous minimum was removed.
+
+The six public fields are claim identifier, support, action, selected alternative, canonical witness and scores. A snapshot digest binds the entire evaluation separately. We check 195 replay bundles (nine releases, 160 controls, 26 adversarial cases), 2,204 bound SQL queries and 212 changes that must be rejected, including 195 repackaging tests. The legacy executable emits only three fields (Table~S2). The graph comparison evaluates per-claim support using a 589-triple shapes graph and eight mutation controls.
+
+\subsection{Two workloads for the auditor}
+
+The host ran Ubuntu 24.04 on Intel Xeon hardware with 112 logical processors. Each measured process was pinned to one logical processor. Tool versions include Python 3.12.3, g++ 13.3.0, RDFLib 7.6.0 and pySHACL 0.40.2. Figure~S1 separates the fixed-schema eight-claim workload from the five-layer projection. The first measures a two-view synthetic ledger at six sizes. The second measures the end-to-end cost of the representation and validator at six graph sizes, alongside nine released snapshots. The largest synthetic graph has 384,599 triples. A speed ratio is the ratio of median elapsed times for the same input and claim contract. It includes representation costs.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.97\linewidth]{figures/figS1_scaling.pdf}
+\caption{Elapsed seconds on logarithmic axes. Symbols report medians, with first to third quartiles over seven cold runs per cell in (a) and three in (b). Some intervals are smaller than the markers. The maximum sizes and the work per record differ.}
+\end{figure}
+
+Cold runs include process start, input, evaluation and output. Resident updates instead change 0.1\% of entries by arrivals, mapping changes or prediction updates. The 126 comparisons with a resident rebuild agree on the reported scores and counts. At one million units the median mapping update takes 0.333~ms, against 11.97~ms for rebuilding the resident state (Table~S3).
+
+\subsection{Scoring identities (Theorem 3)}
+
+The Radon--Nikodym derivative between the two view measures is $m_i/\bar m$. With $g_i$ the average view statistic, $\E_F g=\E_U[m_i g_i]/\bar m$ and $\E_R g=\E_U[g_i]$. Their difference is the covariance divided by $\bar m$. For Brier loss the other part of the shift is
+\begin{equation}
+ \E_R[(p-y)^2]-\E_U[(\bar p-y)^2]
+ =\frac1n\sum_i\frac{1}{m_i}\sum_j(p_{ij}-\bar p_i)^2.
+\end{equation}
+For BA normalize the multiplicity by its own class mean within each class. For precision and F1 use weighted true positive, false positive and false negative masses. Writing $Q=N/D$, $\delta N=N_F-N_R$ and $\delta D=D_F-D_R$ with both denominators positive gives
+\begin{equation}
+ Q_F-Q_R=\frac{D_R\delta N-N_R\delta D}{D_R(D_R+\delta D)} .
+\end{equation}
+For AUROC integrate the concordance kernel against the product of the two weighted conditional score laws. Ties count as one half. For calibration error with fixed bins, sum the absolute differences between positive mass and predicted probability mass within each bin. Empty bins contribute zero.
+
+For average precision write $A(\pi,H)$ for noninterpolated average precision, with prevalence $\pi$ and conditional score laws $H=(H_+,H_-)$. Setting $\bar H(t)=H([t,1])$ gives
+\begin{equation}
+ A(\pi,H)=\sum_{t:H_+(\{t\})>0}H_+(\{t\})
+ \frac{\pi\bar H_+(t)}{\pi\bar H_+(t)+(1-\pi)\bar H_-(t)} .
+\end{equation}
+For $a_{ij}=A(\pi_i,H_j)$, $i,j\in\{R,F\}$, changing prevalence first contributes $a_{FR}-a_{RR}$ and changing it last contributes $a_{FF}-a_{RF}$. Average the two paths to obtain the prevalence contribution. The analogous conditional-law contribution completes $a_{FF}-a_{RR}$ by cancellation. The full shift includes the preceding $A_R-A_U$ aggregation difference. These computations use one threshold per tied score.
+
+\subsection{Prediction panels and resampling}
+
+The RGB ledger has 2,341 staged training and 810 test units on InspecSafe-V1. The eligible training subset has 2,334 units. We check 8,348 staged images across the three datasets by canonical digest. The original convolutional fine-tuning schedules use $96\times96$ inputs and batches of 48. ConvNeXt-Tiny, Swin-Tiny and ViT-B/16 use $224\times224$ inputs and batches of 16. Both schedules run for two epochs with AdamW, learning rate $2\times10^{-4}$ and weight decay 0.01. Frozen probes use standardized training-split embeddings at $224\times224$, 80 full-batch AdamW steps at $3\times10^{-3}$ and explicit $L_2$ penalty 0.005. Model names with (u) in the figures indicate unit-balanced training. All other ResNet-18 frame variants use the frame sampling schedule. At evaluation the threshold is 0.5. The external panels use the original splits of MPDD and AeBAD, with 888 and 521 training views respectively. Both external training partitions contain only normal examples.
+
+Run accounting distinguishes configurations from repetitions. The 490 base runs include 400 original runs with 20 metadata-only controls and 90 additional fits across three datasets. For the retraining intervention, three scopes, two removal policies, 15 configurations and five seeds give 450 fits. Nine seed-42 verification runs bring the total to 949. Pointwise intervals for the interactions resample the same units across all arms and seeds within each label and near/far stratum. The 10,000 bootstrap replicates use random seeds 202612011 through 202612013 for the three scopes. The displayed intervals quantify variation in the test sample at the fitted models. They are neither simultaneous intervals nor uncertainty estimates for the number of physical assets.
+
+\section{Extrema and sign certificates}
+
+\subsection{Shared deletions (Theorem 4)}
+
+\paragraph{Class prefixes.}
+For class $y$ only $0\le j_y\le\min(|S_y|,n_y-1)$ is feasible. With the article's notation, the retained class sum after the worst $j_y$ deletions is $s_y-P_y(j_y)$. For a single BA budget, cache running minima of the class-0 means and scan $j_1$, looking up the best class-0 value allowed by $B-j_1$. This takes $O(B)$ after preprocessing. For the full curves, tabulate the best value at each exact total and then take prefix minima over totals. Brier uses the pooled denominator. Rational arithmetic here concerns the stored predictions. The operation counts exclude bit complexity.
+
+\paragraph{One seed of F1.}
+Fix the two deletion counts and let $P$ be the retained positive count. A model with $t$ true positives and $f$ false positives scores $2t/(P+t+f)$. On positives, deleting a $(1,0)$ prediction pair before either concordant type weakly decreases the difference, and deleting $(0,1)$ comes last. On negatives use the reverse priority. This follows from coordinatewise monotonicity at fixed $P$. Among concordant deletions, let $x$ and $z$ count removed $(1,1)$ pairs on positives and negatives. Each ranges over an independent integer interval determined by the remaining quota and the two concordant counts. The difference takes the form
+\begin{equation}
+ f(x,z)=\frac{2(A_a-x)}{D_a-x-z}-\frac{2(A_b-x)}{D_b-x-z},
+\end{equation}
+where the constants absorb all fixed choices and the retained $P$. Along a diagonal $x+z=s$ the function is affine in $x$. Each integer diagonal has its endpoints on rectangle edges. Along an edge the derivative is $c_1/(b_1-v)^2-c_2/(b_2-v)^2$ with positive denominators before squaring. It vanishes identically, has constant sign or has at most one interior root, found by equating square roots when the coefficients have like sign. Test endpoints and integers adjacent to that root on each edge. Eight label--prediction counts take linear preprocessing, followed by constant work for each quota pair.
+
+\paragraph{Five seeds of F1.}
+Group identical labels and prediction vectors across the ten model--seed columns. A shared retention count per signature determines every confusion matrix. For fixed class quotas any permutation pairing the seeds of the two models leaves their mean difference unchanged. Minimize each paired difference independently with the single-seed rule and average. This relaxes the common mask, so every permutation gives a lower bound. The greatest of these bounds is still valid.
+
+A second relaxation bounds the retained signature counts by an integer box. For each signed term $v_j2t_j/D_j$, $v_j=\pm1/5$, choose an anchor $\alpha_j$. Write it as
+\begin{equation}
+ v_j\alpha_j+v_j(2t_j-\alpha_j D_j)/D_j .
+\end{equation}
+If $0<l_j\le D_j\le u_j$, replacing the reciprocal by whichever endpoint of $[1/u_j,1/l_j]$ yields the smaller product is conservative. Enumerate the reciprocal choices and minimize the resulting linear expressions over the count constraints. A nonnegative lower bound rules out a strict defeat. Otherwise, split a nonsingleton interval into disjoint subintervals and continue, evaluating the rational expression at singleton leaves. In an endpoint search pruning must instead compare the node bound with the best attained endpoint. The search is finite and may be exponential.
+
+\paragraph{AUROC.}
+Let $h_{ij}$ be the sum over seeds of twice the concordance difference for positive $i$ and negative $j$. For retention bits $r_i,s_j$ the sign is that of $Z=\sum h_{ij}r_i s_j$. All feasible denominators are positive. At fixed class quotas, allow each retained column to choose its own best retained rows, respecting immutable units. Then choose the best columns under the column quota. This is a lower bound because the relaxation forgets the shared row set. Transposing and taking the larger bound improves it. If neither bound excludes reversal, search the outstanding quotas exactly by enumerating or branching on one class and optimizing the other by sorting. Of 780 expanded AUROC records, 647 require only the outer test and 133 use additional quota search.
+
+An equivalent integer formulation introduces $0\le z_{ij}\le r_i,s_j$ and $z_{ij}\ge r_i+s_j-1$. Minimizing the deletion count subject to $\sum h_{ij}z_{ij}\le-1$ gives the strict threshold because $Z$ is integral. This formulation explains the sign condition. The expanded certificates use quota bounds. For all metrics a witness and the exclusion of every smaller budget suffice. A no-reversal result requires exclusion over the whole scope. A nominal tie does not enter this search.
+
+\subsection{Other ways to change the evaluation population (Theorem 5)}
+
+\paragraph{Merging records.}
+A component $g$ removes mass $m_g=|g|-1$ and sum $m_g\bar d_g$. Let $V_g(j,h)$ be the maximum removed sum for $j$ merged groups of total removed mass $h$ among the first $g$. Initialize $V_0(0,0)=0$ and unreachable entries to $-\infty$. Partitioning by selection of the last group gives
+\begin{equation}
+ V_g(j,h)=\max\{V_{g-1}(j,h),\ V_{g-1}(j-1,h-m_g)+m_g\bar d_g\}.
+\end{equation}
+Subtract the result from the original numerator and divide by remaining mass. For BA use a table per class and combine attainable states within the overall budget. Minima of removed sums give the opposite endpoints. The analysis considers equal fractional weights within each merged group, with no new model inference.
+
+For AUROC, the product of retained positive and negative masses gives a positive denominator $D$ and the paired numerator $N$ is quadratic in group decisions. If a relaxation gives $N-\alpha D\ge b$ on a node with $0<l\le D\le u$, then the ratio is at least $\alpha+b/l$ for $b<0$ and $\alpha+b/u$ otherwise. For a signed F1 term, let removal of groups subtract $a$ from the numerator and $d$ from the denominator. The change is $(Nd-aD)/(D(D-d))$, with the sign weight included in the numerator. Its numerator adds over removed groups. Bound each negative contribution with the smallest permitted positive denominator and each positive one with the largest. Summing the most negative permitted group contributions up to the count budget is conservative. Negating the objective gives upper bounds. A stopped search retains a valid parent enclosure. A feasible selection supplies an inner witness and need not attain the outer endpoint.
+
+\paragraph{Completions.}
+Enumerate feasible missing positive and negative counts with the same labels for both models. To maximize the difference, assign the missing positives score one for the first model and zero for the second. Reverse these scores on missing negatives. This simultaneously improves the first model's correctness, squared loss, threshold counts and every affected concordance, with half credit at ties. The reverse assignment minimizes the difference. Both assignments are feasible under independent scores, so the bounds are sharp. Calibration bins can change under score movement and are excluded.
+
+\section{Verification plans and sequential observations}
+
+\subsection{From bad masks to a compact plan (Theorems 6 and 7)}
+
+At fixed thresholds a plan is feasible precisely when no bad deletion mask avoids it. Only minimal bad masks need to be stored, though they may be numerous. Take even $m$ optional contributions of $1/m$, a fixed contribution $-(m+1)/(2m)$ and threshold zero. The sum after $j$ deletions is $(m-1-2j)/(2m)$. Exactly the $\binom{m}{m/2}$ sets of size $m/2$ are minimal failures.
+
+For explicit one-hit lists the weighted greedy rule charges each newly covered list an equal share of the selected action's cost. With $q$ lists still uncovered an optimal cover of cost $C^*$ has an action costing at most $C^*/q$ per newly covered list by averaging. Greedy pays no more per list. Summing charges gives $C^*H_K$. This argument depends on the number of lists supplied. It gives no $H_K$ guarantee for the margin heuristic on $K$ model comparisons.
+
+For a class floor $\theta_y$, form every increasing prefix $P$ of the optional contributions sorted in ascending order, grouping ties and including the empty prefix. Write $C_y$ for immutable records and $S_y$ for candidates. The inequalities are
+\begin{align}
+ \sum_{i\in C_y\cup P}(d_i-\theta_y)+
+ \sum_{i\in S_y\setminus P}(d_ix_i-z_i)&\ge0,\qquad \theta_0+\theta_1\ge2\tau,\\
+ l_y x_i\le z_i&\le u_y x_i,\\
+ \theta_y-u_y(1-x_i)\le z_i&\le\theta_y-l_y(1-x_i).
+\end{align}
+Take $l_y$ as the unlocked minimum and $u_y$ as the fully retained mean, with $\theta_y\in[l_y,u_y]$. The last two lines force $z_i=0$ or $\theta_y$ according to $x_i$. Each prefix plus the remaining locked units is feasible. At least one prefix contains exactly the candidates with negative shifted value. It gives the adversarial minimum, proving sufficiency. If a class contains no candidates the empty prefix alone suffices.
+
+Without anchors, take a single immutable negative-class record of contribution $-1/2$ and a sole positive-class candidate of contribution $1$. Preserving both classes forces the pooled mean to be $1/4$. At threshold zero no lock is needed. Dropping the class requirement would incorrectly demand the positive record be locked.
+
+For the running comparison let $r_y$ be a lock quota. The best locks are a descending prefix. Among the optional records outside that prefix the worst $j$ deletions remove the next $j$ entries. Using descending prefix sums from the article, the best guaranteed BA difference at total cost $r$ is therefore
+\begin{equation}
+ F(r)=\max_{r_0+r_1=r}\frac12\sum_{y=0}^1
+ \min_{0\le j\le |S_y|-r_y}
+ \frac{s_y-P_y(r_y+j)+P_y(r_y)}{n_y-j}.
+\end{equation}
+The maximum ranges over feasible quotas. Swapping a smaller locked contribution for a larger unlocked one raises or preserves the sum of the locked entries plus the smallest retained optional entries at every fixed count. The two independent inner minima are valid because there is no shared cap on remaining deletions. The accompanying CSV gives both curves as fractions over all 384 budgets. After the simulated exclusion, subtract its contribution from $s_y$, reduce $n_y$ by one and drop it from $S_y$. Solve once without restrictions and once with the surviving proposals included in the class totals but omitted from the optional prefixes. The two optima coincide at the first positive budget. The file \texttt{case\_replan.json} records the eleven additions, breaking ties by unit identifier.
+
+The nonuniform prices assign scene costs of 2, 4, 5, 3 and 4 to coal conveyor, metallurgy, oil and chemical, power and tunnel records. Add two for wheeled or one for rail service and the numerical identifier modulo three. These are reproducible design weights. The integer covering benchmarks use an 11\% regional quota, positive background and sparse long-range increments. Each exact synthetic solve has a 600-second budget. We report solver status and separately check feasibility on release instances. The 22-row and 79-row solutions with F1 use a reverse deletion sweep after greedy construction.
+
+\subsection{Observation and cancellation (Theorems 8 and 9)}
+
+Every sound observation intersects the current family with a set containing the actual mask. By induction the actual mask survives every finite history, including a history selected by a stopping rule. A certificate that held on a previous family still holds on the intersection. With numerical guard $\delta=10^{-12}$ we issue strict signs only beyond $\pm\delta$. For $\varepsilon>0$ we require both endpoints inside $[-\varepsilon+\delta,\varepsilon-\delta]$ for indifference, testing signs first. A set needs each lower bound at least $-\varepsilon+\delta$ for positive tolerance. This one-sided comparison does not define a transitive relation.
+
+G3 uses a logistic exclusion probability with logit $(c-0.98)/0.008$ for similarity $c$. G4 ignores similarity and samples 192 units without replacement. Both use 20 seeds. The G4 draw size is hidden from the auditor. Bounds allow all remaining subsets and Expected still uses the fixed G3 prior. In G1 and G2 a deterministic policy needs one run per objective and tolerance, while random ordering has 20. Hence $[2(5+20)+2(6\cdot20)]\cdot3\cdot6=5,220$ trajectories across three objectives and six tolerances. Similarity ranks by cosine, uncertainty by vote entropy. The joint milestone counts 34 comparisons per metric. The reported top-set checks include the additional within-method pairs needed to assess all outsiders.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.95\linewidth]{figures/figS2_active.pdf}
+\caption{The first time 92 comparisons are settled and the first certificate for A versus B on the same joint Minimax trajectory ($\varepsilon=0.01$). Thin lines pair observations within each world. Navy lines join means. At first issuance B leads in 18 G3 worlds (triangles). The other two G3 worlds and all 20 G4 worlds reach indifference (squares). Some endpoints coincide.}
+\end{figure}
+
+For the patrol experiments, travel uses the capped distance $d=\min(1,|i-j|/250)$ between sequence numbers. Within one scene travel costs $1+2d$. Across scenes it costs $10+|s_i-s_j|+d$ for indexed scenes. Service costs one plus the sum of platform capability charges $(0.8,0.7,0.5,1.4,0.3)$ in the recorded sensor order, plus 0.65 for a ranking query. The factor $\rho$ multiplies both rail costs. This construction permits matched comparisons without assuming that identifier distance measures metres. Two universal checks in each of five scenes create ten claims. A failed attempt costs time and yields no evidence. Fixed routes put that site at the back of the queue. An adaptive route may select it at the next dispatch. The first verified counterexample ends that claim's remaining exclusive work. Actions also serving live objectives remain eligible. Serializing completions preserves the same evidence restrictions as the sequential case.
+
+A dispatch targets strict first and top-three places plus all ten scene requirements. Two scenes admit full reacquisition, one admits only the image and log pair, and two fail both checks. At each available site sum the scene terms $0.015+0.14m+0.23z+1/n_s$ for live claims, where $m$ is the missing fraction of the platform sensor suite, $z$ indicates a missing header and $n_s$ counts remaining sites for that claim. Add 13 times the expected fractional BA width reduction, then divide by travel plus service cost. The patrol uses current widths, floored at $10^{-12}$. Count unresolved pairs if at least one model has fewer than three certified superiors, doubling the weight when either model could lead. Choose the largest ratio on each available platform. Once all strict targets hold, the full policy stops dispatching and charges any work already in progress. Static pruning follows the initial order and skips redundant scene visits while retaining all ranking candidates. The adaptive variant without scene pruning keeps both scene terms in the priority score at every site and visits all sites to success even after certification. This changes both ordering and termination.
+
+We replay each mission across six tolerances. BA and scene progress are integrated as right-continuous percentages up to the paired open-loop cost, extending the last state when a route ends early. The active checks comprise 75,266,638 pair and 451,342 top-set decisions. The patrols contribute 851,748,503 pair and 62,887,204 set checks. These are repeated evaluations on shared trajectories.
+
+\section{Experimental tables and replication guide}
+
+The \href{https://github.com/perceptie/pace-industrial-inspection-audit}{public repository} separates release validation, frozen predictions and decision experiments. Run \texttt{python scripts/verify\_repository.py --check-sha256} from its root to check the manifest and regenerate the tables. Run \texttt{python scripts/replay\_case.py} for the conveyor example. The scripts use released predictions and a simulated site response. Retraining requires the separately documented upstream images and weights.
+
+Tables~S1--S3 describe the release rules and runtime measurements. Tables~S4--S8 follow the scoring and training comparisons. Tables~S9--S11 give the order, repair and patrol results. In the tables, Eco.\ denotes the release claims, Ctrl.\ the controlled cases, and DiD the near-minus-far difference of the two removal arms. Point estimates of scores and interactions use raw metric units unless a percent sign is shown.
+
+\input{appendix_tables}
+\end{document}

@@ -7,6 +7,7 @@ Verifies:
   3. Byte-identical regeneration of supplementary/appendix_tables.tex (Tables S1-S11)
   4. Graphical Abstract dimensions, PPTX metadata cleanliness, and Highlights length compliance
   5. Portable syntax and path resolution for the Blender 3D scene script
+  6. Exact case replay, rational frontiers and the revised conditional plan
 """
 import argparse
 import csv
@@ -46,16 +47,20 @@ def main():
         check(manifest.is_file(), "SHA256SUMS.txt present")
         ok = 0
         bad = []
+        seen = set()
         for line in manifest.read_text().splitlines():
             if not line.strip():
                 continue
             want, rel = line.split("  ", 1)
+            if rel in seen or pathlib.Path(rel).is_absolute() or ".." in pathlib.Path(rel).parts:
+                raise ValueError(f"Duplicate or invalid manifest path: {rel}")
+            seen.add(rel)
             p = ROOT / rel
             if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != want:
                 bad.append(rel)
             else:
                 ok += 1
-        check(not bad, f"SHA-256 manifest verified ({ok} passed, {len(bad)} failed)")
+        check(ok > 0 and not bad, f"SHA-256 manifest verified ({ok} passed, {len(bad)} failed)")
 
     # 2. Highlights & Graphical Abstract checks
     hl = SUPP / "Highlights.txt"
@@ -128,13 +133,42 @@ def main():
     bcode = (SUPP / "figures/blender_tunnel_scene.py").read_text()
     compile(bcode, "blender_tunnel_scene.py", "exec")
     check("os.path.dirname(os.path.abspath(__file__))" in bcode, "Blender script output path is portable")
-    for fn in [
-        "fig4_scaling_and_shacl.pdf", "fig5_scoring_distortion.pdf",
-        "fig6_visual_forensics_strata.pdf", "fig7_causal_retraining_did.pdf",
-        "fig8_hasse_dominance_15models.pdf", "fig9_repair_dichotomy_optimality.pdf",
-        "fig10_active_and_robots.pdf",
-    ]:
-        check((SUPP / "figures" / fn).is_file(), f"Vector figure present: {fn}")
+    figures = SUPP / "figures"
+    stems = (
+        "fig1_scene", "fig2_contract", "fig3_scoring", "fig4_retraining",
+        "fig5_order", "fig6_frontier", "fig7_cost", "fig8_feedback",
+        "fig9_patrol", "figS1_scaling", "figS2_active", "graphical_abstract",
+    )
+    for stem in stems:
+        p = figures / (stem + ".pdf")
+        check(p.is_file() and p.read_bytes().startswith(b"%PDF-"), f"Figure present: {stem}")
+    for stem in ("fig1_scene", "fig2_contract", "fig8_feedback", "Graphical_Abstract"):
+        with zipfile.ZipFile(SUPP / (stem + ".pptx")) as deck:
+            slide = deck.read("ppt/slides/slide1.xml")
+            check(slide.count(b"<p:sp>") >= 5 and slide.count(b"<a:t>") >= 5,
+                  f"Native PowerPoint text and shapes: {stem}")
+
+    # 7. Replay the case with the audit and ranking engines. Reconstruct both
+    #    entire frontiers separately from the expanded prediction panel.
+    receipt = json.loads(subprocess.check_output(
+        [sys.executable, "-B", str(ROOT / "scripts/replay_case.py")], text=True))
+    check(receipt["status"] == "PASS" and receipt["kappa"] == 3 and
+          receipt["minimum_unit_locks"] == 113 and receipt["queries_scored"] == 383,
+          "Exact BA comparison, lock plan, minimax query and simulated feedback")
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(figures))
+    from case_frontier import frontiers, replan
+    revised = replan(RES)
+    check(revised == json.loads((figures / "case_replan.json").read_text()) and
+          revised["minimum_clean_locks"] == 123 and len(revised["additional_proposals"]) == 11,
+          "Replanned list reuses 112 proposals and extends them to the minimum of 123")
+    budget_rows = frontiers(RES)
+    with (figures / "case_frontier.csv").open(newline="") as source:
+        header, *actual = csv.reader(source)
+    check(header == ["budget", "min_BA_gap_at_most_deletions", "max_floor_exact_clean_locks",
+                     "negative_class_locks", "positive_class_locks"] and
+          len(actual) == 384 and actual == [list(map(str, r)) for r in budget_rows],
+          "Every rational deletion and verification bound at all 384 budgets")
 
     print("\n" + ("ALL REPOSITORY CHECKS PASSED (0 FAILURES)!" if not errors else f"FAILED {len(errors)} CHECKS!"))
     sys.exit(0 if not errors else 1)
