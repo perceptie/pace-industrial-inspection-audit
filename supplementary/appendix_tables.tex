@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\caption{Agreement with the release contracts and the effect of removing one mechanism at a time. Errors are disjoint. False passes and blocks concern decidable claims. Forced verdicts concern the 79 open claims, of which Flat, Tabular-Deequ and SHACL-2V pass 44, 25 and 18 respectively. The right side uses controlled cases.}
+\caption{Audit results on published snapshots and component removal tests on controls. Errors are disjoint. False passes and blocks concern decidable claims. Forced verdicts concern the 79 open claims, of which Flat, Tabular-Deequ and SHACL-2V pass 44, 25 and 18 respectively. The right side uses controlled cases.}
 \label{tab:s1-ablation}
 \scriptsize
 \begin{tabular}{@{}lrrrrr@{\hspace{14pt}}lrr@{}}
@@ -20,7 +20,7 @@ SHACL-2V & $64$ & $8$ & $13$ & $79$ & $67$ & \texttt{digest} & $151$ & $9$ \\
 
 \begin{table}[!htbp]
 \centering
-\caption{The ten adversarial disagreements in the legacy three-field interface. The current Python, SQLite and incremental paths agree on all six fields of 355 records.}
+\caption{Disagreements on controlled adversarial cases under the legacy three-field interface. The current Python, SQLite and incremental paths agree on all six fields of 355 records.}
 \label{tab:s2-cpp-audit}
 \scriptsize
 \begin{tabular}{@{}llll@{}}
@@ -43,7 +43,7 @@ Adversarial bundle & Claim ID & Reference (Py/SQL/Delta) & Archived \texttt{pace
 
 \begin{table}[!htbp]
 \centering
-\caption{Cold full audit time in seconds and peak resident memory in MiB. The final columns compare resident updates affecting 0.1\% of crosswalk entries with a resident rebuild. Seven repetitions per cell.}
+\caption{Cold full audit time in seconds and peak resident memory in MiB. The last columns compare updates affecting 0.1\% of crosswalk entries with a resident rebuild. Seven repetitions per cell.}
 \label{tab:s3-a1}
 \scriptsize
 \begin{tabular}{@{}rrrrrr@{}}
@@ -62,9 +62,9 @@ $1,000,000$ & $1.8123$ / $90.2$ & $10.7072$ / $110.6$ & $0.0538$ / $22.9$ & $0.3
 
 \begin{table}[!htbp]
 \centering
-\caption{Unit and frame scores on InspecSafe-V1, averaged over five seeds. Each entry gives $U$ followed by $F$. The metadata control is excluded from the RGB ranking.}
+\caption{InspecSafe-V1 RGB results in descending order of mean unit BA over five seeds. Each entry gives $U$ followed by $F$. The metadata control below the rule is excluded from the ranking.}
 \label{tab:s4-scores}
-\scriptsize
+\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Configuration & BA ($U$ / $F$) & AUROC ($U$ / $F$) & F1 ($U$ / $F$) & Brier ($U$ / $F$) \\
@@ -73,7 +73,6 @@ Configuration & BA ($U$ / $F$) & AUROC ($U$ / $F$) & F1 ($U$ / $F$) & Brier ($U$
 \texttt{Swin-Tiny-LP / frame} & $0.9149$ / $0.9137$ & $0.9514$ / $0.9520$ & $0.8787$ / $0.8304$ & $0.0625$ / $0.0601$ \\
 \texttt{MV-AttnMIL-R50 / bag} & $0.9147$ / $0.9147$ & $0.9660$ / $0.9655$ & $0.9016$ / $0.8928$ & $0.0494$ / $0.0355$ \\
 \texttt{ConvNeXt-Tiny-FT / frame} & $0.9144$ / $0.9148$ & $0.9942$ / $0.9949$ & $0.9027$ / $0.9011$ & $0.0471$ / $0.0311$ \\
-\texttt{Leaked-Meta+R18 / frame} & $0.9139$ / $0.9051$ & $0.9714$ / $0.9694$ & $0.8625$ / $0.7735$ & $0.0770$ / $0.0869$ \\
 \texttt{ConvNeXt-Tiny-LP / frame} & $0.9114$ / $0.9056$ & $0.9700$ / $0.9692$ & $0.8756$ / $0.8144$ & $0.0598$ / $0.0620$ \\
 \texttt{ResNet-18-Frozen-LP / frame} & $0.9112$ / $0.9009$ & $0.9681$ / $0.9652$ & $0.8579$ / $0.7635$ & $0.0799$ / $0.0918$ \\
 \texttt{ViT-B16-LP / frame} & $0.9049$ / $0.8987$ & $0.9557$ / $0.9564$ & $0.8620$ / $0.7915$ & $0.0728$ / $0.0751$ \\
@@ -85,15 +84,17 @@ Configuration & BA ($U$ / $F$) & AUROC ($U$ / $F$) & F1 ($U$ / $F$) & Brier ($U$
 \texttt{MobileNetV3-Large-FT / frame} & $0.8268$ / $0.8254$ & $0.9743$ / $0.9754$ & $0.7892$ / $0.7828$ & $0.0875$ / $0.0585$ \\
 \texttt{ViT-B16-FT / frame} & $0.7911$ / $0.7919$ & $0.9153$ / $0.9126$ & $0.6586$ / $0.6329$ & $0.1155$ / $0.0848$ \\
 \texttt{Unsup-Mahalanobis-R50 / normal-only} & $0.6344$ / $0.6300$ & $0.7541$ / $0.7534$ & $0.4478$ / $0.4080$ & $0.1751$ / $0.1423$ \\
+\midrule
+\texttt{Leaked-Meta+R18 / frame} & $0.9139$ / $0.9051$ & $0.9714$ / $0.9694$ & $0.8625$ / $0.7735$ & $0.0770$ / $0.0869$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
-\caption{Numerical residuals for the change of scoring measure. The expanded panel covers $16\times5$ official and $5\times10\times5$ held-out scene cells. The original 300 omit six additional official configurations. Metallurgy lacks anomalies. Maxima use defined entries only. The source file also reports pooled scores.}
+\caption{Residuals of the eight Radon--Nikodym (RN) identities and related covariance and ratio checks. The expanded panel covers $16\times5$ official and $5\times10\times5$ held-out scene cells. The original 300 omit six additional official configurations. Metallurgy lacks anomalies. Maxima use defined entries only. The source file also reports pooled scores.}
 \label{tab:s5-rn}
-\scriptsize
+\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Identity family & Metric / algebraic term & Defined & Undef. & Max res.\ (300) & Max res.\ (330) \\
@@ -120,7 +121,7 @@ Cov./Ratio & \texttt{F1\_crossmultiplied} & $330$ & $0$ & \texttt{1.769e-16} & \
 
 \begin{table}[!htbp]
 \centering
-\caption{Where visually close views occur. The unit counts use at least one qualifying view pair. The external training splits have only normal examples. At threshold 0.5 both fine-tuning groups there predict normal throughout, so their accuracies equal one minus prevalence.}
+\caption{Prevalence and cross-split neighbours by release stratum. The unit counts use at least one qualifying view pair. The external training splits have only normal examples. At threshold 0.5 both fine-tuning groups there predict normal throughout, so their accuracies equal one minus prevalence.}
 \label{tab:s6-strata}
 \scriptsize
 \begin{tabular}{@{}llrrrrr@{}}
@@ -154,7 +155,7 @@ AeBAD & \texttt{view} & $372/372$ & $0.753/0.753$ & $0/0/10$ & $0.2473$ & $0.247
 \clearpage
 \begin{table}[!htbp]
 \centering
-\caption{Interactions for training groups and contrasts. Each upper line gives the estimate and number of seeds agreeing in sign. Each lower line gives the paired 95\% pointwise interval. Brier is a loss. Modern groups comprise ConvNeXt, Swin and ViT.}
+\caption{Interactions for training groups and contrasts. Each upper line gives the estimate and number of seeds agreeing in sign. Each lower line gives the paired 95\% pointwise interval. Brier is a loss. The modern group includes ConvNeXt, Swin and ViT.}
 \label{tab:s7-did-group}
 \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
@@ -230,7 +231,7 @@ FT8-LP5 & $-0.0436$ (4/5) & $-0.0460$ (4/5) & $+0.0194$ (4/5)\\
 \clearpage
 \begin{table}[!htbp]
 \centering
-\caption{Interactions for all 15 configurations. The upper line gives the estimate and number of training seeds agreeing in sign. The lower line gives a paired 95\% pointwise interval conditional on those fits. The suffix (u) denotes unit-balanced sampling. A negative interaction indicates a relative loss on flagged units.}
+\caption{Training interactions for the 15 RGB configurations at the two broader screens. The upper line gives the estimate and number of training seeds agreeing in sign. The lower line gives a paired 95\% pointwise interval conditional on those fits. The suffix (u) denotes inverse view-count weighting of frame losses. A negative interaction indicates a relative loss on flagged units.}
 \label{tab:s8-did-model}
 \footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{0.96}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
@@ -304,7 +305,7 @@ ViT LP & $-0.0633$ (5/5) & $-0.0198$ (5/5) & $-0.1009$ (5/5)\\
 
 \clearpage
 \begin{longtable}{@{}lllrrrrrr@{}}
-\caption{Non-reversals and first defeats in the expanded panels. Ties are nominal. Safe counts initial leads that cannot reverse, allowing subsequent ties. A cover is an edge of the transitive reduction. Infinite budgets are scope-specific.}\label{tab:s9-kappa}\\
+\caption{Ranking guarantees across the twelve combinations of release and exclusion scope. Ties are nominal. Safe counts initial leads that cannot reverse, allowing subsequent ties. A cover is an edge of the transitive reduction. Infinite budgets are scope-specific.}\label{tab:s9-kappa}\\
 \toprule
 Dataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\kappa^*$ & Top-3 $\kappa^*$ \\
 \midrule
@@ -315,87 +316,89 @@ Dataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\kappa^*$ & Top-
 \endhead
 \bottomrule
 \endfoot
-\texttt{inspec} & S1 & BA & $105$ & $0$ & $96$ & $17$ & $\infty$ & $1$ \\
-\texttt{inspec} & S1 & Brier & $105$ & $0$ & $104$ & $15$ & $\infty$ & $\infty$ \\
-\texttt{inspec} & S1 & F1 & $105$ & $0$ & $100$ & $19$ & $\infty$ & $\infty$ \\
-\texttt{inspec} & S1 & AUROC & $105$ & $0$ & $102$ & $17$ & $3$ & $\infty$ \\
-\texttt{inspec} & S2 & BA & $105$ & $0$ & $90$ & $20$ & $\infty$ & $1$ \\
-\texttt{inspec} & S2 & Brier & $105$ & $0$ & $102$ & $17$ & $\infty$ & $\infty$ \\
-\texttt{inspec} & S2 & F1 & $105$ & $0$ & $97$ & $22$ & $\infty$ & $\infty$ \\
-\texttt{inspec} & S2 & AUROC & $105$ & $0$ & $99$ & $21$ & $2$ & $26$ \\
-\texttt{inspec} & S3 & BA & $105$ & $0$ & $71$ & $21$ & $99$ & $1$ \\
-\texttt{inspec} & S3 & Brier & $105$ & $0$ & $79$ & $28$ & $\infty$ & $92$ \\
-\texttt{inspec} & S3 & F1 & $105$ & $0$ & $86$ & $28$ & $\infty$ & $\infty$ \\
-\texttt{inspec} & S3 & AUROC & $105$ & $0$ & $74$ & $36$ & $1$ & $15$ \\
-\texttt{inspec} & all & BA & $105$ & $0$ & $0$ & $0$ & $12$ & $1$ \\
-\texttt{inspec} & all & Brier & $105$ & $0$ & $0$ & $0$ & $17$ & $8$ \\
-\texttt{inspec} & all & F1 & $105$ & $0$ & $0$ & $0$ & $12$ & $11$ \\
-\texttt{inspec} & all & AUROC & $105$ & $0$ & $0$ & $0$ & $1$ & $2$ \\
-\texttt{MPDD} & S1 & BA & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{MPDD} & S1 & Brier & $45$ & $0$ & $42$ & $9$ & $10$ & $1$ \\
-\texttt{MPDD} & S1 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{MPDD} & S1 & AUROC & $45$ & $0$ & $31$ & $15$ & $41$ & $53$ \\
-\texttt{MPDD} & S2 & BA & $45$ & $10$ & $13$ & $7$ & $77$ & $84$ \\
-\texttt{MPDD} & S2 & Brier & $45$ & $0$ & $38$ & $9$ & $8$ & $1$ \\
-\texttt{MPDD} & S2 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{MPDD} & S2 & AUROC & $45$ & $0$ & $1$ & $1$ & $21$ & $16$ \\
-\texttt{MPDD} & S3 & BA & $45$ & $10$ & $0$ & $0$ & $41$ & $72$ \\
-\texttt{MPDD} & S3 & Brier & $45$ & $0$ & $20$ & $8$ & $7$ & $1$ \\
-\texttt{MPDD} & S3 & F1 & $45$ & $10$ & $33$ & $11$ & $104$ & $181$ \\
-\texttt{MPDD} & S3 & AUROC & $45$ & $0$ & $0$ & $0$ & $20$ & $14$ \\
-\texttt{MPDD} & all & BA & $45$ & $10$ & $0$ & $0$ & $41$ & $32$ \\
-\texttt{MPDD} & all & Brier & $45$ & $0$ & $5$ & $4$ & $7$ & $1$ \\
-\texttt{MPDD} & all & F1 & $45$ & $10$ & $25$ & $25$ & $103$ & $30$ \\
-\texttt{MPDD} & all & AUROC & $45$ & $0$ & $0$ & $0$ & $20$ & $14$ \\
-\texttt{AeBAD} & S1 & BA & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S1 & Brier & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S1 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S1 & AUROC & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S2 & BA & $45$ & $10$ & $34$ & $9$ & $12$ & $\infty$ \\
-\texttt{AeBAD} & S2 & Brier & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S2 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S2 & AUROC & $45$ & $0$ & $42$ & $11$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S3 & BA & $45$ & $10$ & $6$ & $6$ & $4$ & $5$ \\
-\texttt{AeBAD} & S3 & Brier & $45$ & $0$ & $42$ & $9$ & $39$ & $10$ \\
-\texttt{AeBAD} & S3 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
-\texttt{AeBAD} & S3 & AUROC & $45$ & $0$ & $25$ & $17$ & $16$ & $48$ \\
-\texttt{AeBAD} & all & BA & $45$ & $10$ & $0$ & $0$ & $2$ & $2$ \\
-\texttt{AeBAD} & all & Brier & $45$ & $0$ & $2$ & $2$ & $18$ & $6$ \\
-\texttt{AeBAD} & all & F1 & $45$ & $10$ & $25$ & $25$ & $605$ & $47$ \\
-\texttt{AeBAD} & all & AUROC & $45$ & $0$ & $0$ & $0$ & $14$ & $45$ \\
+InspecSafe-V1 & S1 & BA & $105$ & $0$ & $96$ & $17$ & $\infty$ & $1$ \\
+InspecSafe-V1 & S1 & Brier & $105$ & $0$ & $104$ & $15$ & $\infty$ & $\infty$ \\
+InspecSafe-V1 & S1 & F1 & $105$ & $0$ & $100$ & $19$ & $\infty$ & $\infty$ \\
+InspecSafe-V1 & S1 & AUROC & $105$ & $0$ & $102$ & $17$ & $3$ & $\infty$ \\
+InspecSafe-V1 & S2 & BA & $105$ & $0$ & $90$ & $20$ & $\infty$ & $1$ \\
+InspecSafe-V1 & S2 & Brier & $105$ & $0$ & $102$ & $17$ & $\infty$ & $\infty$ \\
+InspecSafe-V1 & S2 & F1 & $105$ & $0$ & $97$ & $22$ & $\infty$ & $\infty$ \\
+InspecSafe-V1 & S2 & AUROC & $105$ & $0$ & $99$ & $21$ & $2$ & $26$ \\
+InspecSafe-V1 & S3 & BA & $105$ & $0$ & $71$ & $21$ & $99$ & $1$ \\
+InspecSafe-V1 & S3 & Brier & $105$ & $0$ & $79$ & $28$ & $\infty$ & $92$ \\
+InspecSafe-V1 & S3 & F1 & $105$ & $0$ & $86$ & $28$ & $\infty$ & $\infty$ \\
+InspecSafe-V1 & S3 & AUROC & $105$ & $0$ & $74$ & $36$ & $1$ & $15$ \\
+InspecSafe-V1 & all & BA & $105$ & $0$ & $0$ & $0$ & $12$ & $1$ \\
+InspecSafe-V1 & all & Brier & $105$ & $0$ & $0$ & $0$ & $17$ & $8$ \\
+InspecSafe-V1 & all & F1 & $105$ & $0$ & $0$ & $0$ & $12$ & $11$ \\
+InspecSafe-V1 & all & AUROC & $105$ & $0$ & $0$ & $0$ & $1$ & $2$ \\
+\midrule
+MPDD & S1 & BA & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+MPDD & S1 & Brier & $45$ & $0$ & $42$ & $9$ & $10$ & $1$ \\
+MPDD & S1 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+MPDD & S1 & AUROC & $45$ & $0$ & $31$ & $15$ & $41$ & $53$ \\
+MPDD & S2 & BA & $45$ & $10$ & $13$ & $7$ & $77$ & $84$ \\
+MPDD & S2 & Brier & $45$ & $0$ & $38$ & $9$ & $8$ & $1$ \\
+MPDD & S2 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+MPDD & S2 & AUROC & $45$ & $0$ & $1$ & $1$ & $21$ & $16$ \\
+MPDD & S3 & BA & $45$ & $10$ & $0$ & $0$ & $41$ & $72$ \\
+MPDD & S3 & Brier & $45$ & $0$ & $20$ & $8$ & $7$ & $1$ \\
+MPDD & S3 & F1 & $45$ & $10$ & $33$ & $11$ & $104$ & $181$ \\
+MPDD & S3 & AUROC & $45$ & $0$ & $0$ & $0$ & $20$ & $14$ \\
+MPDD & all & BA & $45$ & $10$ & $0$ & $0$ & $41$ & $32$ \\
+MPDD & all & Brier & $45$ & $0$ & $5$ & $4$ & $7$ & $1$ \\
+MPDD & all & F1 & $45$ & $10$ & $25$ & $25$ & $103$ & $30$ \\
+MPDD & all & AUROC & $45$ & $0$ & $0$ & $0$ & $20$ & $14$ \\
+\midrule
+AeBAD & S1 & BA & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S1 & Brier & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S1 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S1 & AUROC & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S2 & BA & $45$ & $10$ & $34$ & $9$ & $12$ & $\infty$ \\
+AeBAD & S2 & Brier & $45$ & $0$ & $45$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S2 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S2 & AUROC & $45$ & $0$ & $42$ & $11$ & $\infty$ & $\infty$ \\
+AeBAD & S3 & BA & $45$ & $10$ & $6$ & $6$ & $4$ & $5$ \\
+AeBAD & S3 & Brier & $45$ & $0$ & $42$ & $9$ & $39$ & $10$ \\
+AeBAD & S3 & F1 & $45$ & $10$ & $35$ & $9$ & $\infty$ & $\infty$ \\
+AeBAD & S3 & AUROC & $45$ & $0$ & $25$ & $17$ & $16$ & $48$ \\
+AeBAD & all & BA & $45$ & $10$ & $0$ & $0$ & $2$ & $2$ \\
+AeBAD & all & Brier & $45$ & $0$ & $2$ & $2$ & $18$ & $6$ \\
+AeBAD & all & F1 & $45$ & $10$ & $25$ & $25$ & $605$ & $47$ \\
+AeBAD & all & AUROC & $45$ & $0$ & $0$ & $0$ & $14$ & $45$ \\
 \end{longtable}
 \clearpage
 
-\begin{table}[!htbp]
+\begin{table}[p]
 \centering
-\caption{Reported solver optima for 24 release-based instances and cost and time comparisons for 50 synthetic instances. The solver reported zero gap throughout these two groups.}
+\caption{Minimum cost on the release and performance of the greedy method on synthetic systems. The solver reported zero gap throughout. Designed costs depend on scene, platform and unit identifier.}
 \label{tab:s10-repair}
 \scriptsize
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 Cost & $\varepsilon$ & Bundle & OPT & Dual bd. & Gap & \texttt{HiGHS} (s) & Greedy/OPT & Union/OPT \\
 \midrule
-realistic & $0$ & Brier & $354$ & $354$ & $0.00\%$ & $0.28$ & $1.0282\times$ & $1.1723\times$ \\
-realistic & $0$ & BA & $1608$ & $1608$ & $0.00\%$ & $35.17$ & $1.0019\times$ & $1.0634\times$ \\
-realistic & $0$ & BA+Brier & $1608$ & $1608$ & $0.00\%$ & $90.66$ & $1.0025\times$ & $1.1132\times$ \\
+designed & $0$ & Brier & $354$ & $354$ & $0.00\%$ & $0.28$ & $1.0282\times$ & $1.1723\times$ \\
+designed & $0$ & BA & $1608$ & $1608$ & $0.00\%$ & $35.17$ & $1.0019\times$ & $1.0634\times$ \\
+designed & $0$ & BA+Brier & $1608$ & $1608$ & $0.00\%$ & $90.66$ & $1.0025\times$ & $1.1132\times$ \\
 uniform & $0$ & Brier & $64$ & $64$ & $0.00\%$ & $0.12$ & $1.0156\times$ & $1.1406\times$ \\
 uniform & $0$ & BA & $309$ & $309$ & $0.00\%$ & $81.59$ & $1.0000\times$ & $1.1812\times$ \\
 uniform & $0$ & BA+Brier & $309$ & $309$ & $0.00\%$ & $82.30$ & $1.0000\times$ & $1.2006\times$ \\
-realistic & $0.005$ & Brier & $213$ & $213$ & $0.00\%$ & $0.24$ & $1.0282\times$ & $1.2019\times$ \\
-realistic & $0.005$ & BA & $1175$ & $1175$ & $0.00\%$ & $9.10$ & $1.0077\times$ & $1.0851\times$ \\
-realistic & $0.005$ & BA+Brier & $1175$ & $1175$ & $0.00\%$ & $4.02$ & $1.0051\times$ & $1.1583\times$ \\
+designed & $0.005$ & Brier & $213$ & $213$ & $0.00\%$ & $0.24$ & $1.0282\times$ & $1.2019\times$ \\
+designed & $0.005$ & BA & $1175$ & $1175$ & $0.00\%$ & $9.10$ & $1.0077\times$ & $1.0851\times$ \\
+designed & $0.005$ & BA+Brier & $1175$ & $1175$ & $0.00\%$ & $4.02$ & $1.0051\times$ & $1.1583\times$ \\
 uniform & $0.005$ & Brier & $38$ & $38$ & $0.00\%$ & $0.36$ & $1.0263\times$ & $1.2895\times$ \\
 uniform & $0.005$ & BA & $246$ & $246$ & $0.00\%$ & $26.40$ & $1.0000\times$ & $1.0528\times$ \\
 uniform & $0.005$ & BA+Brier & $246$ & $246$ & $0.00\%$ & $278.18$ & $1.0000\times$ & $1.1057\times$ \\
-realistic & $0.01$ & Brier & $135$ & $135$ & $0.00\%$ & $0.17$ & $1.0148\times$ & $1.2667\times$ \\
-realistic & $0.01$ & BA & $864$ & $864$ & $0.00\%$ & $70.27$ & $1.0058\times$ & $1.1262\times$ \\
-realistic & $0.01$ & BA+Brier & $864$ & $864$ & $0.00\%$ & $208.24$ & $1.0116\times$ & $1.1562\times$ \\
+designed & $0.01$ & Brier & $135$ & $135$ & $0.00\%$ & $0.17$ & $1.0148\times$ & $1.2667\times$ \\
+designed & $0.01$ & BA & $864$ & $864$ & $0.00\%$ & $70.27$ & $1.0058\times$ & $1.1262\times$ \\
+designed & $0.01$ & BA+Brier & $864$ & $864$ & $0.00\%$ & $208.24$ & $1.0116\times$ & $1.1562\times$ \\
 uniform & $0.01$ & Brier & $25$ & $25$ & $0.00\%$ & $0.22$ & $1.0400\times$ & $1.3600\times$ \\
 uniform & $0.01$ & BA & $194$ & $194$ & $0.00\%$ & $8.39$ & $1.0052\times$ & $1.4124\times$ \\
 uniform & $0.01$ & BA+Brier & $194$ & $194$ & $0.00\%$ & $8.93$ & $1.0052\times$ & $1.4381\times$ \\
-realistic & $0.02$ & Brier & $47$ & $47$ & $0.00\%$ & $0.22$ & $1.0426\times$ & $1.3404\times$ \\
-realistic & $0.02$ & BA & $434$ & $434$ & $0.00\%$ & $20.59$ & $1.0000\times$ & $1.0806\times$ \\
-realistic & $0.02$ & BA+Brier & $434$ & $434$ & $0.00\%$ & $103.63$ & $1.0000\times$ & $1.1083\times$ \\
+designed & $0.02$ & Brier & $47$ & $47$ & $0.00\%$ & $0.22$ & $1.0426\times$ & $1.3404\times$ \\
+designed & $0.02$ & BA & $434$ & $434$ & $0.00\%$ & $20.59$ & $1.0000\times$ & $1.0806\times$ \\
+designed & $0.02$ & BA+Brier & $434$ & $434$ & $0.00\%$ & $103.63$ & $1.0000\times$ & $1.1083\times$ \\
 uniform & $0.02$ & Brier & $9$ & $9$ & $0.00\%$ & $0.15$ & $1.0000\times$ & $1.3333\times$ \\
 uniform & $0.02$ & BA & $109$ & $109$ & $0.00\%$ & $53.01$ & $1.0000\times$ & $1.2936\times$ \\
 uniform & $0.02$ & BA+Brier & $109$ & $109$ & $0.00\%$ & $78.99$ & $1.0000\times$ & $1.3211\times$ \\
@@ -415,15 +418,15 @@ $K=50, M=383$ & $8/8$ & $6.563$ & $11.16$ & $587.9\times$ & $1.0341\times$ ($1.0
 \end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[p]
 \centering
-\caption{Simulated patrols at $\varepsilon=0.01$. Each cell uses 20 matched worlds. Early attainment uses 20\% of each unpruned patrol cost. Panel (a) integrates BA and scene progress up to the full reference cost. Panel (b) pairs mean savings with early leader rates, both in percent. Negative savings indicate higher cost.}
+\caption{Cost and early decisions across nine simulated patrol conditions at $\varepsilon=0.01$. Each cell uses 20 matched worlds. Early attainment uses 20\% of each unpruned patrol cost. Panel (a) integrates BA and scene progress up to the full reference cost. Panel (b) pairs mean savings with early leader rates, both in percent. Negative savings indicate higher cost.}
 \label{tab:s11-robots}
-\scriptsize
+\footnotesize\setlength{\tabcolsep}{3pt}
 \textbf{(a) Adaptive patrol with ranking and scene feedback}\\[4pt]
 \begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
-Rail ratio $\rho$ & Failure & Total cost & Paired saving & Early top 1 & Early top 3 & BA AUC & Scene AUC \\
+Rail ratio $\gamma$ & Failure & Total cost & Paired saving & Early top 1 & Early top 3 & BA AUC & Scene AUC \\
 \midrule
 $0.5$ & $0\%$ & $7,840.1$ & $36.38\%$ & $95\%$ & $100\%$ & $97.80\%$ & $69.80\%$ \\
 $0.5$ & $15\%$ & $9,194.0$ & $38.18\%$ & $95\%$ & $100\%$ & $97.89\%$ & $70.88\%$ \\
@@ -438,24 +441,98 @@ $2.0$ & $30\%$ & $23,683.3$ & $35.94\%$ & $40\%$ & $95\%$ & $96.65\%$ & $69.29\%
 \end{tabular}\\[10pt]
 \textbf{(b) All seven schedules}\\[4pt]
 \setlength{\tabcolsep}{3.2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
- & \multicolumn{3}{c}{$\rho=0.5$} & \multicolumn{3}{c}{$\rho=1$} & \multicolumn{3}{c}{$\rho=2$}\\
+ & \multicolumn{3}{c}{$\gamma=0.5$} & \multicolumn{3}{c}{$\gamma=1$} & \multicolumn{3}{c}{$\gamma=2$}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
 Policy / failure rate & 0\% & 15\% & 30\% & 0\% & 15\% & 30\% & 0\% & 15\% & 30\%\\
 \midrule
 Fixed, unpruned & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00\\
-\quad Early leader & 100 & 70 & 55 & 90 & 30 & 5 & 90 & 50 & 5\\[2pt]
+\quad Early leader & 100 & 70 & 55 & 90 & 30 & 5 & 90 & 50 & 5\\[1pt]
 Fixed with pruning & 34.62 & 34.11 & 33.97 & 33.07 & 32.43 & 32.17 & 30.94 & 30.68 & 30.38\\
-\quad Early leader & 100 & 90 & 75 & 95 & 60 & 30 & 95 & 65 & 15\\[2pt]
+\quad Early leader & 100 & 90 & 75 & 95 & 60 & 30 & 95 & 65 & 15\\[1pt]
 Adaptive, full & 36.38 & 38.18 & 38.83 & 34.57 & 36.53 & 37.27 & 32.91 & 35.06 & 35.94\\
-\quad Early leader & 95 & 95 & 95 & 50 & 60 & 60 & 25 & 35 & 40\\[2pt]
+\quad Early leader & 95 & 95 & 95 & 50 & 60 & 60 & 25 & 35 & 40\\[1pt]
 Without ranking gain & 36.99 & 38.66 & 39.26 & 34.89 & 36.78 & 37.51 & 33.56 & 35.62 & 36.41\\
-\quad Early leader & 5 & 5 & 5 & 0 & 0 & 0 & 0 & 0 & 0\\[2pt]
+\quad Early leader & 5 & 5 & 5 & 0 & 0 & 0 & 0 & 0 & 0\\[1pt]
 Without scene pruning & 0.31 & 3.19 & 4.31 & 0.30 & 3.33 & 4.57 & 0.43 & 3.59 & 4.93\\
-\quad Early leader & 5 & 10 & 10 & 5 & 5 & 5 & 0 & 0 & 0\\[2pt]
+\quad Early leader & 5 & 10 & 10 & 5 & 5 & 5 & 0 & 0 & 0\\[1pt]
 Nearest neighbour & 1.48 & 2.43 & 2.78 & 1.59 & 2.60 & 3.00 & 1.71 & 2.77 & 3.22\\
-\quad Early leader & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\[2pt]
+\quad Early leader & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\[1pt]
 Random feasible & -145.72 & -139.28 & -137.13 & -153.62 & -146.56 & -144.14 & -161.45 & -153.75 & -151.06\\
-\quad Early leader & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\[2pt]
+\quad Early leader & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\[1pt]
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{Strict balanced accuracy comparisons with distinct or shared exclusions. Leads omit nominal ties. Separate and Shared count strictly positive lower bounds. The shared minimum is zero for Tie and negative for Loss. The last column gives the range of minimum confirmation counts among pairs admitting a loss. All allows any test unit to be excluded provided both classes remain.}
+\label{tab:s12-common}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule
+Dataset & Scope & Candidates & Leads & Separate & Shared & Tie & Loss & Confirmations \\
+\midrule
+InspecSafe & $S_1$ & 84 & 105 & 78 & 96 & 0 & 9 & 5--44\\
+InspecSafe & $S_2$ & 149 & 105 & 59 & 90 & 0 & 15 & 2--76\\
+InspecSafe & $S_3$ & 383 & 105 & 31 & 71 & 0 & 34 & 1--261\\
+InspecSafe & All & 810 & 105 & 0 & 0 & 0 & 105 & 9--576\\
+\midrule
+MPDD & $S_1$ & 83 & 35 & 34 & 35 & 0 & 0 & ---\\
+MPDD & $S_2$ & 306 & 35 & 11 & 13 & 0 & 22 & 16--70\\
+MPDD & $S_3$ & 424 & 35 & 0 & 0 & 0 & 35 & 1--114\\
+MPDD & All & 458 & 35 & 0 & 0 & 0 & 35 & 6--125\\
+\midrule
+AeBAD & $S_1$ & 0 & 35 & 35 & 35 & 0 & 0 & ---\\
+AeBAD & $S_2$ & 29 & 35 & 33 & 34 & 0 & 1 & 2--2\\
+AeBAD & $S_3$ & 286 & 35 & 5 & 6 & 0 & 29 & 4--109\\
+AeBAD & All & 1639 & 35 & 0 & 0 & 0 & 35 & 354--876\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Training exclusions and rankings on the same 810 test units. Each arm lists the leading RGB configuration by the mean of five seed scores. The last two columns count strict reversals among 105 pairs under targeted removal relative to full and matched random training, respectively. Brier favours a smaller loss.}
+\label{tab:s13-transition}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllrr@{}}\toprule
+Scope & Score & Full & Random & Targeted & vs.\ full & vs.\ random \\
+\midrule
+$S_1$ & BA & Swin FT & ConvNeXt FT & ConvNeXt FT & 5 & 3\\
+$S_1$ & F1 & Swin FT & ConvNeXt FT & ConvNeXt FT & 4 & 8\\
+$S_1$ & AUROC & ConvNeXt FT & ConvNeXt FT & ConvNeXt FT & 19 & 31\\
+$S_1$ & Brier & Swin FT & ConvNeXt FT & ConvNeXt FT & 5 & 8\\
+\midrule
+$S_2$ & BA & Swin FT & ConvNeXt FT & ConvNeXt FT & 14 & 5\\
+$S_2$ & F1 & Swin FT & ConvNeXt FT & MIL & 12 & 5\\
+$S_2$ & AUROC & ConvNeXt FT & ConvNeXt FT & Swin FT & 17 & 18\\
+$S_2$ & Brier & Swin FT & ConvNeXt FT & ConvNeXt FT & 9 & 5\\
+\midrule
+$S_3$ & BA & Swin FT & ConvNeXt FT & Swin FT & 8 & 27\\
+$S_3$ & F1 & Swin FT & ConvNeXt FT & Swin FT & 12 & 32\\
+$S_3$ & AUROC & ConvNeXt FT & ConvNeXt FT & ConvNeXt FT & 25 & 34\\
+$S_3$ & Brier & Swin FT & ConvNeXt FT & Swin FT & 12 & 26\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Minimum verification lists for the original 15 RGB configurations under $S_3$. The normal and anomalous counts sum to the minimum. Column $Z$ counts how many of the 159 unanimously correct normal candidates are necessary. The strict membership and order rows use the exchanged lists of Section~S3.2. The floor is the smallest BA difference over the required comparisons and admissible exclusions. Losses count individually reversible comparisons.}
+\label{tab:s14-scope}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Decision & Pairs & Normal + anomalous & Minimum & $Z$ & Floor & Losses \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Strict lead in each comparison}}\\[2pt]
+Winner & 14 & $0+2$ & 2 & 0 & $327/388960$ & 0 \\
+Members & 36 & $250+99$ & 349 & 150 & $19/690250$ & 0 \\
+Order & 39 & $258+99$ & 357 & 157 & $61/1398070$ & 0 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{At most one percentage point behind in each comparison}}\\[2pt]
+Winner & 14 & $0+0$ & 0 & 0 & $-2603/383520$ & 1 \\
+Members & 36 & $111+59$ & 170 & 11 & $-1708/171935$ & 5 \\
+Order & 39 & $111+59$ & 170 & 11 & $-1708/171935$ & 6 \\
 \bottomrule
 \end{tabular*}
 \end{table}

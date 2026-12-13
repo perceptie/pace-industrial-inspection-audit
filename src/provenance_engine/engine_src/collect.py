@@ -59,8 +59,8 @@ def env():
     inp={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'inputs').rglob('*')) if p.is_file()}
     dump(R/'env_manifest.json',dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),host=platform.node(),uname=platform.uname()._asdict(),os=platform.freedesktop_os_release(),
         lscpu=json.loads(cmd(['lscpu','--json'])),ram=Path('/proc/meminfo').read_text().splitlines()[0],python=sys.version,python_executable=sys.executable,
-        gxx=cmd(['/usr/bin/g++-13','--version']),sqlite=sqlite3.sqlite_version,numpy=np.__version__,blas_threads=os.getenv('OPENBLAS_NUM_THREADS'),hashseed=os.getenv('PYTHONHASHSEED'),
-        compiler_command='/usr/bin/g++-13 -O3 -std=c++20 src/pace_cpp.cpp -ljson-c -lcrypto -o pace_cpp',binary_sha256=sha(ROOT/'pace_cpp'),source_sha256=src,input_sha256=inp,
+        gxx=cmd(['g++-13','--version']),sqlite=sqlite3.sqlite_version,numpy=np.__version__,blas_threads=os.getenv('OPENBLAS_NUM_THREADS'),hashseed=os.getenv('PYTHONHASHSEED'),
+        compiler_command='g++-13 -O3 -std=c++20 src/pace_cpp.cpp -ljson-c -lcrypto -o pace_cpp',binary_sha256=sha(ROOT/'pace_cpp'),source_sha256=src,input_sha256=inp,
         cwd=str(ROOT),trial_protocol='Each trial uses a fresh process pinned to one logical CPU. Five trial workers per backend, no more than 16 simultaneous workers. Elapsed monotonic wall time and GNU time maximum resident KiB/1024. Shared host, no CPU frequency lock.',
         seed='workload NumPy PCG64 20261130+N; stream patch PCG64 20261130+1000*trial+100*mutation_index+fraction_index, sampled without replacement; exact per trial in exp5.',
         commands=[sys.executable+' src/workload.py',sys.executable+' -m pip install --no-index --find-links inputs/wheels --target deps pyshacl==0.30.1',

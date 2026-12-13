@@ -29,7 +29,7 @@ def main():
         compiler_command=["g++","-O3","-std=c++20","src/pace_cpp.cpp","-o","pace_cpp","-ljson-c","-lcrypto"],
         ivm_compiler_command=["g++","-O3","-std=c++20","ivm.cpp","-o","ivm","-ljson-c","-lcrypto"],
         threads={k:os.environ[k] for k in ["OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"]},
-        devices="CPU-only",ssh_alias="<WORKSTATION>",remote_root=str(ROOT),execution_directory=str(WORK),
+        devices="CPU-only",ssh_alias=None,remote_root=str(ROOT),execution_directory=str(WORK),
         reproduction_layout="Place reproduction scripts in work_suite_a/ alongside engine/ extracted from the staged archive. Keep v2_artifact_ref/ and pydeps/ in the project root. Use the recorded Python and thread variables.",
         entrypoints={"ecosystem":"engine/src/verify_suites.py 1","controlled":"engine/src/verify_suites.py 3",
           "ledger":"engine/src/retain_replay.py","original_gate":"engine/src/finalize.py",

@@ -1,67 +1,85 @@
-# Certifying model rankings in industrial inspection with uncertain asset identity
+# Certifying model selection for industrial inspection under uncertain asset identity
 
 [Zixi Wang](https://orcid.org/0009-0005-0050-1598) and [Weimin Wu](https://orcid.org/0000-0002-1958-1920)
 
 State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control, Zhejiang University
 
-**Can two photographs be assigned to different splits if nobody can verify whether they show the same installation?** The answer affects what an engineer can conclude from a leaderboard. PACE audits claims about the release, computes rankings over admissible test sets, and selects the records worth checking next.
+Two inspection images may come from the same installation even when their identifiers differ. PACE links this uncertainty to the evidence needed for a particular model choice. This repository contains the [technical appendix](supplementary/Online_Technical_Appendix.pdf), recorded experiments and executable analyses.
 
-![Two visually similar tunnel records and the consequences of uncertain identity for model choice](supplementary/Graphical_Abstract.png)
+![A train and test image and the exclusion and confirmation counts for two balanced accuracy decisions](supplementary/Graphical_Abstract.png)
 
-## Reproduce the decision
+## Two budgets for one choice
 
-Start in the repository root with Python 3.12. The checks below work offline after NumPy and Pillow are installed.
+The experiment compares 15 RGB configurations by mean balanced accuracy over five training seeds. On InspecSafe-V1 the broadest visual screen, S3, flags 383 of 810 test units. The other 427 stay in the test population. Removing a unit affects every model and seed. The **first defeat** is the fewest exclusions that let a rival win. The **minimum confirmation count** is the fewest selected records whose verified eligibility would secure every required strict comparison, allowing arbitrary exclusions among the remaining candidates.
+
+| Decision on the original ranking | Required comparisons | First defeat | Minimum favourable confirmations |
+| --- | ---: | ---: | ---: |
+| Winner | 14 | 99 | 2 |
+| Same three members, in any order | 36 | 1 | 349 |
+| Same three members, in the same order | 39 | 1 | 357 |
+
+Only one pair of confirmations protects the winner, test units 002314 and 002347. A confirmation must establish separation from the entire specified training inventory. The counts are conditional on favourable outcomes. The image pairs and matching rules supply no physical asset identities. Excluding all seven byte-matched test counterparts first changes the first two confirmation counts to 6 and 367 on 803 units.
+
+The [joint certificates](supplementary/figures/shortlist.json) contain complete record identifiers, class counts, bounds and a worst margin for each comparison. A common class allocation alone gives a lower bound of 346 for membership. Three conflicting records raise it to 349. The recorded membership list extends to the ordered list with eight more records. Another minimum membership list requires nine. See [the proof](supplementary/sections/s3_plans.tex) and [the computation](supplementary/figures/shortlist.py).
+
+Agreement matters even for units that do not distinguish the models. All 15 configurations classify the same 159 flagged normal units correctly on every seed. Any strict membership plan has to include at least 150 of them to preserve the class denominator. A strict ordered list requires at least 157. Removing nine of these normal records leaves a 0.00275 percentage point lead for rank 2 over rank 4. Removing ten produces a 0.00261 percentage point deficit. The [boundary calculations](supplementary/figures/boundary_checks.py) construct plans attaining both bounds and show why the illustrated test unit is exchangeable.
+
+If each selected model may trail its designated rival by at most one percentage point, the winner requires no confirmations. Both shortlist criteria then require 170, of which at least 11 must come from the unanimously correct group. Under the reported 170-unit plan, five boundary comparisons and one internal comparison can each reverse. At most three boundary comparisons can tie or reverse on a single test population, leaving at least two of the original three models in the top three. The two exclusion sets in `tolerance.common.witnesses` of [shortlist.json](supplementary/figures/shortlist.json) change the top three to ranks 1, 4, 3 and 1, 6, 2. The minimum of 170 applies to the one-point condition. The minimum for keeping just two places has not been determined. See Table S14 for the exact floors.
+
+## Reproduce the results
+
+Run these commands from the repository root with Python 3.12. The verifier works offline once NumPy and Pillow are installed.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install numpy Pillow
-python scripts/verify_repository.py --check-sha256
-python scripts/replay_case.py
+python -B scripts/verify_repository.py --check-sha256
 ```
 
-The replay compares a multiview attention model with a frozen ResNet-18 probe. Five pairs of fitted predictions give the attention model a balanced accuracy lead of 0.354 percentage points on 810 InspecSafe-V1 test units. The screen admits exclusions among 383 units. The other units stay fixed.
+The verifier reads the frozen evidence and uses a temporary directory for the generated tables. These individual checks can also be run separately.
 
-| Question | Reproducible answer |
+| Command | What it tests |
 | --- | --- |
-| How many exclusions can reverse this lead? | Three. Even the most adverse two leave a positive margin. |
-| How many records must be verified eligible to guarantee this lead? | At least 113, selected jointly. The archived minimum-size plan and the plan maximizing the residual margin use different class allocations. |
-| What if the first proposed record matches a training asset? | Simulating that answer for unit 002314 refutes separation and leaves the ranking unresolved. The old plan no longer guarantees a lead. |
-| Can the rest of the list be used? | Yes. Retain the 112 proposals and add eleven. All 123 would need favourable answers. The best possible 122-record plan still permits a reversal. |
+| `python -B scripts/check_screens.py` | Nine [view-pair screens](SCREENS.md) on 8,348 views. Reconstructs membership for both prediction panels and the targeted training removals. |
+| `python -B scripts/check_selection.py` | Training and test inventories, 450 matched-removal receipts, 700 non-tied BA comparisons, nine selection problems and all 267 worst margins, byte sensitivity and simulated feedback |
+| `python -B scripts/check_intervention.py` | Five metrics from the per-unit prediction arrays, 420 paired interaction estimates and intervals, 540 mean ranks and 344 strict reversals |
+| `python -B scripts/check_profiles.py` | Exhaustive comparison with all feasible exclusions and confirmation lists on small generated panels, including unanchored classes |
+| `python -B scripts/replay_case.py` | The site audit, all 383 candidate queries, the three-unit reversal and the original 113-record plan for MIL against the ResNet-18 probe |
+| `python -B scripts/check_observations.py` | Scores at the simulated truth for first decisions on 5,220 active trajectories, time to two milestones, travel and service costs reconstructed from 1,260 recorded routes |
 
-The [replay](scripts/replay_case.py) checks the original witness, all 383 candidate queries, the deterministic audit and its incremental update. The [frontier calculation](supplementary/figures/case_frontier.py) uses the expanded panel to regenerate [all 384 budgets](supplementary/figures/case_frontier.csv) and the [replacement list](supplementary/figures/case_replan.json). This last calculation extends the [archived trace](results/suite_cde_calculus/demo_trace_output.json). It leaves the trace unchanged. The site match is simulated. The images alone cannot establish a physical match.
+The [single-pair comparison](supplementary/figures/case_frontier.csv) has a 0.354 percentage point nominal lead. The [simulated reply](results/suite_cde_calculus/demo_trace_output.json) associates conveyor test unit 002314 with training unit 002486. It raises the winner's requirement from two to five and makes the original three-member guarantee impossible. MIL can still be protected against the probe by reusing 112 proposals and [adding eleven](supplementary/figures/case_replan.json). All 123 still need favourable answers. The separate byte-identical training record 002589 was withheld from fitting.
 
-## Follow the evidence
+## Evidence map
 
-| Decision | Programs | Evidence |
+| Analysis | Programs | Recorded evidence |
 | --- | --- | --- |
-| What can the release establish? | [Three-valued audit engine](src/provenance_engine/) | [Claim outcomes, 15 RDF graphs, SHACL constraints, 195 SQL replay bundles and timing data](results/suite_a_engine/) |
-| What changes when we score frames, pool views or change training exposure? | [Vision experiments](src/vision_forensics/) | [Prediction panels, screening results, interaction estimates and rank changes](results/suite_b_vision/) |
-| Which original comparisons survive deletion? | [Ranking and planning methods](src/active_calculus/) | [Expanded comparisons and order summaries](results/suite_cde_calculus/expanded_modern_kappa_landscape.json) |
-| Which inspections can be shared? | [Exact and greedy solution records](results/suite_cde_calculus/D/) | [Conditional plans for the 15-configuration panel](results/suite_cde_calculus/D/modern_margin_repair.json) |
-| When can an inspector stop? | [Observation and patrol records](results/suite_cde_calculus/E/) | [Seven schedules in 20 matched worlds at each failure rate for equal platform cost factors](results/suite_cde_calculus/E/robot_pareto_rho_1.0.json) |
+| Release semantics and audit | [Provenance engine](src/provenance_engine/) | [Nine releases, 15 RDF graphs, shapes, 195 SQL replay bundles and timings](results/suite_a_engine/) |
+| Scoring and training exposure | [Visual experiments](src/vision_forensics/) | [Predictions and screening](results/suite_b_vision/), [removal design and receipts](results/suite_b_vision/causal/) |
+| Selection under common exclusions | [Linear scan](supplementary/figures/linear_budgets.py) and [binary-search check](supplementary/figures/paired_budgets.py) | [Per-pair fractions](supplementary/figures/paired_budgets.csv), [multi-metric thresholds](results/suite_cde_calculus/expanded_modern_kappa_landscape.json) |
+| Plans with nonuniform prices | [Ranking and planning code](src/active_calculus/) | [Solver records](results/suite_cde_calculus/D/), [expanded feasible plans](results/suite_cde_calculus/D/modern_margin_repair.json) |
+| Observation and dispatch | [Active audit and patrol algorithms](src/active_calculus/v2_calculus/active_voi_robots/) | [Worlds, histories and paired patrols](results/suite_cde_calculus/E/) |
 
-The expanded ranking panel contains 15 configurations. The active and patrol experiments use the original nine. The first joint milestone resolves 92 of 102 questions. It can precede the first certificate for a particular pair by hundreds of observations. The simulation reports early decisions and paired cost savings separately.
+The [training intervention check](INTERVENTION.md) reconstructs the pointwise bootstrap using the archived per-unit predictions. The rankings and uniform-cost selection plans use the expanded panel. The active and patrol experiments use the earlier nine RGB configurations. All reported site feedback and routes are simulated. The 990,353,687 recorded state comparisons count repeated checks on histories. The new verification code checks their totals, evaluates first active decisions against the recreated worlds and reconstructs route costs. The default check uses the stored actions. Optional [native replays](EXPERIMENTS.md#replay-the-original-policies-and-recorded-routes) execute the active policies, recompute decisions along the simulated routes and rerun both platforms’ scheduling policies from seeds. Neither check retrains the networks, measures the original hardware or solves all optimization problems again. The [experiment sources](EXPERIMENTS.md) have additional data-layout and build requirements. The single-case audit uses the supplied implementation. An older evaluator for sealed bundles is outside this release.
 
-## Rebuild tables and artwork
+## Rebuild the appendix and figures
 
-The [technical appendix](supplementary/Online_Technical_Appendix.pdf) includes proof details, experimental protocols and Tables S1–S11. A working copy can regenerate the data products with the following commands. The verification command above uses a temporary directory and leaves the tracked outputs intact.
+The following commands replace the generated files in a working copy. The two additional scripts regenerate the paired thresholds and the common plans directly from predictions. Tables S1–S14 and the ten data plots require no network access.
 
 ```sh
 python -m pip install matplotlib
-python scripts/generate_appendix_tables.py
-python supplementary/figures/case_frontier.py
-python supplementary/figures/plot.py
+python -B supplementary/figures/case_frontier.py
+python -B supplementary/figures/paired_budgets.py
+python -B supplementary/figures/shortlist.py
+python -B scripts/generate_appendix_tables.py
+python -B supplementary/figures/plot.py
+(cd supplementary && latexmk -pdf appendix.tex)
 ```
 
-Use a recent TeX Live distribution to compile [appendix.tex](supplementary/appendix.tex) inside `supplementary/` with `latexmk -pdf appendix.tex`. Rendering depends on the installed fonts and tool versions. For byte comparisons use the checksum manifest on an unmodified checkout.
+The supplied [Figure 1](supplementary/fig1_scene.pptx), [Figure 2](supplementary/fig2_contract.pptx), [Figure 8](supplementary/fig8_feedback.pptx) and [graphical abstract](supplementary/Graphical_Abstract.pptx) can be edited directly in PowerPoint. The [source directory](supplementary/figures/) also contains the corresponding PDF exports.
 
-The editable PowerPoint sources are [Figure 1](supplementary/fig1_scene.pptx), [Figure 2](supplementary/fig2_contract.pptx), [Figure 8](supplementary/fig8_feedback.pptx) and the [graphical abstract](supplementary/Graphical_Abstract.pptx). Each file is a single slide. The [artwork directory](supplementary/figures/) includes their PDF exports, eight statistical figures and the Blender illustration. To rebuild the illustration with Blender 5.2, run `blender -b --factory-startup --python-exit-code 1 -P supplementary/figures/blender_tunnel_scene.py`. The optional Node source `diagrams.mjs` requires access to the separate `@oai/artifact-tool` runtime. The supplied slides can be edited directly in PowerPoint.
+* [Blender geometry](supplementary/figures/blender_scene.py) uses Blender 5.2.2. Run `blender -b --factory-startup --python-exit-code 1 -P supplementary/figures/blender_scene.py` to render both hypothetical scenes and three asset views. Set `PACE_SAVE_BLEND=1` to save the scenes as well.
+* [Slide layout code](supplementary/figures/diagrams.mjs) runs with Node and the separate `@oai/artifact-tool` runtime (2.8.243). With that optional dependency available, set `PACE_OUTPUT` to a fresh directory and run `node supplementary/figures/diagrams.mjs`.
+* [Slide export](supplementary/figures/render_powerpoint.py) needs LibreOffice, PyMuPDF and the layout fonts. Pass `--source` for the PPTX directory and `--out` for the exports. Set `SOFFICE` to the LibreOffice executable if needed. Rebuilt files can vary by software and font versions.
 
-## Scope and attribution
-
-The verifier checks archived files, selected numerical claims, exact case calculations, table regeneration and artwork structure. It does not repeat the 949 training and evaluation runs, solve every archived optimization problem or execute all patrols. The research source trees retain experiment-specific input and build requirements. The public audit example uses the current audit schema. A historical evaluator for earlier sealed bundles is outside this release.
-
-[Input manifest](INPUT_MANIFEST.md) documents dataset revisions, checkpoints and the visual sources. Full images and weights must be obtained separately. The [MIT license](LICENSE) applies to original code. Dataset terms apply to the underlying data and the resized InspecSafe-V1 examples by Liu et al., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-When citing this software, include the commit identifier so readers can recover the same snapshots and verification plans.
+The [input manifest](INPUT_MANIFEST.md) identifies dataset releases, image projections and pretrained weights. The full datasets and weights are obtained separately. The eight original tunnel photographs are from [InspecSafe-V1 by Liu et al.](https://doi.org/10.1038/s41597-026-07796-x) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [MIT license](LICENSE) covers the original code. The [input manifest](INPUT_MANIFEST.md) also credits the Unified-IAD metadata projections and their CC BY-SA 4.0 terms. When citing the software, include the commit identifier.

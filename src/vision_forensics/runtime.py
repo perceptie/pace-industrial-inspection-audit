@@ -17,7 +17,7 @@ v1.DATA = DATA
 v1.OUT = OUT
 v1.CACHE = OUT / 'cache'
 def setup():
-    assert os.environ['CUDA_DEVICE_ORDER'] == 'PCI_BUS_ID' and torch.cuda.device_count() == 1
+    v1.check_device()
     torch.set_num_threads(4)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True

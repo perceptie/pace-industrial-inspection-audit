@@ -1,6 +1,11 @@
 from common import *
 import argparse,os,platform
 from collections import Counter
+try:
+    from numpy import trapezoid
+except ImportError:  # NumPy 1.x
+    from numpy import trapz as trapezoid
+
 POLICIES=['PACE-VoI-Minimax','PACE-VoI-Expected','PACE-WitnessFreq','Similarity-Greedy','Uncertainty-Sampling','Random']
 TASKS=['top1','BA','joint']
 obs_all=list(eng)
@@ -97,7 +102,7 @@ def step_run(reg,seed,policy,objective):
         lat.append(round((perf_counter()-start)*1000,5)); sequence.append(int(i))
         state[i]=-1 if dup[i] else 1;last_choice=i
     full=counts+[counts[-1]]*(len(ids)+1-len(counts))
-    def auc(col,den):return float(np.trapz([v[col]/den for v in full],dx=1/len(ids)))
+    def auc(col,den):return float(trapezoid([v[col]/den for v in full],dx=1/len(ids)))
     return dict(regime=reg,seed=seed,policy=policy,objective=objective,oracle_duplicates=np.flatnonzero(dup).tolist(),
                 audits=sequence,certified_curve=counts,plateau_through=383,events={k:events.get(k) for k in ('top1','top3','BA90','BA100','joint90','joint100')},
                 initial_certified={key(o):v for o,v in initial.items()},certification_events=newcert,terminal_top1=list(map(int,top)),terminal_top3=list(map(int,three)),auc_BA=auc(0,34),auc_joint=auc(1,102) if objective=='joint' else None,

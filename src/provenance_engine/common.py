@@ -32,7 +32,7 @@ def measured(args, affinity, timeout=1200, stdin_file=None):
     inp=open(stdin_file,"rb") if stdin_file else nullcontext(None)
     with tempfile.NamedTemporaryFile(dir=WORK) as mem, inp as stream:
         start = time.perf_counter_ns()
-        p = subprocess.run(["/usr/bin/time", "-f", "%M", "-o", mem.name,
+        p = subprocess.run([os.environ.get("PACE_GNU_TIME", "time"), "-f", "%M", "-o", mem.name,
                             "timeout", "-k", "5", str(timeout), *cmd], stdin=stream,capture_output=True, text=True)
         elapsed = (time.perf_counter_ns()-start)*1e-9
         peak = int(Path(mem.name).read_text().splitlines()[-1])/1024

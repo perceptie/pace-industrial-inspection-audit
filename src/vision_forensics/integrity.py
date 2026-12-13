@@ -77,7 +77,7 @@ def manifests():
        deterministic=dict(cudnn_benchmark=False,cudnn_deterministic=True,torch_use_deterministic_algorithms=True,
                           CUDA_DEVICE_ORDER='PCI_BUS_ID',CUBLAS_WORKSPACE_CONFIG=':4096:8',OMP_NUM_THREADS=4),
        protocol=dict(embeddings=dict(size=224,resize='Pillow bilinear to square',norm='ImageNet mean/std',dtype='float32',seed=42,stochastic_layers='eval; weights fixed so embeddings reused across seeds and arms within this run only'),
-         canonical_ft=dict(size=96,batch=48,epochs=2,lr=.0002,weight_decay=.01,optimizer='fused AdamW',training='FP16 autocast + GradScaler init_scale 1024',eval='float32',device='GPU 0'),
+         canonical_ft=dict(size=96,batch=48,epochs=2,lr=.0002,weight_decay=.01,optimizer='fused AdamW',training='FP16 autocast + GradScaler init_scale 1024',eval='float32',device='logical CUDA device 0 (one visible GPU)'),
          modern_ft=dict(size=224,batch=16,epochs=2,lr=.0002,weight_decay=.01,optimizer='fused AdamW',training='FP16 autocast + GradScaler init_scale 1024',eval='float32',device='see per-fit receipts',augmentation='none',samples='shuffled train views; no test views'),
          modern_features='ConvNeXt classifier final Linear, Swin head or ViT heads.head replaced by Identity after strict torchvision ImageNet state load; pooled/normalized penultimate representation',
          linear_probes=dict(input_size=224,training='full-batch standardized on training rows, AdamW lr .003, wd 0, explicit L2 sum .005, 80 steps'),

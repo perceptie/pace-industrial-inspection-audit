@@ -9,7 +9,7 @@ def one(backend,axis,x,t):
     else: cmd=[sys.executable,__file__,'child',backend,str(file),str(d),str(k)]
     timer=ROOT/'runs'/f'{backend}-{axis}-{x}-{t}.time'
     cpu=int(os.environ.get('CPU_BASE',32))+t-1
-    argv=['/usr/bin/time','-f','%M','-o',str(timer),'timeout','-k','2','120' if backend in ('shacl','sql') else '600','taskset','-c',str(cpu),*cmd]
+    argv=[os.environ.get("PACE_GNU_TIME", "time"),'-f','%M','-o',str(timer),'timeout','-k','2','120' if backend in ('shacl','sql') else '600','taskset','-c',str(cpu),*cmd]
     bh=build_hash(backend);ih=file_hash(file)
     start=time.perf_counter();p=subprocess.run(argv,capture_output=True,text=True)
     elapsed=time.perf_counter()-start

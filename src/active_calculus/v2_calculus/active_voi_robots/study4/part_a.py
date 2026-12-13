@@ -1,5 +1,10 @@
 from support import *
 import argparse
+try:
+    from numpy import trapezoid
+except ImportError:  # NumPy 1.x
+    from numpy import trapz as trapezoid
+
 lib=ctypes.CDLL(str(ROOT/'engine.so'))
 fn=lib.trajectory_exact;fn.argtypes=[ctypes.c_int]*5+[ctypes.c_double]+[I]*5+[I,I,I,D,D,D]+[I]*5+[D,I];fn.restype=ctypes.c_int
 policies=['PACE-VoI-Minimax-eps','PACE-VoI-Expected-eps','PACE-VoI-Excess-eps','Uncertainty-Sampling','Similarity-Greedy','Random']
@@ -39,7 +44,7 @@ def one(reg,sd,pi,ob,e):
     ba=curve[:t+1,0];joint=curve[:t+1].sum(1)
     def hit(x,cut):
         ix=np.flatnonzero(x>=cut);return int(ix[0]) if len(ix) else None
-    def auc(x,d):return float(np.trapz(np.pad(x,(0,383-t),'edge')/d,dx=1/383)) if ob!=0 else None
+    def auc(x,d):return float(trapezoid(np.pad(x,(0,383-t),'edge')/d,dx=1/383)) if ob!=0 else None
     return dict(regime=reg,seed=sd,policy=policies[pi],objective=objs[ob],eps=e,audits=order[:t].tolist(),top_issuance=top_events,pair_issuance=events,curve_changes=[[i,*map(int,curve[i])] for i in range(t+1) if not i or np.any(curve[i]!=curve[i-1])],events=dict(top1=min((a for a,_ in top_events),default=None),BA90=hit(ba,31),BA100=hit(ba,34),joint90=hit(joint,92) if ob==2 else None,joint100=hit(joint,102) if ob==2 else None),BA_auc=auc(ba,34),joint_auc=auc(joint,102) if ob==2 else None,initial=curve[0].tolist(),final={m:dict(strict_winner=sum(int(abs(v)==1) for o,v in zip(obs,end) if o[2]==m and o[:2] in pairs),eps_tie=sum(int(v==2) for o,v in zip(obs,end) if o[2]==m and o[:2] in pairs)) for m in METRICS if ob==2 or m=='BA'},latency_ms=np.round(lat[:t],5).tolist(),rational=dict(verify),pair_state_checks=int(checks[1]),top_state_checks=int(checks[2]),false=int(checks[0]))
 def specs():
     for reg in ('G1','G2','G3','G4'):

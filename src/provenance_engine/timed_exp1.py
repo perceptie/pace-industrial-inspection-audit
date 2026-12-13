@@ -30,7 +30,7 @@ def main():
         argv=["taskset","-c","45","nice","-n","10",*args]
         timer=folder/(name+".rss")
         t=time.perf_counter_ns()
-        p=subprocess.run(["/usr/bin/time","-f","%M","-o",str(timer),*argv],cwd=eng,text=True,capture_output=True)
+        p=subprocess.run([os.environ.get("PACE_GNU_TIME", "time"),"-f","%M","-o",str(timer),*argv],cwd=eng,text=True,capture_output=True)
         elapsed=(time.perf_counter_ns()-t)*1e-9
         receipts.append(dict(phase=name,argv=argv,exit=p.returncode,wall_s=elapsed,
             peak_rss_MiB=int(timer.read_text().splitlines()[-1])/1024,stdout=p.stdout,stderr=p.stderr))

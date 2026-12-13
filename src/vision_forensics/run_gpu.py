@@ -19,17 +19,40 @@ def digest(p):
     with p.open('rb') as f:
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
+def check_device():
+    """Require an explicit single-device allocation before fitting."""
+    if os.environ.get("CUDA_DEVICE_ORDER") != "PCI_BUS_ID":
+        raise RuntimeError("Set CUDA_DEVICE_ORDER=PCI_BUS_ID before starting Python")
+    selected = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    if not selected or "," in selected or torch.cuda.device_count() != 1:
+        raise RuntimeError("Select exactly one visible CUDA device")
+    expected = os.environ.get("PACE_GPU_MODEL")
+    if expected is not None and torch.cuda.get_device_name() != expected:
+        raise RuntimeError("Visible device differs from PACE_GPU_MODEL")
+    return selected
+
+
 def setup():
-    assert os.environ['CUDA_DEVICE_ORDER']=='PCI_BUS_ID'
-    assert os.environ['CUDA_VISIBLE_DEVICES']=='GPU-5bfd513e-d662-5605-d2fe-cbd51d4d913b'
-    assert torch.cuda.device_count()==1 and '2080 Ti' in torch.cuda.get_device_name()
+    selected = check_device()
+    # The standalone benchmark used an RTX 2080 Ti. Other models require explicit selection.
+    if "PACE_GPU_MODEL" not in os.environ and "2080 Ti" not in torch.cuda.get_device_name():
+        raise RuntimeError("Expected an RTX 2080 Ti or an explicit PACE_GPU_MODEL")
+    if not selected.startswith("GPU-"):
+        raise RuntimeError("Use launch.sh or select a full NVIDIA device UUID for this benchmark")
+    row = subprocess.check_output(
+        ["nvidia-smi", "-i", selected, "--query-gpu=uuid,pci.bus_id", "--format=csv,noheader"],
+        text=True,
+    ).strip()
+    uuid, pci = (field.strip() for field in row.split(","))
+    if uuid != selected or not pci:
+        raise RuntimeError("Could not verify the selected GPU and PCI address")
     torch.cuda.set_per_process_memory_fraction(.62)
     torch.set_num_threads(2)
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
     torch.use_deterministic_algorithms(True)
     OUT.mkdir(exist_ok=True); CACHE.mkdir(exist_ok=True)
-    env=dict(hostname=platform.node(),python=sys.version,torch=torch.__version__,cuda=torch.version.cuda,cudnn=torch.backends.cudnn.version(),numpy=np.__version__,pillow=Image.__version__,gpu=torch.cuda.get_device_name(),device=os.environ['CUDA_VISIBLE_DEVICES'],pci='00000000:3B:00.0',gpu_order=os.environ['CUDA_DEVICE_ORDER'],memory_fraction=.62,seeds=list(SEEDS),torch_deterministic_algorithms=True,torch_threads=2,ft=dict(size=TRAIN_SIZE,epochs=EPOCHS,batch=BATCH,optimizer='AdamW',learning_rate=.0002,weight_decay=.01,mixed_precision='FP16 with GradScaler',augmentation='none',normalization='ImageNet'),embeddings=dict(size=EMBED_SIZE,mixed_precision=False,source='strict official weights; layer4 global average for probes, concatenated pooled layer2,3,4 for AD'),threshold='logit >= 0; train-normal 95th percentile for anomaly distances; majority ties normal',weight_sha256={k:digest(ROOT/'weights'/(f+'.pth')) for k,f in FILES.items()},code_sha256={p.name:digest(p) for p in Path(__file__).parent.glob('*.py')})
+    env=dict(hostname=platform.node(),python=sys.version,torch=torch.__version__,cuda=torch.version.cuda,cudnn=torch.backends.cudnn.version(),numpy=np.__version__,pillow=Image.__version__,gpu=torch.cuda.get_device_name(),device=os.environ['CUDA_VISIBLE_DEVICES'],pci=pci,gpu_order=os.environ['CUDA_DEVICE_ORDER'],memory_fraction=.62,seeds=list(SEEDS),torch_deterministic_algorithms=True,torch_threads=2,ft=dict(size=TRAIN_SIZE,epochs=EPOCHS,batch=BATCH,optimizer='AdamW',learning_rate=.0002,weight_decay=.01,mixed_precision='FP16 with GradScaler',augmentation='none',normalization='ImageNet'),embeddings=dict(size=EMBED_SIZE,mixed_precision=False,source='strict official weights; layer4 global average for probes, concatenated pooled layer2,3,4 for AD'),threshold='logit >= 0; train-normal 95th percentile for anomaly distances; majority ties normal',weight_sha256={k:digest(ROOT/'weights'/(f+'.pth')) for k,f in FILES.items()},code_sha256={p.name:digest(p) for p in Path(__file__).parent.glob('*.py')})
     atomic_json(OUT/'env_manifest.json',env)
 def seed(n):
     np.random.seed(n);torch.manual_seed(n);torch.cuda.manual_seed_all(n)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Programmatically generate Online Technical Appendix Tables S1-S11 directly from
+Programmatically generate Online Technical Appendix Tables S1-S14 directly from
 the verified experimental suite JSON/CSV/TSV files (zero hard-coded rows).
 Portable: pass --results <dir> or set PACE_AEI_RESULTS env var.
 """
@@ -102,7 +102,7 @@ def build_tables(RES: pathlib.Path) -> str:
         s1_lines.append(f"{lhs} & {rhs} \\\\")
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Agreement with the release contracts and the effect of removing one mechanism at a time. Errors are disjoint. False passes and blocks concern decidable claims. Forced verdicts concern the 79 open claims, of which Flat, Tabular-Deequ and SHACL-2V pass 44, 25 and 18 respectively. The right side uses controlled cases.}\n"
+        "\\caption{Audit results on published snapshots and component removal tests on controls. Errors are disjoint. False passes and blocks concern decidable claims. Forced verdicts concern the 79 open claims, of which Flat, Tabular-Deequ and SHACL-2V pass 44, 25 and 18 respectively. The right side uses controlled cases.}\n"
         "\\label{tab:s1-ablation}\n\\scriptsize\n"
         "\\begin{tabular}{@{}lrrrrr@{\\hspace{14pt}}lrr@{}}\n\\toprule\n"
         "System & Eco./164 & False pass & False block & Forced & Ctrl./160 & Ablated mechanism & Correct/160 & Errors/160 \\\\\n\\midrule\n"
@@ -128,7 +128,7 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{The ten adversarial disagreements in the legacy three-field interface. The current Python, SQLite and incremental paths agree on all six fields of 355 records.}\n"
+        "\\caption{Disagreements on controlled adversarial cases under the legacy three-field interface. The current Python, SQLite and incremental paths agree on all six fields of 355 records.}\n"
         "\\label{tab:s2-cpp-audit}\n\\scriptsize\n"
         "\\begin{tabular}{@{}llll@{}}\n\\toprule\n"
         "Adversarial bundle & Claim ID & Reference (Py/SQL/Delta) & Archived \\texttt{pace\\_cpp} CLI \\\\\n\\midrule\n"
@@ -160,7 +160,7 @@ def build_tables(RES: pathlib.Path) -> str:
         )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Cold full audit time in seconds and peak resident memory in MiB. The final columns compare resident updates affecting 0.1\\% of crosswalk entries with a resident rebuild. Seven repetitions per cell.}\n"
+        "\\caption{Cold full audit time in seconds and peak resident memory in MiB. The last columns compare updates affecting 0.1\\% of crosswalk entries with a resident rebuild. Seven repetitions per cell.}\n"
         "\\label{tab:s3-a1}\n\\scriptsize\n"
         "\\begin{tabular}{@{}rrrrrr@{}}\n\\toprule\n"
         "Units $N$ & Python (s/MiB) & SQLite (s/MiB) & C++20 (s/MiB) & C++20 IVM ms (speedup) & Py / SQLite IVM \\\\\n\\midrule\n"
@@ -174,7 +174,9 @@ def build_tables(RES: pathlib.Path) -> str:
     bd = json.loads((RES / "suite_b_vision/forensics/exp_b_multimetric_distortion.json").read_text())
     means = bd["five_seed_means"]["official"]
     s4_rows = []
-    for mname, d in sorted(means.items(), key=lambda kv: kv[1]["unit_mean"]["BA"], reverse=True):
+    for mname, d in sorted(means.items(),key=lambda kv:(kv[0].startswith("Leaked"),-kv[1]["unit_mean"]["BA"])):
+        if mname.startswith("Leaked"):
+            s4_rows.append(r"\midrule")
         u, f = d["unit_mean"], d["equal_frame"]
         s4_rows.append(
             f"\\texttt{{{tex_esc(mname)}}} & ${u['BA']:.4f}$ / ${f['BA']:.4f}$ & "
@@ -183,8 +185,8 @@ def build_tables(RES: pathlib.Path) -> str:
         )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Unit and frame scores on InspecSafe-V1, averaged over five seeds. Each entry gives $U$ followed by $F$. The metadata control is excluded from the RGB ranking.}\n"
-        "\\label{tab:s4-scores}\n\\scriptsize\n"
+        "\\caption{InspecSafe-V1 RGB results in descending order of mean unit BA over five seeds. Each entry gives $U$ followed by $F$. The metadata control below the rule is excluded from the ranking.}\n"
+        "\\label{tab:s4-scores}\n\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
         "\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n"
         "Configuration & BA ($U$ / $F$) & AUROC ($U$ / $F$) & F1 ($U$ / $F$) & Brier ($U$ / $F$) \\\\\n\\midrule\n"
         + "\n".join(s4_rows)
@@ -220,8 +222,8 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Numerical residuals for the change of scoring measure. The expanded panel covers $16\\times5$ official and $5\\times10\\times5$ held-out scene cells. The original 300 omit six additional official configurations. Metallurgy lacks anomalies. Maxima use defined entries only. The source file also reports pooled scores.}\n"
-        "\\label{tab:s5-rn}\n\\scriptsize\n"
+        "\\caption{Residuals of the eight Radon--Nikodym (RN) identities and related covariance and ratio checks. The expanded panel covers $16\\times5$ official and $5\\times10\\times5$ held-out scene cells. The original 300 omit six additional official configurations. Metallurgy lacks anomalies. Maxima use defined entries only. The source file also reports pooled scores.}\n"
+        "\\label{tab:s5-rn}\n\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
         "\\begin{tabular}{@{}llrrrr@{}}\n\\toprule\n"
         "Identity family & Metric / algebraic term & Defined & Undef. & Max res.\\ (300) & Max res.\\ (330) \\\\\n\\midrule\n"
         + "\n".join(s5_lines)
@@ -250,7 +252,7 @@ def build_tables(RES: pathlib.Path) -> str:
             )
     parts.append(
         "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Where visually close views occur. The unit counts use at least one qualifying view pair. The external training splits have only normal examples. At threshold 0.5 both fine-tuning groups there predict normal throughout, so their accuracies equal one minus prevalence.}\n"
+        "\\caption{Prevalence and cross-split neighbours by release stratum. The unit counts use at least one qualifying view pair. The external training splits have only normal examples. At threshold 0.5 both fine-tuning groups there predict normal throughout, so their accuracies equal one minus prevalence.}\n"
         "\\label{tab:s6-strata}\n\\scriptsize\n"
         "\\begin{tabular}{@{}llrrrrr@{}}\n\\toprule\n"
         "Dataset & Stratum & Units / Views & Prev.\\ ($U$/$F$) & $S_1/S_2/S_3$ near & CNN-FT acc. & Modern-FT acc. \\\\\n\\midrule\n"
@@ -286,7 +288,7 @@ def build_tables(RES: pathlib.Path) -> str:
             interaction_lines(grp_lines, nm, matches[0], ["BA","F1","Brier"])
     parts.append(
         "\\clearpage\n\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Interactions for training groups and contrasts. Each upper line gives the estimate and number of seeds agreeing in sign. Each lower line gives the paired 95\\% pointwise interval. Brier is a loss. Modern groups comprise ConvNeXt, Swin and ViT.}\n"
+        "\\caption{Interactions for training groups and contrasts. Each upper line gives the estimate and number of seeds agreeing in sign. Each lower line gives the paired 95\\% pointwise interval. Brier is a loss. The modern group includes ConvNeXt, Swin and ViT.}\n"
         "\\label{tab:s7-did-group}\n\\footnotesize\\setlength{\\tabcolsep}{4pt}\\renewcommand{\\arraystretch}{0.95}\n"
         "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lccc@{}}\n\\toprule\n"
         "Group or contrast & BA & F1 & Brier \\\\\n"
@@ -311,7 +313,7 @@ def build_tables(RES: pathlib.Path) -> str:
             interaction_lines(mod_lines, compact_model(nm), d, ["BA","AUROC","F1"])
     parts.append(
         "\\clearpage\n\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Interactions for all 15 configurations. The upper line gives the estimate and number of training seeds agreeing in sign. The lower line gives a paired 95\\% pointwise interval conditional on those fits. The suffix (u) denotes unit-balanced sampling. A negative interaction indicates a relative loss on flagged units.}\n"
+        "\\caption{Training interactions for the 15 RGB configurations at the two broader screens. The upper line gives the estimate and number of training seeds agreeing in sign. The lower line gives a paired 95\\% pointwise interval conditional on those fits. The suffix (u) denotes inverse view-count weighting of frame losses. A negative interaction indicates a relative loss on flagged units.}\n"
         "\\label{tab:s8-did-model}\n\\footnotesize\\setlength{\\tabcolsep}{6pt}\\renewcommand{\\arraystretch}{0.96}\n"
         "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lccc@{}}\n\\toprule\n"
         "Model & BA & AUROC & F1 \\\\\n"
@@ -328,16 +330,21 @@ def build_tables(RES: pathlib.Path) -> str:
 
     ties = collections.Counter((r["dataset"],r["scope"],m) for r in kl["pairs"] for m,d in r["metrics"].items() if Fraction(d["nominal"])==0)
     s9_lines = []
+    previous_table_dataset = None
     for o in kl["orders"]:
+        if previous_table_dataset and previous_table_dataset!=o['dataset']:
+            s9_lines.append(r"\midrule")
+        previous_table_dataset=o["dataset"]
+        display={"inspec":"InspecSafe-V1"}.get(o["dataset"],o["dataset"])
         s9_lines.append(
-            f"\\texttt{{{o['dataset']}}} & {o['scope']} & {o['metric']} & ${o['pairs']}$ & "
+            f"{display} & {o['scope']} & {o['metric']} & ${o['pairs']}$ & "
             f"${ties[o['dataset'],o['scope'],o['metric']]}$ & ${o['weak_dominance_edges']}$ & ${len(o['hasse_covers'])}$ & "
             f"{fmt_k(o['top_breakdown']['1']['kappa'])} & {fmt_k(o['top_breakdown']['3']['kappa'])} \\\\"
         )
     parts.append(
         "\\clearpage\n"
         "\\begin{longtable}{@{}lllrrrrrr@{}}\n"
-        "\\caption{Non-reversals and first defeats in the expanded panels. Ties are nominal. Safe counts initial leads that cannot reverse, allowing subsequent ties. A cover is an edge of the transitive reduction. Infinite budgets are scope-specific.}\\label{tab:s9-kappa}\\\\\n"
+        "\\caption{Ranking guarantees across the twelve combinations of release and exclusion scope. Ties are nominal. Safe counts initial leads that cannot reverse, allowing subsequent ties. A cover is an edge of the transitive reduction. Infinite budgets are scope-specific.}\\label{tab:s9-kappa}\\\\\n"
         "\\toprule\nDataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endfirsthead\n"
         "\\toprule\nDataset & Scope & Metric & Pairs & Ties & Safe & Hasse & Top-1 $\\kappa^*$ & Top-3 $\\kappa^*$ \\\\\n\\midrule\n\\endhead\n"
         "\\bottomrule\n\\endfoot\n"
@@ -352,6 +359,8 @@ def build_tables(RES: pathlib.Path) -> str:
     s10_lines = []
     for c in d_rep["cases"]:
         cm, ev, bnd = c["cost_model"], c["eps"], c["bundle"]
+        if cm=="realistic":
+            cm="designed"
         if bnd not in ("Brier", "BA", "BA+Brier"):
             continue
         m_ex = c["methods"].get("Exact-Joint-MILP") or c["methods"].get("Exact-BA-MarginCover-MILP") or c["methods"].get("Exact-MarginCover-ILP")
@@ -377,8 +386,8 @@ def build_tables(RES: pathlib.Path) -> str:
             f"${s['union_proven_ratio_mean']:.4f}\\times$ (${s['union_proven_ratio_max']:.4f}\\times$) \\\\"
         )
     parts.append(
-        "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Reported solver optima for 24 release-based instances and cost and time comparisons for 50 synthetic instances. The solver reported zero gap throughout these two groups.}\n"
+        "\\begin{table}[p]\n\\centering\n"
+        "\\caption{Minimum cost on the release and performance of the greedy method on synthetic systems. The solver reported zero gap throughout. Designed costs depend on scene, platform and unit identifier.}\n"
         "\\label{tab:s10-repair}\n\\scriptsize\n"
         "\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n"
         "Cost & $\\varepsilon$ & Bundle & OPT & Dual bd. & Gap & \\texttt{HiGHS} (s) & Greedy/OPT & Union/OPT \\\\\n\\midrule\n"
@@ -431,23 +440,142 @@ def build_tables(RES: pathlib.Path) -> str:
         def format_cell(x):
             return f"{0.0 if abs(x)<.005 else x:.2f}"
         policies.append(label + " & " + " & ".join(format_cell(v) for v,e in values)+ r"\\")
-        policies.append(r"\quad Early leader & "+" & ".join(f"{e:.0f}" for v,e in values)+r"\\[2pt]")
+        policies.append(r"\quad Early leader & "+" & ".join(f"{e:.0f}" for v,e in values)+r"\\[1pt]")
     parts.append(
-        "\\begin{table}[!htbp]\n\\centering\n"
-        "\\caption{Simulated patrols at $\\varepsilon=0.01$. Each cell uses 20 matched worlds. Early attainment uses 20\\% of each unpruned patrol cost. Panel (a) integrates BA and scene progress up to the full reference cost. Panel (b) pairs mean savings with early leader rates, both in percent. Negative savings indicate higher cost.}\n"
-        "\\label{tab:s11-robots}\n\\scriptsize\n"
+        "\\begin{table}[p]\n\\centering\n"
+        "\\caption{Cost and early decisions across nine simulated patrol conditions at $\\varepsilon=0.01$. Each cell uses 20 matched worlds. Early attainment uses 20\\% of each unpruned patrol cost. Panel (a) integrates BA and scene progress up to the full reference cost. Panel (b) pairs mean savings with early leader rates, both in percent. Negative savings indicate higher cost.}\n"
+        "\\label{tab:s11-robots}\n\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
         "\\textbf{(a) Adaptive patrol with ranking and scene feedback}\\\\[4pt]\n"
         "\\begin{tabular}{@{}rrrrrrrr@{}}\n\\toprule\n"
-        "Rail ratio $\\rho$ & Failure & Total cost & Paired saving & Early top 1 & Early top 3 & BA AUC & Scene AUC \\\\\n\\midrule\n"
+        "Rail ratio $\\gamma$ & Failure & Total cost & Paired saving & Early top 1 & Early top 3 & BA AUC & Scene AUC \\\\\n\\midrule\n"
         + "\n".join(s11_lines)
         + "\n\\bottomrule\n\\end{tabular}\\\\[10pt]\n"
         "\\textbf{(b) All seven schedules}\\\\[4pt]\n"
         "\\setlength{\\tabcolsep}{3.2pt}\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lrrrrrrrrr@{}}\\toprule\n"
-        " & \\multicolumn{3}{c}{$\\rho=0.5$} & \\multicolumn{3}{c}{$\\rho=1$} & \\multicolumn{3}{c}{$\\rho=2$}\\\\\n"
+        " & \\multicolumn{3}{c}{$\\gamma=0.5$} & \\multicolumn{3}{c}{$\\gamma=1$} & \\multicolumn{3}{c}{$\\gamma=2$}\\\\\n"
         "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){8-10}\n"
         "Policy / failure rate" + " & 0\\% & 15\\% & 30\\%" * 3 + "\\\\\n\\midrule\n"
         + "\n".join(policies)
         + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
+    )
+    # Table S12. Compute from the fixed predictions so a stale export cannot
+    # silently generate this table. Counts exclude nominal ties.
+    import sys
+    directory = SCRIPT_DIR / "figures"
+    if not directory.is_dir():
+        directory = SCRIPT_DIR.parent / "supplementary" / "figures"
+    sys.path.insert(0, str(directory))
+    from paired_budgets import calculate
+    budgets = calculate(RES)
+    shared = []
+    for dataset, name in (("inspec","InspecSafe"), ("MPDD","MPDD"), ("AeBAD","AeBAD")):
+        for sc in ["S1","S2","S3","all"]:
+            records = [r for r in budgets if r["dataset"] == dataset and r["scope"] == sc]
+            n = len(records)
+            count = {r["candidates"] for r in records}
+            if len(count) != 1:
+                raise ValueError("Ambiguous candidate set")
+            separate = sum(r["separate"] > 0 for r in records)
+            joint = sum(r["unrestricted"] > 0 for r in records)
+            weak = sum(r["unrestricted"] == 0 for r in records)
+            reverse = sorted(r["confirmations"] for r in records if r["unrestricted"] < 0)
+            if len(reverse)+weak+joint != n or separate > joint:
+                raise ValueError("Inconsistent strict orders")
+            locks = "---" if not reverse else f"{min(reverse)}--{max(reverse)}"
+            scope = "All" if sc == "all" else "$S_" + sc[1:] + "$"
+            shared.append(f"{name} & {scope} & {count.pop()} & {n} & {separate} & {joint} & {weak} & {len(reverse)} & {locks}" + r"\\")
+        shared.append(r"\midrule")
+    parts.append(
+        "\\clearpage\n\\begin{table}[!htbp]\n\\centering\n"
+        "\\caption{Strict balanced accuracy comparisons with distinct or shared exclusions. Leads omit nominal ties. Separate and Shared count strictly positive lower bounds. The shared minimum is zero for Tie and negative for Loss. The last column gives the range of minimum confirmation counts among pairs admitting a loss. All allows any test unit to be excluded provided both classes remain.}\n"
+        "\\label{tab:s12-common}\n\\footnotesize\n"
+        "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llrrrrrrr@{}}\\toprule\n"
+        "Dataset & Scope & Candidates & Leads & Separate & Shared & Tie & Loss & Confirmations \\\\\n\\midrule\n"
+        + "\n".join(shared[:-1])
+        + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
+    )
+
+    # Table S13. The two contrasts use the same targeted training intervention.
+    base = RES / "suite_b_vision/tables"
+    with (base / "leaderboard_transitions.tsv").open() as fp:
+        rankings = [r for r in csv.DictReader(fp, delimiter="\t") if r["panel"]=="expanded"]
+    with (base / "leaderboard_flips.tsv").open() as fp:
+        flips = collections.Counter((r["regime"], r["metric"], r["reference_arm"])
+                                    for r in csv.DictReader(fp, delimiter="\t") if r["panel"]=="expanded")
+    transitions = []
+    for sc in ("S1","S2","S3"):
+        for metric in ("BA","F1","AUROC","Brier"):
+            records = [r for r in rankings if (r["regime"], r["metric"]) == (sc, metric)]
+            names = []
+            for arm in ("full", "random", "purge"):
+                if sorted(int(r["rank_"+arm]) for r in records) != list(range(1,16)):
+                    raise ValueError("Incomplete rank table")
+                leader, = [r["model"] for r in records if r["rank_"+arm] == "1"]
+                names.append(compact_model(leader))
+            cols = ["$S_"+sc[-1]+"$",metric]+names+[str(flips[sc,metric,ref]) for ref in ("Full","RandMatch-"+sc)]
+            transitions.append(" & ".join(cols)+r"\\")
+        transitions.append(r"\midrule")
+    parts.append(
+        "\\begin{table}[!htbp]\n\\centering\n"
+        "\\caption{Training exclusions and rankings on the same 810 test units. Each arm lists the leading RGB configuration by the mean of five seed scores. The last two columns count strict reversals among 105 pairs under targeted removal relative to full and matched random training, respectively. Brier favours a smaller loss.}\n"
+        "\\label{tab:s13-transition}\n\\footnotesize\n"
+        "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lllllrr@{}}\\toprule\n"
+        "Scope & Score & Full & Random & Targeted & vs.\\ full & vs.\\ random \\\\\n\\midrule\n"
+        + "\n".join(transitions[:-1])
+        + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
+    )
+    # Table S14. Compute from the fixed panel, including the changed lists
+    # that attain both the minimum cardinality and the unanimity bound.
+    from shortlist import calculate as select
+    plans=select(RES)
+    agree=plans["unanimity"]
+    eased=plans["tolerance"]
+    def line(title,n0,n1,minimum,unanimous,record):
+        if n0+n1!=minimum:
+            raise ArithmeticError("Wrong verification cost")
+        worst=min(map(Fraction,record.values()))
+        reversals=sum(Fraction(value)<0 for value in record.values())
+        return (f"{title} & {len(record)} & ${n0}+{n1}$ & {minimum} & {unanimous} & "
+                f"${worst}$ & {reversals} " + r"\\")
+    labels=["Winner","Members","Order"]
+    result=[]
+    for idx,name in enumerate(["top1","top3","ordered3"]):
+        row=plans[name]
+        if idx:
+            floors=agree[name]["alternative_floors"]
+            z=agree[name]["required"]
+        else:
+            floors=row["exact_floors"]
+            if row["normal"]:
+                raise ArithmeticError("Anomalous winner plan required")
+            z=0
+        if min(map(Fraction,floors.values()))<=0:
+            raise ArithmeticError("Strict margin required")
+        result.append(line(labels[idx],row["normal"],row["anomalous"],row["minimum"],z,floors))
+    result.extend([r"\midrule", r"\multicolumn{7}{@{}l}{\textit{At most one percentage point behind in each comparison}}\\[2pt]"])
+    for idx,name in enumerate(labels):
+        if not idx:
+            n0=n1=z=0
+            floors=eased["leader_unconfirmed"]
+        else:
+            n0,n1=eased["normal"],eased["anomalous"]
+            z=eased["unanimous_lower_bound"]
+            floors={key:value for key,value in eased["exact_floors"].items()
+                    if idx==2 or int(key.split(">")[1])>3}
+        if min(map(Fraction,floors.values()))<-Fraction(eased["epsilon"]):
+            raise ArithmeticError("Tolerance not met")
+        result.append(line(name,n0,n1,eased["minimum"][idx],z,floors))
+    parts.append(
+        r"""\begin{table}[!htbp]
+\centering
+\caption{Minimum verification lists for the original 15 RGB configurations under $S_3$. The normal and anomalous counts sum to the minimum. Column $Z$ counts how many of the 159 unanimously correct normal candidates are necessary. The strict membership and order rows use the exchanged lists of Section~S3.2. The floor is the smallest BA difference over the required comparisons and admissible exclusions. Losses count individually reversible comparisons.}
+\label{tab:s14-scope}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Decision & Pairs & Normal + anomalous & Minimum & $Z$ & Floor & Losses \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Strict lead in each comparison}}\\[2pt]
+""" + "\n".join(result) + "\n\\bottomrule\n\\end{tabular*}\n\\end{table}\n"
     )
     return "\n".join(parts)
 

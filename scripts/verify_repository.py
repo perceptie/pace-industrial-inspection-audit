@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""
-Standalone verification gate for the PACE public replication repository.
-Verifies:
-  1. SHA-256 cryptographic integrity across all repository assets (when --check-sha256 is set)
-  2. Exact core empirical claims across Stages 1-4 directly from results/
-  3. Byte-identical regeneration of supplementary/appendix_tables.tex (Tables S1-S11)
-  4. Graphical Abstract dimensions, PPTX metadata cleanliness, and Highlights length compliance
-  5. Portable syntax and path resolution for the Blender 3D scene script
-  6. Exact case replay, rational frontiers and the revised conditional plan
-"""
+"""Verify the archived results, exact BA decisions, simulations and artwork."""
 import argparse
 import csv
 import hashlib
@@ -19,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from xml.etree import ElementTree as ET
+sys.dont_write_bytecode = True
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -56,10 +49,13 @@ def main():
                 raise ValueError(f"Duplicate or invalid manifest path: {rel}")
             seen.add(rel)
             p = ROOT / rel
-            if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != want:
+            if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != want:
                 bad.append(rel)
             else:
                 ok += 1
+        if (ROOT / ".git").exists():
+            files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"]).decode().split("\0")
+            check(seen == set(files)-{"", "SHA256SUMS.txt"}, "Manifest covers exactly the tracked assets")
         check(ok > 0 and not bad, f"SHA-256 manifest verified ({ok} passed, {len(bad)} failed)")
 
     # 2. Highlights & Graphical Abstract checks
@@ -85,7 +81,7 @@ def main():
     # 3. Stage 1 engine scaling, W3C PROV-O/SHACL speedups & ecosystem accuracy
     e1 = json.loads((RES / "suite_a_engine/exp1/exp1_ecosystem_audit.json").read_text())
     pace_overall = next(r for r in e1["systems"] if r["release"] == "OVERALL" and r["system"] == "PACE")
-    check(pace_overall["correct"] == 164 and pace_overall["n"] == 164, "Stage 1 ecosystem accuracy = 164/164")
+    check(pace_overall["correct"] == 164 and pace_overall["n"] == 164, "Release rule agreement = 164/164")
 
     a1 = list(csv.DictReader((RES / "suite_a_engine/a1/cell_statistics.csv").open()))
     cpp_1m = next(float(r["seconds_median"]) for r in a1 if int(r["N"]) == 1000000 and r["backend"] == "cpp" and r["mode"] == "cold_full")
@@ -95,7 +91,7 @@ def main():
     by_a2 = {(r["name"], r["backend"]): float(r["seconds_median"]) for r in a2}
     r10k = by_a2[("synthetic-10000", "pyshacl")] / by_a2[("synthetic-10000", "cpp")]
     r2500 = by_a2[("synthetic-2500", "pyshacl")] / by_a2[("synthetic-2500", "cpp")]
-    check(abs(r10k - 131.863) < 0.2 and abs(r2500 - 152.228) < 0.2, f"W3C pySHACL speedups: 10k={r10k:.2f}x, peak 2.5k={r2500:.2f}x")
+    check(abs(r10k - 131.863) < 0.2 and abs(r2500 - 152.228) < 0.2, f"pySHACL / native path ratios: 10k={r10k:.2f}x, peak 2.5k={r2500:.2f}x")
 
     # 4. Stage 2-4 exact deletion breakdowns, 0.00%-gap MILPs & zero-false-cert robot checks
     kl = json.loads((RES / "suite_cde_calculus/expanded_modern_kappa_landscape.json").read_text())
@@ -118,35 +114,84 @@ def main():
     check(tot_pair == 851748503 and tot_rank == 62887204 and tot_false == 0,
           f"Stage 4 multi-robot checks = {tot_pair:,} pair + {tot_rank:,} rank, false={tot_false}")
 
-    # 5. Byte-identical regeneration of Tables S1-S11
+    # Independent calculations on the training inventories and traces.
+    from check_screens import check as screens
+    from check_selection import populations, plans
+    from check_profiles import check as exhaustive
+    from check_observations import verify as observations
+    screens()
+    populations()
+    plans()
+    exhaustive()
+    observations()
+    from check_intervention import check as intervention
+    intervention(RES)
+
+    # 5. Byte-identical regeneration of Tables S1-S14
     with tempfile.TemporaryDirectory() as td:
         out_tex = pathlib.Path(td) / "appendix_tables.tex"
         subprocess.run(
-            [sys.executable, str(ROOT / "scripts/generate_appendix_tables.py"), "--results", str(RES), "--out", str(out_tex)],
+            [sys.executable, "-B", str(ROOT / "scripts/generate_appendix_tables.py"), "--results", str(RES), "--out", str(out_tex)],
             check=True,
             stdout=subprocess.DEVNULL,
         )
-        same = out_tex.read_text() == (SUPP / "appendix_tables.tex").read_text()
-        check(same, "Programmatic Tables S1-S11 regenerate byte-identically")
+        same = out_tex.read_bytes() == (SUPP / "appendix_tables.tex").read_bytes()
+        check(same, "Programmatic Tables S1-S14 regenerate byte-identically")
 
     # 6. Portable Blender script syntax check & figure inventory
-    bcode = (SUPP / "figures/blender_tunnel_scene.py").read_text()
-    compile(bcode, "blender_tunnel_scene.py", "exec")
-    check("os.path.dirname(os.path.abspath(__file__))" in bcode, "Blender script output path is portable")
+    bcode = (SUPP / "figures/blender_scene.py").read_text()
+    compile(bcode, "blender_scene.py", "exec")
+    check("Path(__file__).resolve().parent" in bcode, "Blender script output path is portable")
     figures = SUPP / "figures"
     stems = (
         "fig1_scene", "fig2_contract", "fig3_scoring", "fig4_retraining",
-        "fig5_order", "fig6_frontier", "fig7_cost", "fig8_feedback",
-        "fig9_patrol", "figS1_scaling", "figS2_active", "graphical_abstract",
+        "fig5_ranks", "fig6_frontiers", "fig7_conflict", "fig8_feedback",
+        "fig9_wait", "fig10_patrol", "figS1_scaling", "figS2_strata", "figS3_cost", "graphical_abstract",
     )
     for stem in stems:
         p = figures / (stem + ".pdf")
         check(p.is_file() and p.read_bytes().startswith(b"%PDF-"), f"Figure present: {stem}")
-    for stem in ("fig1_scene", "fig2_contract", "fig8_feedback", "Graphical_Abstract"):
+    sources=figures/'thumbnails'
+    with (sources/'source.csv').open(newline='') as stream:
+        raw_frames=list(csv.DictReader(stream))
+    digest_set=set()
+    for row in raw_frames:
+        name=row['file']
+        if pathlib.Path(name).name!=name:
+            raise ValueError("Expected an image filename")
+        source=sources/name
+        digest=hashlib.sha256(source.read_bytes()).hexdigest()
+        with Image.open(source) as photo:
+            check(photo.format=='JPEG' and photo.size==(int(row['width']), int(row['height']))==(1920,1080)
+                  and source.stat().st_size==int(row['raw_bytes']) and digest==row['raw_sha256'],
+                  "Original inspection view "+name)
+            photo.verify()
+        digest_set.add(digest)
+    check(len(digest_set)==len(raw_frames)==8 and
+          {r['file'] for r in raw_frames}=={x.name for x in sources.glob("*.jpg")},
+          "Training and test photographs match the raw ledger projection")
+    contents = {
+        "fig1_scene": (4, 0, ["Train  #002059", "Test  #000489",
+                              "One installation revisited", "Two similar installations"]),
+        "fig2_contract": (11, 0, ["Asset", "Acquisition", "Views", "Ledger", "Release-wide claims", "Open"]),
+        "fig8_feedback": (0, 1, ["Simulated site match", "1 vs 6", "2", "5", "3 vs 6", "113", "123"]),
+        "Graphical_Abstract": (2, 1, ["Winner", "99", "2", "Top 3 members", "1", "349", "Specific units", "to confirm"]),
+    }
+    for stem,(images,tables,labels) in contents.items():
         with zipfile.ZipFile(SUPP / (stem + ".pptx")) as deck:
-            slide = deck.read("ppt/slides/slide1.xml")
-            check(slide.count(b"<p:sp>") >= 5 and slide.count(b"<a:t>") >= 5,
-                  f"Native PowerPoint text and shapes: {stem}")
+            slide = ET.fromstring(deck.read("ppt/slides/slide1.xml"))
+            strings = [t.text for t in slide.findall(".//{*}t")]
+            notes = deck.read("ppt/notesSlides/notesSlide1.xml")
+            blobs={hashlib.sha256(deck.read(x)).hexdigest() for x in deck.namelist() if x.startswith("ppt/media/")}
+            expected={r['raw_sha256'] for r in raw_frames if stem=='fig2_contract' or
+                      (stem!='fig8_feedback' and r['file'].endswith('-004.jpg'))}
+            check(blobs&digest_set==expected, f"Source photographs embedded without resampling: {stem}")
+            check(sum(bool(el.findall(".//{*}t")) for el in slide.findall(".//{*}sp")) >= 4
+                  and all(label in strings for label in labels)
+                  and len(slide.findall(".//{*}pic")) == images
+                  and len(slide.findall(".//{*}tbl")) == tables and b"Sources" in notes
+                  and (not images or b"CC BY 4.0" in notes),
+                  f"Native titles, data, individual pictures and citations: {stem}")
 
     # 7. Replay the case with the audit and ranking engines. Reconstruct both
     #    entire frontiers separately from the expanded prediction panel.
@@ -170,7 +215,7 @@ def main():
           len(actual) == 384 and actual == [list(map(str, r)) for r in budget_rows],
           "Every rational deletion and verification bound at all 384 budgets")
 
-    print("\n" + ("ALL REPOSITORY CHECKS PASSED (0 FAILURES)!" if not errors else f"FAILED {len(errors)} CHECKS!"))
+    print("\n" + ("All repository checks passed." if not errors else f"FAILED {len(errors)} CHECKS!"))
     sys.exit(0 if not errors else 1)
 
 

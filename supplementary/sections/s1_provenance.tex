@@ -1,0 +1,63 @@
+\section{From release records to measured scores}
+
+\subsection{Coverage, revision and the audit record (Propositions 1 and 2)}
+
+Let $E$ be the evidence for a named snapshot, with $\Omega(E)\ne\varnothing$. For a universal claim, a local positive certificate for member $u$ implies $P_u(w)$ for every $w\in\Omega(E)$. A negative certificate implies $\neg P_u(w)$ throughout. If the bound inventory is complete and each member has a positive certificate, universal introduction proves the claim. One negative certificate on a verified member proves its negation. When neither rule applies, an open verdict makes no assertion about which completions are physically possible. In particular, a failure to find a match in a partial register does not establish separation.
+
+An additional verified observation $e$ replaces $\Omega(E)$ by $\{w\in\Omega(E):w\models e\}$. Induction over nonempty restrictions proves persistence. A contradiction with the assumed family requires a revision. Typical revisions change a split, a binding, or the meaning of the asset key.
+
+For a revision, denote the old and new record multisets removed and inserted at a key by $R^-$ and $R^+$. Each additive statistic is updated as
+\begin{equation}
+ A'=A-\sum_{r\in R^-}g(r)+\sum_{r\in R^+}g(r).
+\end{equation}
+The identity assumes exact arithmetic. Bitwise agreement of floating-point scores requires a common reduction order or an equivalent reproducible summation rule. Keep support multiplicities, so that deleting one derivation leaves an independently supported fact in place. Form the affected closure using the union of old and new dependency edges. Outside the closure every input is unchanged. Inside it, evaluate strongly connected components in topological order of the condensation graph. For a recursive component start again from its surviving base facts and compute the least fixed point. A cycle cannot thereby support a derived fact after the loss of its last external justification. Induction gives the same relations and set of candidate witnesses as a full rebuild. Using a common priority and lexicographic tie rule gives the same selected witness.
+
+The six fields are claim identifier, support, action, selected alternative, canonical witness and scores. The snapshot digest is bound separately. In the InspecSafe-V1 projection, the predicate for disjoint split identifiers succeeds on the point folders. Its counterpart for physical assets lacks an authoritative crosswalk. The predicate for complete named sensor associations has a negative witness on \#002235. The three outcomes in Fig.~2 concern different predicates over one release. The SQL replay covers nine releases, 160 controls and 26 adversarial bundles, with 2,204 bound queries and 212 changes expected to be rejected, including 195 repackaging checks. The legacy three-field interface differs in ten cases (Table~S2). The graph comparison instead uses the support verdict per claim, a 589-triple shapes graph and eight mutation controls. The graph workload reads RDF for pySHACL and structured records for the native projection.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/figS1_scaling.pdf}
+\caption{Audit time on logarithmic scales. Medians and interquartile ranges use seven repetitions per cell in (a,b) and three in (c). The last point in (c) is the 10,000-unit graph workload in Table~2 of the article. Solid lines in (b) update 0.1\% of the asset links. Open symbols and dashed lines rebuild resident state. Some intervals are smaller than the markers.}
+\label{fig:s-scale}
+\end{figure}
+
+The timing host used Ubuntu 24.04 and Intel Xeon hardware with 112 logical processors. Each measurement process was pinned to one logical processor. The environment included Python 3.12.3, g++ 13.3.0, RDFLib 7.6.0 and pySHACL 0.40.2. Cold measurements include startup, input, evaluation and output. Resident measurements cover arrivals, link changes and prediction edits. On all 126 update comparisons, scores and counts agree with rebuilding. For one million units the median link update takes 0.333~ms, compared with 11.97~ms for a resident rebuild. Figure~\ref{fig:s-scale} separates the fixed eight-claim schema from the five-layer workload, whose largest synthetic graph has 384,599 triples.
+
+\subsection{The scoring measure (Proposition 3)}
+
+The Radon--Nikodym derivative of the equal-frame distribution $F$ with respect to the random-view distribution $R$ is $m_i/\bar m$. Thus $\E_F g=\E_U[m_i g_i]/\bar m$ and $\E_R g=\E_U[g_i]$ for the unit average $g_i$ of any view statistic. Subtracting yields the covariance term in the article. For Brier loss, the other change is
+\begin{equation}
+ \E_R[(p-y)^2]-\E_U[(\bar p-y)^2]
+ =\frac1n\sum_i\frac1{m_i}\sum_j(p_{ij}-\bar p_i)^2,
+\end{equation}
+since the residuals about each unit mean sum to zero. The formula uses population variances within units.
+
+For BA, condition on a class before changing measure. Its density ratio uses the mean view count of that class. For precision and F1, compute the weighted masses of true positives, false positives and false negatives before forming the metric. For a ratio $Q=N/D$ with positive denominators, set $\delta N=N_F-N_R$ and $\delta D=D_F-D_R$. Direct subtraction gives
+\begin{equation}
+ Q_F-Q_R=(D_R\,\delta N-N_R\,\delta D)/[D_R(D_R+\delta D)].
+\end{equation}
+For AUROC, integrate the half-tie concordance kernel against the product of the two conditional score distributions. For fixed-bin calibration error, sum the absolute differences of positive mass and predicted probability mass in each bin. Empty bins contribute zero.
+
+For noninterpolated average precision let $\pi$ be prevalence, $H=(H_+,H_-)$ the two conditional score laws and $\bar H_y(t)=H_y([t,1])$. Use one threshold for each distinct score. Then
+\begin{equation}
+ A(\pi,H)=\sum_{t:H_+(\{t\})>0} H_+(\{t\})
+ \frac{\pi\bar H_+(t)}{\pi\bar H_+(t)+(1-\pi)\bar H_-(t)} .
+\end{equation}
+For $a_{ij}=A(\pi_i,H_j)$ with $i,j\in\{R,F\}$, the prevalence change accounts for $[(a_{FR}-a_{RR})+(a_{FF}-a_{RF})]/2$. Averaging the two changes in $H$ gives the remaining term by cancellation. On the Mahalanobis detector, the five-seed mean contributions of dispensing with pooling, changing prevalence and changing conditional laws are $-1.35$, $-12.67$ and $-0.30$ percentage points, respectively. Their rounded values need not sum to the rounded total.
+
+\subsection{Training populations and experimental controls}
+
+We verify the canonical image digests of 8,348 staged images across InspecSafe-V1, MPDD and AeBAD. The release audit and the RGB fitting population have different inventories. InspecSafe-V1 supplies 3,763 training views from 2,424 units. The staged ledger omits 83 normal units (170 views) and one of the two views of normal unit \#001875. The remaining 3,592 views represent 2,341 units. The replay lists the 83 absent identifiers. Seven further staged training units have byte-identical test images. The fitting rule excludes all seven, leaving 2,334 units. The test set retains the 810 official units. The MPDD and AeBAD panels use the original splits with 888 and 521 training views, respectively. Both training sets contain only normal examples.
+
+For fine-tuning, the original convolutional networks use $96\times96$ inputs and batches of 48. ConvNeXt-Tiny, Swin-Tiny and ViT-B/16 use $224\times224$ and batches of 16. Fine-tuning runs for two epochs with AdamW, learning rate $2\times10^{-4}$ and weight decay 0.01. The frozen probes standardize embeddings using training data only, with $224\times224$ inputs, 80 full-batch AdamW steps at $3\times10^{-3}$ and an explicit $L_2$ penalty of 0.005. For the ResNet-18 variants marked (u), inverse view-count weighting reduces the loss contribution of each individual frame of a large unit. MIL uses gated attention over frozen ResNet-50 features and trains for five epochs in batches of 128 units with AdamW at 0.0005. Its bag score is constant across a unit's views under rules $R$ and $F$.
+
+The Mahalanobis detector fits normal training views only (1,917 targeted and 1,921--1,939 control views under $S_3$). It samples 128 feature dimensions by seed and applies a sigmoid to distances centred at the training normal 95th percentile and scaled by the interquartile range. Its outputs are scores. For the BA comparison of MIL and the ResNet-18 probe, we sort test units by identifier and resample 10,000 times within class using PCG64 seed 2253037506. Both models and all five fitted seeds share the draws.
+
+The 490 base runs comprise 400 original runs including 20 metadata-only control evaluations without fitting on the external datasets, and 90 additional fits across three datasets. The intervention uses three screens, two removal policies, 15 RGB configurations and five seeds, giving 450 fits. Nine seed-42 verification runs bring the total to 949. The expanded scoring check has 80 official and 250 held-out scene cells. The metadata control enters this implementation check but is excluded from all RGB selections.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/figS2_strata.pdf}
+\caption{Visual screening by acquisition stratum. Panel (a) shows $S_2$ counts over test units within each platform. Hatching indicates an empty stratum. Panels (b,c) give the numbers flagged under each screen, with the test count $n$ at right. Colour represents the fraction of units flagged within a cell.}
+\label{fig:s-strata}
+\end{figure}
+
+A flagged test unit and its training neighbour must share a qualifying view pair. Combining the largest cosine and smallest hash distance across different pairs would flag 86 and 155 test units on InspecSafe-V1 under $S_1$ and $S_2$, instead of 84 and 149. We count a unit once within a screen. For the matched control, sort training units within each scene and label and sample without replacement, retaining the targeted removal count in each stratum. The generator uses a PCG64 stream with a seed sequence containing 20261201, the one-based screen index and the fitting seed. Tests of the training interaction use 10,000 bootstrap replicates with seeds 202612011, 202612012 and 202612013, respectively. Resample within flag and class and apply each draw to all arms, configurations and fitted seeds before taking the contrast. These intervals describe the test sample conditional on those fits and the realized matched removals. They provide no estimate of how many physical assets recur.
