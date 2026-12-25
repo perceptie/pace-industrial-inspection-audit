@@ -1,0 +1,73 @@
+\section{From release records to measured scores}\label{sec:s1}
+
+\subsection{Coverage, revision and the audit record (Propositions~1 and 2)}
+
+Let $E$ be the evidence for a named snapshot, with $\Omega(E)\ne\varnothing$. For a universal claim, a local positive certificate for member $u$ implies $P_u(w)$ for every $w\in\Omega(E)$. A negative certificate implies $\neg P_u(w)$ throughout. If the bound inventory is complete and each member has a positive certificate, universal introduction proves the claim. One negative certificate on a verified member proves its negation. When neither rule applies, an open verdict makes no assertion about which completions are physically possible. In particular, a failure to find a match in a partial register does not establish separation.
+
+An additional verified observation $e$ replaces $\Omega(E)$ by $\{w\in\Omega(E):w\models e\}$. Induction over nonempty restrictions proves persistence. A contradiction with the assumed family requires a revision. Typical revisions change a split, a binding, or the meaning of the asset key.
+
+For a revision, denote the old and new record multisets removed and inserted at a key by $R^-$ and $R^+$. Each additive statistic is updated as
+\begin{equation}
+ A'=A-\sum_{r\in R^-}\psi(r)+\sum_{r\in R^+}\psi(r),
+\end{equation}
+where $\psi(r)$ is the contribution of record $r$ and $A,A'$ are the old and new totals at that key in exact arithmetic. Bitwise agreement of floating-point scores requires a common reduction order or an equivalent reproducible summation rule. Keep support multiplicities, so that deleting one derivation leaves an independently supported fact in place. Form the affected closure using the union of old and new dependency edges. Outside the closure every input is unchanged. Inside it, evaluate the new graph's strongly connected components in topological order. For a recursive component start again from its surviving base facts and compute the least fixed point. A cycle cannot thereby support a derived fact after the loss of its last external justification. Induction gives the same relations and set of candidate witnesses as a full rebuild. Using a common priority and lexicographic tie rule gives the same selected witness.
+
+The six fields are claim identifier, support, action, selected alternative, canonical witness and scores. The snapshot digest is bound separately. In Table~S2, \texttt{UNSUPPORTED} denotes a refuted claim and \texttt{NOT\_EVALUABLE} an open one. The InspecSafe-V1 graph records split attributes on 3,234 units and their ledger entries and has 8,247 membership links (entries and views). There are no mission or physical asset mappings. The identifiers are disjoint across splits, site separation remains open and unit \#002235 lacks a named sensor association. The SQL replay covers nine releases, 160 controls and 26 adversarial bundles, with 2,204 bound queries and 212 expected rejections, including 195 repackaging checks. The graph comparison uses the verdict per claim, a 589-triple shapes graph and eight mutation controls.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[scale=1]{figures/figS1_scaling.pdf}
+\caption{Audit time by workload. Both axes are logarithmic. Points and bars show medians and interquartile ranges. Short intervals can lie inside markers. (a) Seven runs per setting for the fixed schema. Brackets give the median rebuild time divided by the median link update time at one million units. (b) Three runs per five-layer graph up to 10,000 units (Table~2 in the article).}
+\label{fig:s-scale}
+\end{figure}
+
+The timing host used Ubuntu 24.04 and Intel Xeon hardware with 112 logical processors. Each measurement process was pinned to one logical processor. The environment included Python 3.12.3, g++ 13.3.0, RDFLib 7.6.0 and pySHACL 0.40.2. Cold measurements include startup, input, evaluation and output. Resident measurements cover arrivals, link changes and prediction edits. On all 126 update comparisons, scores and counts agree with rebuilding. For one million units the median link update takes 0.333~ms, compared with 11.97~ms for a resident rebuild. Figure~\ref{fig:s-scale} separates the fixed eight-claim schema from the five-layer workload, whose largest synthetic graph has 384,599 triples.
+
+\subsection{The scoring measure (Proposition~3)}
+
+The Radon--Nikodym derivative of the equal-frame distribution $F$ with respect to the random-view distribution $R$ is $m_i/\bar m$. Thus $\E_F g=\E_U[m_i g_i]/\bar m$ and $\E_R g=\E_U[g_i]$ for the unit average $g_i$ of any view statistic. Subtracting yields the covariance term in the article. For Brier loss, the other change is
+\begin{equation}
+ \E_R[(p-y)^2]-\E_U[(\bar p-y)^2]
+ =\frac1n\sum_i\frac1{m_i}\sum_j(p_{ij}-\bar p_i)^2,
+\end{equation}
+since the residuals about each unit mean sum to zero. The formula uses population variances within units.
+
+For balanced accuracy (BA), condition on each class and use its own mean view count in the density ratio. For precision and $F_1$, reweight the true positive, false positive and false negative counts before forming the metric. For $Q=N/D$ with positive denominators, put $\delta N=N_F-N_R$ and $\delta D=D_F-D_R$. Subtraction gives
+\begin{equation}
+ Q_F-Q_R=(D_R\,\delta N-N_R\,\delta D)/[D_R(D_R+\delta D)].
+\end{equation}
+For the area under the receiver operating characteristic curve (AUROC), average concordance across positive and negative score pairs with half credit for ties. For positive-class expected calibration error (ECE), assign anomaly score $p$ to bin $b(p)=\min(\lfloor Lp\rfloor,L-1)$, $L\in\{10,15\}$. At weights $w_i$ the error is $\sum_{b=0}^{L-1}|\sum_{i:b(p_i)=b}w_i(p_i-y_i)|/\sum_i w_i$. Each bin compares anomaly scores with anomaly frequencies. Binning predicted-class confidence against accuracy measures a different quantity.
+
+For noninterpolated average precision let $\pi$ be prevalence, $H=(H_+,H_-)$ the two conditional score laws and $\bar H_y(t)=H_y([t,1])$. Use one threshold for each distinct score. Then
+\begin{equation}
+ A(\pi,H)=\sum_{t:H_+(\{t\})>0} H_+(\{t\})
+ \frac{\pi\bar H_+(t)}{\pi\bar H_+(t)+(1-\pi)\bar H_-(t)} .
+\end{equation}
+For $a_{ij}=A(\pi_i,H_j)$ with $i,j\in\{R,F\}$, the prevalence change accounts for $[(a_{FR}-a_{RR})+(a_{FF}-a_{RF})]/2$. Averaging the two changes in $H$ gives the remaining term by cancellation. On the Mahalanobis detector, the five-seed mean contributions of dispensing with pooling, changing prevalence and changing conditional laws are $-1.35$, $-12.67$ and $-0.30$ percentage points, respectively. Their rounded values need not sum to the rounded total.
+
+\subsection{Training populations and experimental controls}
+
+We verify the canonical image digests of 8,348 staged images across InspecSafe-V1, MPDD and AeBAD. The release audit and the red, green and blue (RGB) fitting population have different inventories. InspecSafe-V1 supplies 3,763 training views from 2,424 units. The staged ledger omits 83 normal units (170 views) and one of the two views of normal unit \#001875. The remaining 3,592 views represent 2,341 units. The replay lists the 83 absent identifiers. Seven further staged training units have byte-identical test images. The fitting rule excludes all seven, leaving 2,334 units. The test set retains the 810 official units. The MPDD and AeBAD panels use the original splits with 888 and 521 training views, respectively. Both training sets contain only normal examples. Each external RGB panel has five fine-tuned networks, three linear probes and two distance-based detectors (Mahalanobis and nearest neighbor).
+
+For fine-tuning, the original convolutional networks use $96\times96$ inputs and batches of 48. ConvNeXt-Tiny, Swin-Tiny and ViT-B/16 use $224\times224$ and batches of 16. Fine-tuning runs for two epochs with AdamW, learning rate $2\times10^{-4}$ and weight decay 0.01. The frozen probes standardize embeddings using training data only, with $224\times224$ inputs, 80 full-batch AdamW steps at $3\times10^{-3}$ and an explicit $L_2$ penalty of 0.005. For the ResNet-18 variants marked (u), inverse view-count weighting reduces the loss contribution of each individual frame of a large unit. Multiple-instance learning (MIL) uses gated attention over frozen ResNet-50 features and trains for five epochs in batches of 128 units with AdamW at 0.0005. Its bag score is constant across a unit's views under rules $R$ and $F$.
+
+Both distance methods use 128 features sampled by seed and standardized on normal training views (1,917 targeted and 1,921--1,939 control views under $S_3$). Mahalanobis adds $0.1I$ to the sample covariance. The neighbor score averages the five smallest Euclidean distances, excluding self for calibration. Subtract the training normal 95th percentile, divide by the interquartile range floored at $10^{-5}$ and apply a sigmoid.
+
+For the paired unit bootstrap, sort the 810 test units lexicographically by full ledger key. With NumPy PCG64 seed 2253037506, draw 10,000 multinomial vectors of size 559 for normals, then 10,000 of size 251 for anomalies, uniformly within class. Share the draws across all configurations and fits. With no eligibility exclusions, take linearly interpolated 2.5th and 97.5th percentiles of the MIL minus probe BA difference. The weakest original member minus the best outsider gives 1,233 positive, three zero and 8,764 negative gaps.
+
+The 490 base runs comprise 400 original runs including 20 metadata-only control evaluations without fitting on the external datasets, and 90 additional fits across three datasets. The intervention uses three screens, two removal policies, 15 RGB configurations and five seeds, giving 450 fits. Nine seed-42 verification runs bring the total to 949. The expanded scoring check has 80 official and 250 held-out scene cells. The metadata control enters this implementation check but is excluded from all RGB selections.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[scale=1]{figures/figS2_strata.pdf}
+\caption{Screening by stratum on (a) InspecSafe-V1, (b) MPDD and (c) AeBAD. Segments show the share first flagged by each successive screen on a common 0--100\% scale. The three columns give cumulative counts under $S_2$ and $S_3$ and the total tested. The bar ends at the $S_3$ share. Dashed guides mark 50\%. The wheeled conveyor stratum has no test units.}
+\label{fig:s-strata}
+\end{figure}
+
+A flagged test unit and its training neighbor must share a qualifying view pair. Combining the largest cosine and smallest hash distance across different pairs would flag 86 and 155 test units on InspecSafe-V1 under $S_1$ and $S_2$, instead of 84 and 149. We count each unit once per screen (Fig.~\ref{fig:s-strata}). For the matched control, sort training units within each scene and label and sample without replacement, retaining the targeted removal count in each stratum. The generator uses a PCG64 stream with a seed sequence containing 20261201, the one-based screen index and the fitting seed. The training interaction intervals use 10,000 bootstrap replicates with seeds 202612011, 202612012 and 202612013, respectively. Generate multinomial weights in panel order for flagged units then unflagged units, normals before anomalies in each group. Share draws across arms, configurations and fits. Use linear quantiles. Each seed has one control removal set per screen. The intervals condition on these removals and fits.
+
+Figure~\ref{fig:retrain} compares the same 810 test units across the three screens. The mean BA interaction for fine-tuning minus that for linear probing is $+0.07$~pp at $S_1$ (95\% interval $[-2.14,2.06]$), $-4.57$~pp at $S_2$ $[-7.73,-1.59]$ and $-4.36$~pp at $S_3$ $[-6.55,-2.19]$. Individual probes also vary in their sensitivity to training removal. For example, the ViT probe has an interaction of $-6.33$~pp at $S_3$ (Tables~S7 and S8).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[scale=1]{figures/figS3_retraining.pdf}
+\caption{Effect of targeted training removal on balanced accuracy (BA). A negative interaction indicates a greater relative loss on flagged units. (a) Group means. (b) Fine-tuning minus linear probing for the full groups and for three matched backbones (ConvNeXt, Swin and ViT). (c) Individual configurations, with $S_1$, $S_2$ and $S_3$ from left to right. Dashed dividers separate the three model groups. R18, R34 and R50 are ResNets. Mobile, CNX and Maha. denote MobileNetV3, ConvNeXt and Mahalanobis. The suffix (u) indicates inverse view-count weighting. The pointwise 95\% intervals use paired resampling with fixed fits.}
+\label{fig:retrain}
+\end{figure}

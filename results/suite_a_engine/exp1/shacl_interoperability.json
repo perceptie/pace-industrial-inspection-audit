@@ -1,0 +1,1286 @@
+{
+  "pyshacl": "0.40.2",
+  "rdflib": "7.6.0",
+  "cases": [
+    {
+      "id": "release_unit_disjoint",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "physical_crosswalk_disjoint",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "runtime_declared_rgb",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "declared_rgb",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "context_explicitly_allowed",
+      "data_triples": 25,
+      "shape_triples": 12,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unrelated_attribute_added",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "zero_join_exact_fact",
+      "data_triples": 23,
+      "shape_triples": 33,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "paired_headers_present",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "paired_payload_validated",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "single_modality_positive_in_union_inventory",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "optional_modality_does_not_block_rgb",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "allowed_source_alias",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "same_unit_crosses_split",
+      "data_triples": 22,
+      "shape_triples": 37,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "same_view_two_units",
+      "data_triples": 22,
+      "shape_triples": 37,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "different_ids_same_physical_group",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "empty_inventory",
+      "data_triples": 1,
+      "shape_triples": 37,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "required_attribute_missing",
+      "data_triples": 21,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_one_unit_two_groups",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "manifest_exposes_level",
+      "data_triples": 25,
+      "shape_triples": 10,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "runtime_exposes_undeclared_alias",
+      "data_triples": 25,
+      "shape_triples": 10,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "alias_name_admitted_but_source_forbidden",
+      "data_triples": 25,
+      "shape_triples": 12,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bag_size_name_admitted_but_source_forbidden",
+      "data_triples": 25,
+      "shape_triples": 12,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "lineage_cycle",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "complete_inventory_unpaired_anomaly",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "single_modality_zero_hidden_by_union_count",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "negative_join_count",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "duplicate_join_record",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "payload_corrupt",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "payload_not_synchronized",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "duplicate_payload_record",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "revision_mismatch",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "snapshot_hash_mismatch",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "payload_hash_mismatch",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "incomplete_inventory",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_snapshot_hash",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_evidence_hash",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "physical_crosswalk_missing",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "physical_crosswalk_incomplete",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "wrong_crosswalk_scope",
+      "data_triples": 23,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "trace_absent",
+      "data_triples": 23,
+      "shape_triples": 10,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "trace_partial",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "trace_loader_hash_absent",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unknown_input_source",
+      "data_triples": 24,
+      "shape_triples": 10,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "incomplete_zero_join",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "partially_unknown_join",
+      "data_triples": 22,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "wrong_modality_scope",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "union_count_not_all_modalities",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "single_modality_missing_from_union_count",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "payload_evidence_missing",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "payload_validity_unknown",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unit_ba_equal_unit_mass",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unit_ba_frame_weight_mismatch",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "frame_ba_is_allowed_when_declared",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "frame_ba_inverse_weights_mismatch",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unit_balanced_frame_is_separate_estimand",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_prediction",
+      "data_triples": 70,
+      "shape_triples": 32,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "duplicate_prediction",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_weight",
+      "data_triples": 70,
+      "shape_triples": 32,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "negative_weight",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "partial_target_view_mapping",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "wrong_label_within_unit",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_class_BA_undefined",
+      "data_triples": 70,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "within_unit_prediction_not_constant",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "wrong_metric",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "weights_digest_mismatch",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "scoring_wrong_evidence_scope",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "scoring_cannot_relabel_claim_as_physical",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "scoring_cannot_relabel_task_as_physical",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "unit_decision_cannot_use_view_none",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_requires_explicit_tie_rule",
+      "data_triples": 71,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "partial_global_positive_target_coverage",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "independent_full_inventory_requirement",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "missing_explicit_target_not_dropped",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "partial_zero_is_not_negative_evidence",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "local_complete_zero_is_counterexample",
+      "data_triples": 23,
+      "shape_triples": 31,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "known_zero_precedes_other_unknown",
+      "data_triples": 22,
+      "shape_triples": 29,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "partial_crosswalk_observed_counterexample",
+      "data_triples": 32,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "partial_crosswalk_no_counterexample_unknown",
+      "data_triples": 32,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m2_tie0",
+      "data_triples": 28,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m2_tie1",
+      "data_triples": 28,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m3_tie0",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m3_tie1",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m4_tie0",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m4_tie1",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m5_tie0",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m5_tie1",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m7_tie0",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m7_tie1",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m11_tie0",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "majority_m11_tie1",
+      "data_triples": 29,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "inversion_model_0",
+      "data_triples": 69,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "inversion_model_1",
+      "data_triples": 69,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_0",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_1",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_2",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_3",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_4",
+      "data_triples": 26,
+      "shape_triples": 52,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "drift_5",
+      "data_triples": 26,
+      "shape_triples": 52,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "drift_6",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_7",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_8",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_9",
+      "data_triples": 27,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "drift_10",
+      "data_triples": 26,
+      "shape_triples": 52,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "drift_11",
+      "data_triples": 26,
+      "shape_triples": 52,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_0",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_1",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_2",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_3",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_4",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_5",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_6",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_7",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_8",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_9",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_10",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "origin_dag_11",
+      "data_triples": 28,
+      "shape_triples": 12,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "crosswalk_0",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_1",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_2",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_3",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_4",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_5",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_6",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_7",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_8",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_9",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_10",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "crosswalk_11",
+      "data_triples": 36,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "class_support_0",
+      "data_triples": 26,
+      "shape_triples": 33,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "class_support_1",
+      "data_triples": 26,
+      "shape_triples": 33,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "class_support_2",
+      "data_triples": 27,
+      "shape_triples": 33,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "class_support_3",
+      "data_triples": 36,
+      "shape_triples": 33,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "class_support_4",
+      "data_triples": 14,
+      "shape_triples": 33,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "class_support_5",
+      "data_triples": 14,
+      "shape_triples": 33,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "class_support_6",
+      "data_triples": 14,
+      "shape_triples": 33,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "class_support_7",
+      "data_triples": 24,
+      "shape_triples": 33,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_0",
+      "data_triples": 28,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_1",
+      "data_triples": 28,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_2",
+      "data_triples": 27,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_3",
+      "data_triples": 27,
+      "shape_triples": 32,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_4",
+      "data_triples": 37,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_5",
+      "data_triples": 37,
+      "shape_triples": 52,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_6",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "delta_7",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_0",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_1",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_2",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_3",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_4",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_5",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_6",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "bound_report_7",
+      "data_triples": 27,
+      "shape_triples": 37,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_0",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_1",
+      "data_triples": 29,
+      "shape_triples": 29,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "acquisition_2",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_3",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_4",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_5",
+      "data_triples": 29,
+      "shape_triples": 29,
+      "compiled": false,
+      "pyshacl": false,
+      "match": true
+    },
+    {
+      "id": "acquisition_6",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    },
+    {
+      "id": "acquisition_7",
+      "data_triples": 29,
+      "shape_triples": 31,
+      "compiled": true,
+      "pyshacl": true,
+      "match": true
+    }
+  ]
+}

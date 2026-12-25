@@ -1,0 +1,6739 @@
+{
+  "fields": [
+    "claim_id",
+    "support",
+    "action",
+    "selected_alternative",
+    "canonical_witness",
+    "scores"
+  ],
+  "total": 355,
+  "matched": {
+    "python_sql_delta_six": 355,
+    "cpp_six": 0,
+    "cpp_support": 345,
+    "cpp_historical_projection": 345
+  },
+  "records": [
+    {
+      "suite": "controlled",
+      "bundle": "release_unit_disjoint",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "physical_crosswalk_disjoint",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "runtime_declared_rgb",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "declared_rgb",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "context_explicitly_allowed",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unrelated_attribute_added",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "zero_join_exact_fact",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "paired_headers_present",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "paired_payload_validated",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "single_modality_positive_in_union_inventory",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "optional_modality_does_not_block_rgb",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "allowed_source_alias",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "same_unit_crosses_split",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "same_view_two_units",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "different_ids_same_physical_group",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "empty_inventory",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "required_attribute_missing",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_one_unit_two_groups",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "manifest_exposes_level",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "runtime_exposes_undeclared_alias",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "alias_name_admitted_but_source_forbidden",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bag_size_name_admitted_but_source_forbidden",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "lineage_cycle",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "complete_inventory_unpaired_anomaly",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "single_modality_zero_hidden_by_union_count",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "negative_join_count",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "duplicate_join_record",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "payload_corrupt",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "payload_not_synchronized",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "duplicate_payload_record",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "revision_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "snapshot_hash_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "payload_hash_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "incomplete_inventory",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_snapshot_hash",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_evidence_hash",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "physical_crosswalk_missing",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "physical_crosswalk_incomplete",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "wrong_crosswalk_scope",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "trace_absent",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "trace_partial",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "trace_loader_hash_absent",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unknown_input_source",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "incomplete_zero_join",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partially_unknown_join",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "wrong_modality_scope",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "union_count_not_all_modalities",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "single_modality_missing_from_union_count",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "payload_evidence_missing",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "payload_validity_unknown",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unit_ba_equal_unit_mass",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unit_ba_frame_weight_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "frame_ba_is_allowed_when_declared",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "frame_ba_inverse_weights_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unit_balanced_frame_is_separate_estimand",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_prediction",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "duplicate_prediction",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_weight",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "negative_weight",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partial_target_view_mapping",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "wrong_label_within_unit",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_class_BA_undefined",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "within_unit_prediction_not_constant",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "wrong_metric",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "weights_digest_mismatch",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "scoring_wrong_evidence_scope",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "scoring_cannot_relabel_claim_as_physical",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "scoring_cannot_relabel_task_as_physical",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "unit_decision_cannot_use_view_none",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_requires_explicit_tie_rule",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partial_global_positive_target_coverage",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "independent_full_inventory_requirement",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "missing_explicit_target_not_dropped",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partial_zero_is_not_negative_evidence",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "local_complete_zero_is_counterexample",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "known_zero_precedes_other_unknown",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partial_crosswalk_observed_counterexample",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "partial_crosswalk_no_counterexample_unknown",
+      "claim": "C",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m2_tie0",
+      "claim": "majority_m2_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "3/4",
+            "ub_frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "3/4",
+            "ub_frame_auroc": "3/4",
+            "supplied_ba": "3/4",
+            "supplied_auroc": "3/4"
+          },
+          {
+            "frame_auroc": "3/4",
+            "frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "3/4",
+            "ub_frame_ba": "3/4",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m2_tie1",
+      "claim": "majority_m2_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "3/4",
+            "ub_frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "3/4",
+            "ub_frame_auroc": "3/4",
+            "supplied_ba": "3/4",
+            "supplied_auroc": "3/4"
+          },
+          {
+            "frame_auroc": "3/4",
+            "frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "3/4",
+            "ub_frame_ba": "3/4",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m3_tie0",
+      "claim": "majority_m3_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "2/3",
+            "ub_frame_ba": "2/3",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "2/3",
+            "ub_frame_auroc": "2/3",
+            "supplied_ba": "2/3",
+            "supplied_auroc": "2/3"
+          },
+          {
+            "frame_auroc": "2/3",
+            "frame_ba": "2/3",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "2/3",
+            "ub_frame_ba": "2/3",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m3_tie1",
+      "claim": "majority_m3_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "2/3",
+            "ub_frame_ba": "2/3",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "2/3",
+            "ub_frame_auroc": "2/3",
+            "supplied_ba": "2/3",
+            "supplied_auroc": "2/3"
+          },
+          {
+            "frame_auroc": "2/3",
+            "frame_ba": "2/3",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "2/3",
+            "ub_frame_ba": "2/3",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m4_tie0",
+      "claim": "majority_m4_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "5/8",
+            "ub_frame_ba": "5/8",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "5/8",
+            "ub_frame_auroc": "5/8",
+            "supplied_ba": "5/8",
+            "supplied_auroc": "5/8"
+          },
+          {
+            "frame_auroc": "5/8",
+            "frame_ba": "5/8",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "5/8",
+            "ub_frame_ba": "5/8",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m4_tie1",
+      "claim": "majority_m4_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "5/8",
+            "ub_frame_ba": "5/8",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "5/8",
+            "ub_frame_auroc": "5/8",
+            "supplied_ba": "5/8",
+            "supplied_auroc": "5/8"
+          },
+          {
+            "frame_auroc": "5/8",
+            "frame_ba": "5/8",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "5/8",
+            "ub_frame_ba": "5/8",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m5_tie0",
+      "claim": "majority_m5_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "3/5",
+            "ub_frame_ba": "3/5",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "3/5",
+            "ub_frame_auroc": "3/5",
+            "supplied_ba": "3/5",
+            "supplied_auroc": "3/5"
+          },
+          {
+            "frame_auroc": "3/5",
+            "frame_ba": "3/5",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "3/5",
+            "ub_frame_ba": "3/5",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m5_tie1",
+      "claim": "majority_m5_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "3/5",
+            "ub_frame_ba": "3/5",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "3/5",
+            "ub_frame_auroc": "3/5",
+            "supplied_ba": "3/5",
+            "supplied_auroc": "3/5"
+          },
+          {
+            "frame_auroc": "3/5",
+            "frame_ba": "3/5",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "3/5",
+            "ub_frame_ba": "3/5",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m7_tie0",
+      "claim": "majority_m7_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "4/7",
+            "ub_frame_ba": "4/7",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "4/7",
+            "ub_frame_auroc": "4/7",
+            "supplied_ba": "4/7",
+            "supplied_auroc": "4/7"
+          },
+          {
+            "frame_auroc": "4/7",
+            "frame_ba": "4/7",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "4/7",
+            "ub_frame_ba": "4/7",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m7_tie1",
+      "claim": "majority_m7_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "4/7",
+            "ub_frame_ba": "4/7",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "4/7",
+            "ub_frame_auroc": "4/7",
+            "supplied_ba": "4/7",
+            "supplied_auroc": "4/7"
+          },
+          {
+            "frame_auroc": "4/7",
+            "frame_ba": "4/7",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "4/7",
+            "ub_frame_ba": "4/7",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m11_tie0",
+      "claim": "majority_m11_tie0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "6/11",
+            "ub_frame_ba": "6/11",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "6/11",
+            "ub_frame_auroc": "6/11",
+            "supplied_ba": "6/11",
+            "supplied_auroc": "6/11"
+          },
+          {
+            "frame_auroc": "6/11",
+            "frame_ba": "6/11",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "6/11",
+            "ub_frame_ba": "6/11",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "majority_m11_tie1",
+      "claim": "majority_m11_tie1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "6/11",
+            "ub_frame_ba": "6/11",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "6/11",
+            "ub_frame_auroc": "6/11",
+            "supplied_ba": "6/11",
+            "supplied_auroc": "6/11"
+          },
+          {
+            "frame_auroc": "6/11",
+            "frame_ba": "6/11",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "6/11",
+            "ub_frame_ba": "6/11",
+            "unit_auroc": "1",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "inversion_model_0",
+      "claim": "inversion_model_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "2/3",
+            "frame_ba": "1/4",
+            "ub_frame_ba": "2/3",
+            "majority_unit_ba": "2/3",
+            "unit_auroc": "2/3",
+            "frame_auroc": "1/4",
+            "ub_frame_auroc": "2/3",
+            "supplied_ba": "2/3",
+            "supplied_auroc": "2/3"
+          },
+          {
+            "frame_auroc": "1/4",
+            "frame_ba": "1/4",
+            "majority_unit_ba": "2/3",
+            "ub_frame_auroc": "2/3",
+            "ub_frame_ba": "2/3",
+            "unit_auroc": "2/3",
+            "unit_ba": "2/3"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "inversion_model_1",
+      "claim": "inversion_model_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/3",
+            "frame_ba": "3/4",
+            "ub_frame_ba": "1/3",
+            "majority_unit_ba": "1/3",
+            "unit_auroc": "1/3",
+            "frame_auroc": "3/4",
+            "ub_frame_auroc": "1/3",
+            "supplied_ba": "1/3",
+            "supplied_auroc": "1/3"
+          },
+          {
+            "frame_auroc": "3/4",
+            "frame_ba": "3/4",
+            "majority_unit_ba": "1/3",
+            "ub_frame_auroc": "1/3",
+            "ub_frame_ba": "1/3",
+            "unit_auroc": "1/3",
+            "unit_ba": "1/3"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_0",
+      "claim": "drift_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_1",
+      "claim": "drift_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_2",
+      "claim": "drift_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_3",
+      "claim": "drift_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_4",
+      "claim": "drift_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_5",
+      "claim": "drift_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_6",
+      "claim": "drift_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_7",
+      "claim": "drift_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_8",
+      "claim": "drift_8",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_9",
+      "claim": "drift_9",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_10",
+      "claim": "drift_10",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "drift_11",
+      "claim": "drift_11",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_0",
+      "claim": "origin_dag_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_1",
+      "claim": "origin_dag_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_2",
+      "claim": "origin_dag_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_3",
+      "claim": "origin_dag_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_4",
+      "claim": "origin_dag_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_5",
+      "claim": "origin_dag_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_6",
+      "claim": "origin_dag_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_7",
+      "claim": "origin_dag_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_8",
+      "claim": "origin_dag_8",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_9",
+      "claim": "origin_dag_9",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_10",
+      "claim": "origin_dag_10",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "origin_dag_11",
+      "claim": "origin_dag_11",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_0",
+      "claim": "crosswalk_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_1",
+      "claim": "crosswalk_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_2",
+      "claim": "crosswalk_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_3",
+      "claim": "crosswalk_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_4",
+      "claim": "crosswalk_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_5",
+      "claim": "crosswalk_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_6",
+      "claim": "crosswalk_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_7",
+      "claim": "crosswalk_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_8",
+      "claim": "crosswalk_8",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_9",
+      "claim": "crosswalk_9",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_10",
+      "claim": "crosswalk_10",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "crosswalk_11",
+      "claim": "crosswalk_11",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_0",
+      "claim": "class_support_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_1",
+      "claim": "class_support_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_2",
+      "claim": "class_support_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_3",
+      "claim": "class_support_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_4",
+      "claim": "class_support_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_5",
+      "claim": "class_support_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_6",
+      "claim": "class_support_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "class_support_7",
+      "claim": "class_support_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_0",
+      "claim": "delta_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "3/4",
+            "ub_frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "3/4",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "3/4",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_1",
+      "claim": "delta_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "3/4",
+            "ub_frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "3/4",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "3/4",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "3/4",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_2",
+      "claim": "delta_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_3",
+      "claim": "delta_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_4",
+      "claim": "delta_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_5",
+      "claim": "delta_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_6",
+      "claim": "delta_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "delta_7",
+      "claim": "delta_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_0",
+      "claim": "bound_report_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_1",
+      "claim": "bound_report_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_2",
+      "claim": "bound_report_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_3",
+      "claim": "bound_report_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_4",
+      "claim": "bound_report_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_5",
+      "claim": "bound_report_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_6",
+      "claim": "bound_report_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "bound_report_7",
+      "claim": "bound_report_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_0",
+      "claim": "acquisition_0",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_1",
+      "claim": "acquisition_1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_2",
+      "claim": "acquisition_2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_3",
+      "claim": "acquisition_3",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_4",
+      "claim": "acquisition_4",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_5",
+      "claim": "acquisition_5",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_6",
+      "claim": "acquisition_6",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "controlled",
+      "bundle": "acquisition_7",
+      "claim": "acquisition_7",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "DAGM2007",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "BSData",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "MPDD",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Unified",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "AeBAD",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "LSWD",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "SODM",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "VisA-Publisher",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "release_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "physical_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "mission_identity",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "no_test_to_train",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "rgb_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "category_as_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "mask_policy",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "repaired_context_trace",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "fixed_scene_lookup_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "79919/140309",
+            "frame_ba": "15653/27861",
+            "ub_frame_ba": "79919/140309",
+            "majority_unit_ba": "79919/140309",
+            "unit_auroc": "79919/140309",
+            "frame_auroc": "15653/27861",
+            "ub_frame_auroc": "79919/140309",
+            "supplied_ba": "79919/140309",
+            "supplied_auroc": "79919/140309"
+          },
+          {
+            "frame_auroc": "15653/27861",
+            "frame_ba": "15653/27861",
+            "majority_unit_ba": "79919/140309",
+            "ub_frame_auroc": "79919/140309",
+            "ub_frame_ba": "79919/140309",
+            "unit_auroc": "79919/140309",
+            "unit_ba": "79919/140309"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "runtime_rgb",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "all_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "train_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "test_binary",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "mask_count_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "mask_count_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "sensor_exact",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "sensor_paired",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "sensor_decode_sync",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "ecosystem",
+      "bundle": "InspecSafe-V1",
+      "claim": "fixed_scorer",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W1",
+      "claim": "W1",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W2",
+      "claim": "W2",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "UNSUPPORTED",
+          "SUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3a",
+      "claim": "W3a",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3a",
+      "claim": "narrow",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3b",
+      "claim": "W3b",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3b",
+      "claim": "zeta",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3b",
+      "claim": "alpha",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3c",
+      "claim": "W3c",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3c",
+      "claim": "narrow",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3d",
+      "claim": "W3d",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W3d",
+      "claim": "narrow",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W4-diamond",
+      "claim": "W4-diamond",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W4-weights",
+      "claim": "W4-weights",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "1/4",
+            "ub_frame_ba": "1/4",
+            "majority_unit_ba": "0",
+            "unit_auroc": "1/2",
+            "frame_auroc": "1/2",
+            "ub_frame_auroc": "1/2",
+            "supplied_ba": "1/8",
+            "supplied_auroc": "1/4"
+          },
+          {
+            "frame_auroc": "1/2",
+            "frame_ba": "1/4",
+            "majority_unit_ba": "0",
+            "ub_frame_auroc": "1/2",
+            "ub_frame_ba": "1/4",
+            "unit_auroc": "1/2",
+            "unit_ba": "1/2"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W1-partial",
+      "claim": "W1-partial",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "UNSUPPORTED",
+          "NOT_EVALUABLE"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W4-cycle",
+      "claim": "W4-cycle",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W4-weight-pairs",
+      "claim": "W4-weight-pairs",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "SUPPORTED",
+          "UNSUPPORTED"
+        ],
+        "scores": [
+          {
+            "unit_ba": "1/2",
+            "frame_ba": "1/4",
+            "ub_frame_ba": "1/4",
+            "majority_unit_ba": "0",
+            "unit_auroc": "1/2",
+            "frame_auroc": "1/2",
+            "ub_frame_auroc": "1/2",
+            "supplied_ba": "1/8",
+            "supplied_auroc": "1/4"
+          },
+          null
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W2-three-paths",
+      "claim": "W2-three-paths",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "UNSUPPORTED",
+          "NOT_EVALUABLE"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "W2-required-scope",
+      "claim": "W2-required-scope",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "UNSUPPORTED",
+          "NOT_EVALUABLE"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-drift-unfiltered",
+      "claim": "R2-drift-unfiltered",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "NOT_EVALUABLE",
+          "UNSUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-drift-filtered",
+      "claim": "R2-drift-filtered",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "NOT_EVALUABLE",
+          "SUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-drift-failfirst",
+      "claim": "R2-drift-failfirst",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-bigint-score",
+      "claim": "R2-bigint-score",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-bigint-weight",
+      "claim": "R2-bigint-weight",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "scores": [
+          {
+            "unit_ba": "1",
+            "frame_ba": "1",
+            "ub_frame_ba": "1",
+            "majority_unit_ba": "1",
+            "unit_auroc": "1",
+            "frame_auroc": "1",
+            "ub_frame_auroc": "1",
+            "supplied_ba": "1",
+            "supplied_auroc": "1"
+          },
+          {
+            "frame_auroc": "1",
+            "frame_ba": "1",
+            "majority_unit_ba": "1",
+            "ub_frame_auroc": "1",
+            "ub_frame_ba": "1",
+            "unit_auroc": "1",
+            "unit_ba": "1"
+          }
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-zero-view",
+      "claim": "R2-zero-view",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "NOT_EVALUABLE",
+          "UNSUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R2-zero-view-malformed",
+      "claim": "R2-zero-view-malformed",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R3-drift-split-unknown",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "NOT_EVALUABLE",
+          "SUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R3-drift-split-train-pass",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R3-drift-split-test-fail",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R3-drift-open-inventory",
+      "claim": "no_drift",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {
+        "support": [
+          "NOT_EVALUABLE",
+          "SUPPORTED"
+        ]
+      },
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": false,
+      "cpp_historical_projection": false
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R3-drift-split-mixed-fail",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    },
+    {
+      "suite": "adversarial",
+      "bundle": "R4-dual-failure",
+      "claim": "no_train_to_test",
+      "cpp_exit": 0,
+      "cpp_stderr": "",
+      "cpp_missing": [
+        "action",
+        "selected_alternative",
+        "canonical_witness"
+      ],
+      "cpp_differences": {},
+      "python_sql_delta_six": true,
+      "cpp_six": false,
+      "cpp_support": true,
+      "cpp_historical_projection": true
+    }
+  ]
+}

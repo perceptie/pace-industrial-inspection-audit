@@ -1,0 +1,789 @@
+@prefix e: <urn:pace:aei:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:pace:aei:shape/all_binary-noClass0> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/all_binary-noClass0> ;
+    sh:targetClass <urn:pace:aei:profile/all_binary> .
+
+<urn:pace:aei:shape/all_binary-noClass1> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/all_binary-noClass1> ;
+    sh:targetClass <urn:pace:aei:profile/all_binary> .
+
+<urn:pace:aei:shape/category_as_rgb-cycle> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/category_as_rgb-cycle> ;
+    sh:targetClass <urn:pace:aei:profile/category_as_rgb> .
+
+<urn:pace:aei:shape/category_as_rgb-forbiddenLeaf> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/category_as_rgb-forbiddenLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/category_as_rgb> .
+
+<urn:pace:aei:shape/category_as_rgb-labelOrigin> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/category_as_rgb-labelOrigin> ;
+    sh:targetClass <urn:pace:aei:profile/category_as_rgb> .
+
+<urn:pace:aei:shape/category_as_rgb-unresolvedLeaf> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/category_as_rgb-unresolvedLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/category_as_rgb> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-badscoresLength> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-badscoresLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-badweightsLength> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-badweightsLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-missingscoresLength> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-missingscoresLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-missingweightsLength> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-missingweightsLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-noClass0> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-noClass0> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-noClass1> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-noClass1> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-unequalInverseMass> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-unequalInverseMass> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scene_lookup_test-weightSign> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scene_lookup_test-weightSign> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scene_lookup_test> .
+
+<urn:pace:aei:shape/fixed_scorer-badscoresLength> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-badscoresLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-badweightsLength> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-badweightsLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-missingscoresLength> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-missingscoresLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-missingweightsLength> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-missingweightsLength> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-noClass0> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-noClass0> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-noClass1> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-noClass1> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-unequalInverseMass> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-unequalInverseMass> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/fixed_scorer-weightSign> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/fixed_scorer-weightSign> ;
+    sh:targetClass <urn:pace:aei:profile/fixed_scorer> .
+
+<urn:pace:aei:shape/mask_count_exact-invalid> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_count_exact-invalid> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_exact> .
+
+<urn:pace:aei:shape/mask_count_exact-missing> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mask_count_exact-missing> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_exact> .
+
+<urn:pace:aei:shape/mask_count_exact-openCount> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mask_count_exact-openCount> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_exact> .
+
+<urn:pace:aei:shape/mask_count_paired-invalid> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_count_paired-invalid> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_paired> .
+
+<urn:pace:aei:shape/mask_count_paired-missing> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mask_count_paired-missing> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_paired> .
+
+<urn:pace:aei:shape/mask_count_paired-openZero> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mask_count_paired-openZero> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_paired> .
+
+<urn:pace:aei:shape/mask_count_paired-zero> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_count_paired-zero> ;
+    sh:targetClass <urn:pace:aei:profile/mask_count_paired> .
+
+<urn:pace:aei:shape/mask_policy-cycle> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_policy-cycle> ;
+    sh:targetClass <urn:pace:aei:profile/mask_policy> .
+
+<urn:pace:aei:shape/mask_policy-forbiddenLeaf> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_policy-forbiddenLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/mask_policy> .
+
+<urn:pace:aei:shape/mask_policy-labelOrigin> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mask_policy-labelOrigin> ;
+    sh:targetClass <urn:pace:aei:profile/mask_policy> .
+
+<urn:pace:aei:shape/mask_policy-unresolvedLeaf> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mask_policy-unresolvedLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/mask_policy> .
+
+<urn:pace:aei:shape/mission_identity-missingMap> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mission_identity-missingMap> ;
+    sh:targetClass <urn:pace:aei:profile/mission_identity> .
+
+<urn:pace:aei:shape/mission_identity-missingSplit> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mission_identity-missingSplit> ;
+    sh:targetClass <urn:pace:aei:profile/mission_identity> .
+
+<urn:pace:aei:shape/mission_identity-multipleMaps> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mission_identity-multipleMaps> ;
+    sh:targetClass <urn:pace:aei:profile/mission_identity> .
+
+<urn:pace:aei:shape/mission_identity-openInventory> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/mission_identity-openInventory> ;
+    sh:targetClass <urn:pace:aei:profile/mission_identity> .
+
+<urn:pace:aei:shape/mission_identity-overlap> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/mission_identity-overlap> ;
+    sh:targetClass <urn:pace:aei:profile/mission_identity> .
+
+<urn:pace:aei:shape/no_test_to_train-changed> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/no_test_to_train-changed> ;
+    sh:targetClass <urn:pace:aei:profile/no_test_to_train> .
+
+<urn:pace:aei:shape/no_test_to_train-missingNew> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/no_test_to_train-missingNew> ;
+    sh:targetClass <urn:pace:aei:profile/no_test_to_train> .
+
+<urn:pace:aei:shape/no_test_to_train-missingOld> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/no_test_to_train-missingOld> ;
+    sh:targetClass <urn:pace:aei:profile/no_test_to_train> .
+
+<urn:pace:aei:shape/no_train_to_test-changed> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/no_train_to_test-changed> ;
+    sh:targetClass <urn:pace:aei:profile/no_train_to_test> .
+
+<urn:pace:aei:shape/no_train_to_test-missingNew> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/no_train_to_test-missingNew> ;
+    sh:targetClass <urn:pace:aei:profile/no_train_to_test> .
+
+<urn:pace:aei:shape/no_train_to_test-missingOld> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/no_train_to_test-missingOld> ;
+    sh:targetClass <urn:pace:aei:profile/no_train_to_test> .
+
+<urn:pace:aei:shape/physical_identity-missingMap> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/physical_identity-missingMap> ;
+    sh:targetClass <urn:pace:aei:profile/physical_identity> .
+
+<urn:pace:aei:shape/physical_identity-missingSplit> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/physical_identity-missingSplit> ;
+    sh:targetClass <urn:pace:aei:profile/physical_identity> .
+
+<urn:pace:aei:shape/physical_identity-multipleMaps> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/physical_identity-multipleMaps> ;
+    sh:targetClass <urn:pace:aei:profile/physical_identity> .
+
+<urn:pace:aei:shape/physical_identity-openInventory> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/physical_identity-openInventory> ;
+    sh:targetClass <urn:pace:aei:profile/physical_identity> .
+
+<urn:pace:aei:shape/physical_identity-overlap> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/physical_identity-overlap> ;
+    sh:targetClass <urn:pace:aei:profile/physical_identity> .
+
+<urn:pace:aei:shape/release_identity-missingSplit> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/release_identity-missingSplit> ;
+    sh:targetClass <urn:pace:aei:profile/release_identity> .
+
+<urn:pace:aei:shape/release_identity-openInventory> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/release_identity-openInventory> ;
+    sh:targetClass <urn:pace:aei:profile/release_identity> .
+
+<urn:pace:aei:shape/release_identity-overlap> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/release_identity-overlap> ;
+    sh:targetClass <urn:pace:aei:profile/release_identity> .
+
+<urn:pace:aei:shape/repaired_context_trace-cycle> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-cycle> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/repaired_context_trace-forbiddenLeaf> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-forbiddenLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/repaired_context_trace-labelOrigin> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-labelOrigin> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/repaired_context_trace-traceIncomplete> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-traceIncomplete> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/repaired_context_trace-undeclared> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-undeclared> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/repaired_context_trace-unresolvedLeaf> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/repaired_context_trace-unresolvedLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/repaired_context_trace> .
+
+<urn:pace:aei:shape/rgb_policy-cycle> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/rgb_policy-cycle> ;
+    sh:targetClass <urn:pace:aei:profile/rgb_policy> .
+
+<urn:pace:aei:shape/rgb_policy-forbiddenLeaf> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/rgb_policy-forbiddenLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/rgb_policy> .
+
+<urn:pace:aei:shape/rgb_policy-labelOrigin> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/rgb_policy-labelOrigin> ;
+    sh:targetClass <urn:pace:aei:profile/rgb_policy> .
+
+<urn:pace:aei:shape/rgb_policy-unresolvedLeaf> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/rgb_policy-unresolvedLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/rgb_policy> .
+
+<urn:pace:aei:shape/runtime_rgb-cycle> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-cycle> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/runtime_rgb-forbiddenLeaf> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-forbiddenLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/runtime_rgb-labelOrigin> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-labelOrigin> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/runtime_rgb-traceIncomplete> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-traceIncomplete> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/runtime_rgb-undeclared> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-undeclared> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/runtime_rgb-unresolvedLeaf> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/runtime_rgb-unresolvedLeaf> ;
+    sh:targetClass <urn:pace:aei:profile/runtime_rgb> .
+
+<urn:pace:aei:shape/sensor_decode_sync-faileddecoded> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-faileddecoded> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-failedpaired> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-failedpaired> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-failedsync> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-failedsync> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-invalid> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-invalid> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-missing> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-missing> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-openZero> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-openZero> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-unknowndecoded> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-unknowndecoded> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-unknownpaired> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-unknownpaired> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-unknownsync> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-unknownsync> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_decode_sync-zero> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_decode_sync-zero> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_decode_sync> .
+
+<urn:pace:aei:shape/sensor_exact-invalid> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_exact-invalid> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_exact> .
+
+<urn:pace:aei:shape/sensor_exact-missing> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_exact-missing> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_exact> .
+
+<urn:pace:aei:shape/sensor_exact-openCount> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_exact-openCount> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_exact> .
+
+<urn:pace:aei:shape/sensor_paired-invalid> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_paired-invalid> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_paired> .
+
+<urn:pace:aei:shape/sensor_paired-missing> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_paired-missing> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_paired> .
+
+<urn:pace:aei:shape/sensor_paired-openZero> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/sensor_paired-openZero> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_paired> .
+
+<urn:pace:aei:shape/sensor_paired-zero> a sh:NodeShape ;
+    sh:severity sh:Violation ;
+    sh:sparql <urn:pace:aei:query/sensor_paired-zero> ;
+    sh:targetClass <urn:pace:aei:profile/sensor_paired> .
+
+<urn:pace:aei:shape/test_binary-noClass0> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/test_binary-noClass0> ;
+    sh:targetClass <urn:pace:aei:profile/test_binary> .
+
+<urn:pace:aei:shape/test_binary-noClass1> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/test_binary-noClass1> ;
+    sh:targetClass <urn:pace:aei:profile/test_binary> .
+
+<urn:pace:aei:shape/train_binary-noClass0> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/train_binary-noClass0> ;
+    sh:targetClass <urn:pace:aei:profile/train_binary> .
+
+<urn:pace:aei:shape/train_binary-noClass1> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql <urn:pace:aei:query/train_binary-noClass1> ;
+    sh:targetClass <urn:pace:aei:profile/train_binary> .
+
+<urn:pace:aei:struct/Asset-provType> a sh:NodeShape ;
+    sh:class prov:Entity ;
+    sh:targetClass e:Asset .
+
+<urn:pace:aei:struct/Capture%2FwasGeneratedBy> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Capture%2FwasGeneratedBy/property> ;
+    sh:targetClass e:Capture .
+
+<urn:pace:aei:struct/Capture-provType> a sh:NodeShape ;
+    sh:class prov:Entity ;
+    sh:targetClass e:Capture .
+
+<urn:pace:aei:struct/Contract%2Fused> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Contract%2Fused/property> ;
+    sh:targetClass e:Contract .
+
+<urn:pace:aei:struct/Contract-provType> a sh:NodeShape ;
+    sh:class prov:Activity ;
+    sh:targetClass e:Contract .
+
+<urn:pace:aei:struct/Entry%2FwasDerivedFrom> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Entry%2FwasDerivedFrom/property> ;
+    sh:targetClass e:Entry .
+
+<urn:pace:aei:struct/Ledger-provType> a sh:NodeShape ;
+    sh:class prov:Collection ;
+    sh:targetClass e:Ledger .
+
+<urn:pace:aei:struct/Mission%2FwasAssociatedWith> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Mission%2FwasAssociatedWith/property> ;
+    sh:targetClass e:Mission .
+
+<urn:pace:aei:struct/Mission-provType> a sh:NodeShape ;
+    sh:class prov:Activity ;
+    sh:targetClass e:Mission .
+
+<urn:pace:aei:struct/Unit%2FhadMember> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Unit%2FhadMember/property> ;
+    sh:targetClass e:Unit .
+
+<urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Aasset> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Aasset/property> ;
+    sh:targetClass e:Unit .
+
+<urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Amission> a sh:NodeShape ;
+    sh:property <urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Amission/property> ;
+    sh:targetClass e:Unit .
+
+<urn:pace:aei:query/all_binary-noClass0> sh:message "noClass0" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?r e:y 0} } LIMIT 1" .
+
+<urn:pace:aei:query/all_binary-noClass1> sh:message "noClass1" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?r e:y 1} } LIMIT 1" .
+
+<urn:pace:aei:query/category_as_rgb-cycle> sh:message "cycle" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf prov:wasDerivedFrom+ ?leaf } LIMIT 1" .
+
+<urn:pace:aei:query/category_as_rgb-forbiddenLeaf> sh:message "forbiddenLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf a e:Terminal . FILTER NOT EXISTS {$this e:allowed ?leaf} } LIMIT 1" .
+
+<urn:pace:aei:query/category_as_rgb-labelOrigin> sh:message "labelOrigin" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf e:origin 'generated_empty_normal' . FILTER NOT EXISTS {$this e:allowed <urn:pace:aei:field/target_label>} } LIMIT 1" .
+
+<urn:pace:aei:query/category_as_rgb-unresolvedLeaf> sh:message "unresolvedLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . FILTER NOT EXISTS {?leaf prov:wasDerivedFrom ?x} FILTER NOT EXISTS {?leaf a e:Terminal} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-badscoresLength> sh:message "badscoresLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry ; e:split \"test\" . ?r e:m ?m; e:scoresLength ?k . FILTER(?m != ?k) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-badweightsLength> sh:message "badweightsLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry ; e:split \"test\" . ?r e:m ?m; e:weightsLength ?k . FILTER(?m != ?k) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-missingscoresLength> sh:message "missingscoresLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry ; e:split \"test\" . FILTER NOT EXISTS {?r e:scoresLength ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-missingweightsLength> sh:message "missingweightsLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry ; e:split \"test\" . FILTER NOT EXISTS {?r e:weightsLength ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-noClass0> sh:message "noClass0" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r a e:Entry ; e:split \"test\" .  ?r e:y 0} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-noClass1> sh:message "noClass1" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r a e:Entry ; e:split \"test\" .  ?r e:y 1} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-unequalInverseMass> sh:message "unequalInverseMass" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?w) AS ?cnt) WHERE { ?r a e:Entry ; e:split \"test\" .  ?r e:invMass ?w } GROUP BY $this } FILTER(?cnt>1) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scene_lookup_test-weightSign> sh:message "weightSign" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry ; e:split \"test\" . ?r prov:wasDerivedFrom/prov:hadMember/e:weightNumerator ?w . FILTER(?w<=0) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-badscoresLength> sh:message "badscoresLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . ?r e:m ?m; e:scoresLength ?k . FILTER(?m != ?k) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-badweightsLength> sh:message "badweightsLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . ?r e:m ?m; e:weightsLength ?k . FILTER(?m != ?k) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-missingscoresLength> sh:message "missingscoresLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:scoresLength ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-missingweightsLength> sh:message "missingweightsLength" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:weightsLength ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-noClass0> sh:message "noClass0" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r a e:Entry .  ?r e:y 0} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-noClass1> sh:message "noClass1" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r a e:Entry .  ?r e:y 1} } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-unequalInverseMass> sh:message "unequalInverseMass" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?w) AS ?cnt) WHERE { ?r a e:Entry .  ?r e:invMass ?w } GROUP BY $this } FILTER(?cnt>1) } LIMIT 1" .
+
+<urn:pace:aei:query/fixed_scorer-weightSign> sh:message "weightSign" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . ?r prov:wasDerivedFrom/prov:hadMember/e:weightNumerator ?w . FILTER(?w<=0) } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_exact-invalid> sh:message "invalid" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:mask_count ?v . FILTER(?v<0 || !isNumeric(?v)) } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_exact-missing> sh:message "missing" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:mask_count ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_exact-openCount> sh:message "openCount" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { e:snapshot e:join_complete true } } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_paired-invalid> sh:message "invalid" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:mask_count ?v . FILTER(?v<0 || !isNumeric(?v)) } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_paired-missing> sh:message "missing" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:mask_count ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_paired-openZero> sh:message "openZero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:mask_count 0 . FILTER NOT EXISTS {e:snapshot e:join_complete true} } LIMIT 1" .
+
+<urn:pace:aei:query/mask_count_paired-zero> sh:message "zero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:join_complete true . ?r e:mask_count 0 } LIMIT 1" .
+
+<urn:pace:aei:query/mask_policy-cycle> sh:message "cycle" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf prov:wasDerivedFrom+ ?leaf } LIMIT 1" .
+
+<urn:pace:aei:query/mask_policy-forbiddenLeaf> sh:message "forbiddenLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf a e:Terminal . FILTER NOT EXISTS {$this e:allowed ?leaf} } LIMIT 1" .
+
+<urn:pace:aei:query/mask_policy-labelOrigin> sh:message "labelOrigin" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf e:origin 'generated_empty_normal' . FILTER NOT EXISTS {$this e:allowed <urn:pace:aei:field/target_label>} } LIMIT 1" .
+
+<urn:pace:aei:query/mask_policy-unresolvedLeaf> sh:message "unresolvedLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . FILTER NOT EXISTS {?leaf prov:wasDerivedFrom ?x} FILTER NOT EXISTS {?leaf a e:Terminal} } LIMIT 1" .
+
+<urn:pace:aei:query/mission_identity-missingMap> sh:message "missingMap" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u a e:Unit . FILTER NOT EXISTS {?u e:mission ?g} } LIMIT 1" .
+
+<urn:pace:aei:query/mission_identity-missingSplit> sh:message "missingSplit" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:split ?s} } LIMIT 1" .
+
+<urn:pace:aei:query/mission_identity-multipleMaps> sh:message "multipleMaps" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u e:mission ?a, ?b . FILTER(?a != ?b) } LIMIT 1" .
+
+<urn:pace:aei:query/mission_identity-openInventory> sh:message "openInventory" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { e:snapshot e:complete true } } LIMIT 1" .
+
+<urn:pace:aei:query/mission_identity-overlap> sh:message "overlap" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u e:mission ?g ; e:split ?s . ?v e:mission ?g ; e:split ?t . FILTER(?s != ?t) } LIMIT 1" .
+
+<urn:pace:aei:query/no_test_to_train-changed> sh:message "changed" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:orig \"test\"; e:split \"train\" } LIMIT 1" .
+
+<urn:pace:aei:query/no_test_to_train-missingNew> sh:message "missingNew" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:split ?new} } LIMIT 1" .
+
+<urn:pace:aei:query/no_test_to_train-missingOld> sh:message "missingOld" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:orig ?old} } LIMIT 1" .
+
+<urn:pace:aei:query/no_train_to_test-changed> sh:message "changed" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:orig \"train\"; e:split \"test\" } LIMIT 1" .
+
+<urn:pace:aei:query/no_train_to_test-missingNew> sh:message "missingNew" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:split ?new} } LIMIT 1" .
+
+<urn:pace:aei:query/no_train_to_test-missingOld> sh:message "missingOld" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:orig ?old} } LIMIT 1" .
+
+<urn:pace:aei:query/physical_identity-missingMap> sh:message "missingMap" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u a e:Unit . FILTER NOT EXISTS {?u e:asset ?g} } LIMIT 1" .
+
+<urn:pace:aei:query/physical_identity-missingSplit> sh:message "missingSplit" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:split ?s} } LIMIT 1" .
+
+<urn:pace:aei:query/physical_identity-multipleMaps> sh:message "multipleMaps" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u e:asset ?a, ?b . FILTER(?a != ?b) } LIMIT 1" .
+
+<urn:pace:aei:query/physical_identity-openInventory> sh:message "openInventory" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { e:snapshot e:complete true } } LIMIT 1" .
+
+<urn:pace:aei:query/physical_identity-overlap> sh:message "overlap" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u e:asset ?g ; e:split ?s . ?v e:asset ?g ; e:split ?t . FILTER(?s != ?t) } LIMIT 1" .
+
+<urn:pace:aei:query/release_identity-missingSplit> sh:message "missingSplit" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:split ?s} } LIMIT 1" .
+
+<urn:pace:aei:query/release_identity-openInventory> sh:message "openInventory" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { e:snapshot e:complete true } } LIMIT 1" .
+
+<urn:pace:aei:query/release_identity-overlap> sh:message "overlap" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?u e:split ?s,?t . FILTER(?s != ?t) } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-cycle> sh:message "cycle" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf prov:wasDerivedFrom+ ?leaf } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-forbiddenLeaf> sh:message "forbiddenLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf a e:Terminal . FILTER NOT EXISTS {$this e:allowed ?leaf} } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-labelOrigin> sh:message "labelOrigin" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf e:origin 'generated_empty_normal' . FILTER NOT EXISTS {$this e:allowed <urn:pace:aei:field/target_label>} } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-traceIncomplete> sh:message "traceIncomplete" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {e:snapshot e:traceComplete true} } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-undeclared> sh:message "undeclared" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . FILTER NOT EXISTS {$this e:declared ?f} } LIMIT 1" .
+
+<urn:pace:aei:query/repaired_context_trace-unresolvedLeaf> sh:message "unresolvedLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . FILTER NOT EXISTS {?leaf prov:wasDerivedFrom ?x} FILTER NOT EXISTS {?leaf a e:Terminal} } LIMIT 1" .
+
+<urn:pace:aei:query/rgb_policy-cycle> sh:message "cycle" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf prov:wasDerivedFrom+ ?leaf } LIMIT 1" .
+
+<urn:pace:aei:query/rgb_policy-forbiddenLeaf> sh:message "forbiddenLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf a e:Terminal . FILTER NOT EXISTS {$this e:allowed ?leaf} } LIMIT 1" .
+
+<urn:pace:aei:query/rgb_policy-labelOrigin> sh:message "labelOrigin" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf e:origin 'generated_empty_normal' . FILTER NOT EXISTS {$this e:allowed <urn:pace:aei:field/target_label>} } LIMIT 1" .
+
+<urn:pace:aei:query/rgb_policy-unresolvedLeaf> sh:message "unresolvedLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { $this e:declared ?f . ?f prov:wasDerivedFrom* ?leaf . FILTER NOT EXISTS {?leaf prov:wasDerivedFrom ?x} FILTER NOT EXISTS {?leaf a e:Terminal} } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-cycle> sh:message "cycle" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf prov:wasDerivedFrom+ ?leaf } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-forbiddenLeaf> sh:message "forbiddenLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf a e:Terminal . FILTER NOT EXISTS {$this e:allowed ?leaf} } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-labelOrigin> sh:message "labelOrigin" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . ?leaf e:origin 'generated_empty_normal' . FILTER NOT EXISTS {$this e:allowed <urn:pace:aei:field/target_label>} } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-traceIncomplete> sh:message "traceIncomplete" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {e:snapshot e:traceComplete true} } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-undeclared> sh:message "undeclared" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . FILTER NOT EXISTS {$this e:declared ?f} } LIMIT 1" .
+
+<urn:pace:aei:query/runtime_rgb-unresolvedLeaf> sh:message "unresolvedLeaf" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:observed ?f . ?f prov:wasDerivedFrom* ?leaf . FILTER NOT EXISTS {?leaf prov:wasDerivedFrom ?x} FILTER NOT EXISTS {?leaf a e:Terminal} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-faileddecoded> sh:message "faileddecoded" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:decoded false } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-failedpaired> sh:message "failedpaired" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:paired false } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-failedsync> sh:message "failedsync" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sync false } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-invalid> sh:message "invalid" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sensor ?v . FILTER(?v<0 || !isNumeric(?v)) } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-missing> sh:message "missing" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:sensor ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-openZero> sh:message "openZero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sensor 0 . FILTER NOT EXISTS {e:snapshot e:join_complete true} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-unknowndecoded> sh:message "unknowndecoded" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:decoded ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-unknownpaired> sh:message "unknownpaired" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:paired ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-unknownsync> sh:message "unknownsync" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:sync ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_decode_sync-zero> sh:message "zero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:join_complete true . ?r e:sensor 0 } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_exact-invalid> sh:message "invalid" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sensor ?v . FILTER(?v<0 || !isNumeric(?v)) } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_exact-missing> sh:message "missing" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:sensor ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_exact-openCount> sh:message "openCount" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { e:snapshot e:join_complete true } } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_paired-invalid> sh:message "invalid" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sensor ?v . FILTER(?v<0 || !isNumeric(?v)) } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_paired-missing> sh:message "missing" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r a e:Entry . FILTER NOT EXISTS {?r e:sensor ?v} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_paired-openZero> sh:message "openZero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { ?r e:sensor 0 . FILTER NOT EXISTS {e:snapshot e:join_complete true} } LIMIT 1" .
+
+<urn:pace:aei:query/sensor_paired-zero> sh:message "zero" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { e:snapshot e:join_complete true . ?r e:sensor 0 } LIMIT 1" .
+
+<urn:pace:aei:query/test_binary-noClass0> sh:message "noClass0" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r e:split \"test\" .  ?r e:y 0} } LIMIT 1" .
+
+<urn:pace:aei:query/test_binary-noClass1> sh:message "noClass1" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r e:split \"test\" .  ?r e:y 1} } LIMIT 1" .
+
+<urn:pace:aei:query/train_binary-noClass0> sh:message "noClass0" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r e:split \"train\" .  ?r e:y 0} } LIMIT 1" .
+
+<urn:pace:aei:query/train_binary-noClass1> sh:message "noClass1" ;
+    sh:select "PREFIX e: <urn:pace:aei:> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT DISTINCT $this WHERE { FILTER NOT EXISTS {?r e:split \"train\" .  ?r e:y 1} } LIMIT 1" .
+
+<urn:pace:aei:struct/Capture%2FwasGeneratedBy/property> sh:class e:Mission ;
+    sh:path prov:wasGeneratedBy .
+
+<urn:pace:aei:struct/Contract%2Fused/property> sh:class e:Ledger ;
+    sh:minCount 1 ;
+    sh:path prov:used .
+
+<urn:pace:aei:struct/Entry%2FwasDerivedFrom/property> sh:class e:Unit ;
+    sh:minCount 1 ;
+    sh:path prov:wasDerivedFrom .
+
+<urn:pace:aei:struct/Mission%2FwasAssociatedWith/property> sh:class prov:Agent ;
+    sh:path prov:wasAssociatedWith .
+
+<urn:pace:aei:struct/Unit%2FhadMember/property> sh:class e:Capture ;
+    sh:minCount 1 ;
+    sh:path prov:hadMember .
+
+<urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Aasset/property> sh:class e:Asset ;
+    sh:path e:asset .
+
+<urn:pace:aei:struct/Unit%2Furn%3Apace%3Aaei%3Amission/property> sh:class e:Mission ;
+    sh:path e:mission .
+

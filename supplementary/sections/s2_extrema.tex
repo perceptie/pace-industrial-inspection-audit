@@ -1,0 +1,64 @@
+\section{Extrema on a shared population}\label{sec:s2}
+
+\subsection{Deletion counts and score differences (Theorem~4)}
+
+\paragraph{Additive sufficient statistics.}
+Consider a comparison oriented by its nominal winner. At a fixed deletion count $j_y$ the class denominator $n_y-j_y$ is constant. Replacing a deleted contribution by a larger candidate in that class decreases the retained sum. An optimum thus deletes the first $j_y$ entries in descending order. With $m_y=|S^{(y)}|$, use the count range $0\le j_y\le\min(m_y,n_y-1)$. The BA numerator in class $y$ is $s_y-P_y(j_y)$. For Brier use $d_i$ equal to the rival's squared loss minus the winner's, summed over seeds. In this case sum the two remaining numerators and divide by $R_s(n_0+n_1-j_0-j_1)$. The same exchange is valid. For Brier, sorting and summing prefixes costs $O(N\log N)$. For BA the integer range $[-R_s,R_s]$ permits counting sort in $O(N+R_s)$ time after computing the contributions. Tabulate the best difference for each exact total up to $B$, then take cumulative minima. The $O(B^2)$ count pairs dominate the remaining work. For BA at one budget, scanning one class and using the cumulative minima of the other takes only $O(B)$ additional work. These bounds count arithmetic operations.
+
+\paragraph{A single $F_1$ score per model.}
+Fix both deletion counts. The number $P$ of retained positives is then fixed and positive. A classifier with $t$ true positives and $f$ false positives has $F_1$ score $2t/(P+t+f)$. This increases in $t$ and is nonincreasing in $f$. Write a pair of outputs in the order of the two models. On positives a minimizer first deletes $(1,0)$, then concordant pairs and finally $(0,1)$. On negatives it deletes $(0,1)$ first and $(1,0)$ last. Each exchange follows by applying the two monotonicities with $P$ fixed.
+
+Let $q_y$ be the remaining concordant quota, and let $a_y,b_y$ count candidate $(1,1)$ and $(0,0)$ pairs. The number of $(1,1)$ deletions belongs to $[\max(0,q_y-b_y),\min(q_y,a_y)]$. Denote these choices by $x$ for positives and $z$ for negatives. Let $A_j$ and $D_j$ denote true positives and the $F_1$ denominator of model $j$ after the fixed deletions, using the final retained positive count $P$ in the denominator and before subtracting $x,z$. The gap is
+\begin{equation}
+ f(x,z)=\frac{2(A_a-x)}{D_a-x-z}-\frac{2(A_b-x)}{D_b-x-z}.
+\end{equation}
+Along each diagonal $x+z=s$ the gap is affine in $x$. Both endpoints of an integer diagonal in this rectangle have integer coordinates and lie on the edges. An edge derivative has the form $c_1/(b_1-v)^2-c_2/(b_2-v)^2$, with both unsquared denominators positive. Unless constant in sign or identically zero, it changes sign at most once, at the solution of a linear equation after taking square roots of like-signed coefficients in absolute value. Test the edge endpoints and the integers on either side of any interior root. This also covers degenerate rectangles. Counting the eight label--output signatures takes $O(N)$. Each quota pair requires constant work if adjacent integers of the root can be found at unit cost. With rational arithmetic alone, bisect on the derivative sign to obtain $O(N+B^2\log(B+2))$ operations. The final candidates are compared as fractions.
+
+\paragraph{An average of $F_1$ scores.}
+A unit now has a label and a vector of paired outputs over all fitted seeds. Units with identical vectors and labels are interchangeable within the candidate set. Their retained counts determine the confusion matrices. To bound the average for fixed class quotas, permute one model's seeds. The sum of the differences is invariant to this pairing. Giving each paired seed its own mask can only decrease the minimum. Apply the preceding calculation to each pair and take the largest of the resulting lower bounds over permutations.
+
+For a second bound, restrict each signature count to an integer interval and retain the class totals. For a signed term with coefficient $v=\pm1/R_s$, choose a fixed anchor $\alpha$ and write
+\begin{equation}
+ v\,\frac{2t}{D}=v\alpha+v(2t-\alpha D)\frac{1}{D}.
+\end{equation}
+For $0<l\le D\le u$, substituting $1/u$ and $1/l$ into the final factor and taking the smaller product gives a lower bound for either sign. Enumerate the endpoint choices across terms and minimize the resulting linear forms over the counts. A nonnegative bound excludes defeat. Otherwise bisect an integer count interval and recurse, evaluating exact fractions at leaves. With $J\le2\cdot4^{R_s}$ signatures the search covers at most $(N+1)^J$ vectors. For a numerical minimum, prune only at a bound no smaller than the best feasible value.
+
+A node limit leaves a quota unresolved. In the expanded panels 25 records retain 82 such entries from the initial pass. We rechecked the entire budget below each reported first defeat, or the full domain for a claim of no defeat, in these and 37 other costly cases. The affine search rounds coefficients down on nonnegative counts. Linear programming only selects anchors. All 62 searches excluded strict defeat within their budgets. Among 780 queries, 80 tie initially, 159 admit a strict defeat and 541 other leads cannot reverse.
+
+\paragraph{AUROC.}
+For positive $i$ and negative $j$, let $h_{ij}$ sum twice the concordance difference over seeds. A win, tie and loss give doubled credit 2, 1 and 0. With retention indicators $r_i,s_j$ the sign of the gap is the sign of the integer
+\begin{equation}
+ Z=\sum_{i,j}h_{ij}r_i s_j .
+\end{equation}
+The denominator $2R_s(\sum_i r_i)(\sum_j s_j)$ is positive. Suppose we delete $a$ rows and $b$ columns from candidate sets $I,J$. First give each column its own least favorable choice of retained rows. Remove the $b$ largest resulting sums among eligible columns. This relaxes the common row constraint.
+
+A complementary bound limits the contribution lost. Write $T=\sum_{ij}h_{ij}$, $R_i=\sum_j h_{ij}$, $C_j=\sum_i h_{ij}$ and let $P_k,Q_k$ sum the largest and smallest $k$ entries of a vector. Then
+\[
+ Z\ge T-P_a\big((R_i)_{i\in I}\big)
+       -P_b\big((C_j-Q_a((h_{ij})_{i\in I}))_{j\in J}\big).
+\]
+The first deduction covers whole deleted rows. The second bounds what deleted columns can contribute on surviving rows. Take both bounds in both orientations and keep the largest. This resolves 647 of 780 queries. For 13,977 remaining quota pairs across 133 queries, use intervals of attainable row and column sums to fix choices by dominance, branch on unresolved choices and optimize the other side by sorting. All lower budgets are thereby exhausted.
+
+Equivalently, introduce $0\le z_{ij}\le r_i$, $z_{ij}\le s_j$ and $z_{ij}\ge r_i+s_j-1$. These inequalities force $z_{ij}=r_is_j$. Requiring $\sum h_{ij}z_{ij}\le-1$ expresses defeat without a numerical tolerance. The recorded searches use the quota method. For all metrics a feasible loss at $B$ and a nonnegative lower bound for all smaller budgets prove the first defeat. If there is no loss, the lower bound must cover the full scope.
+
+\paragraph{Scope of the checks.}
+The first panel contributes 868 exclusion queries including 216 involving a control. The expanded panels contribute 3,120 RGB queries. The total includes 172 nominal ties and represents 3,336 distinct combinations of dataset, screen, unordered model pair and metric. A separate enumeration on 25 small instances drawn from the releases and 25 synthetic instances covers 201,322 populations. The largest absolute discrepancy was below $2.33\times10^{-16}$ for the quantities checked, namely one- and five-seed BA and Brier, single-seed $F_1$ and five-seed AUROC differences. Multi-seed $F_1$ uses the signature search above.
+
+\subsection{Merging observed units and adding unobserved units (Proposition~5)}
+
+\paragraph{Fractional mass for a repeated observation.}
+For disjoint homogeneous groups let $m_g=|g|-1$ and let $\bar d_g$ be the within-group mean contribution to an additive numerator. Assigning each member mass $1/|g|$ removes mass $m_g$ and contribution $m_g\bar d_g$. There is no new prediction. For $j$ merges removing mass $h$, let $V_g(j,h)$ maximize the removed sum among the first $g$ groups. Set $V_0(0,0)=0$ and all unreachable states to $-\infty$. Partitioning by the last decision gives
+\begin{equation}
+ V_g(j,h)=\max\{V_{g-1}(j,h),\ V_{g-1}(j-1,h-m_g)+m_g\bar d_g\}.
+\end{equation}
+At fixed mass the remaining denominator is constant. Subtract $V_g$ from the original sum and divide by that denominator, including the seed factor. For BA compute one table per class and combine feasible states under the overall count budget. For the other endpoint negate the contributions.
+
+\paragraph{Enclosures for nonlinear merges.}
+In AUROC each retained pair gets the product of its two weights. Let $N$ be the signed numerator and $D$ the denominator, now quadratic in the merge decisions. On a node with $0<l\le D\le u$, any relaxation establishing $N-\alpha D\ge b$ proves $N/D\ge\alpha+b/l$ for $b<0$ and $N/D\ge\alpha+b/u$ otherwise. For a signed $F_1$ term the change from $(N,D)$ to $(N-a,D-d)$ is $(Nd-aD)/[D(D-d)]$. Its numerator sums the group contributions. Divide each negative contribution by a lower bound on the positive denominator and each positive contribution by an upper bound. Summing the most negative permitted contributions up to the merge budget gives a lower bound. Negating the objective gives an upper bound. A stopped branch retains its parent enclosure. An attained gap on feasible groups is an inner witness. A discrepancy between these two quantities can remain even when the sign is settled.
+
+\paragraph{Within-test graphs.}
+Link test units when a byte-distinct view pair meets the criterion. For cosine at least 0.99, hash distance at most 6, cosine at least 0.98 and cosine at least 0.97 the graphs have 744, 711, 644 and 486 components, respectively, including 32, 47, 61 and 96 non-singletons. Each component has one label. For each graph we allow 0, 1, 5, 10 or all non-singleton merges. Ten configurations (including the metadata control) yield 43 pairs after omitting two pairs differing only in training weights. Across $4\times5\times(10+43)=1,060$ records per metric, at least one outer bound differs from its attained value by more than $10^{-8}$ in $0,0,3,53$ AUROC records and $60,92,88,98$ $F_1$ records, in graph order.
+
+\paragraph{Completion.}
+We add 0, 1, 5, 10 or 171 hypothetical test units with normal or unrestricted labels. The actual shortfall of 171 views concerns training only.
+For each feasible class allocation, use the same new labels for both models. Assign each added unit its label as the first score and its complement as the second on every seed. This maximizes the gap in correctness, oriented squared loss and $F_1$, and optimizes every concordance involving a new unit, including ties with old extreme scores. Reversing the assignments attains the minimum. Both are feasible because scores are freely assignable. Changes of bin prevent this argument for calibration error.

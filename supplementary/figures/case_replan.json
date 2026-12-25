@@ -1,0 +1,27 @@
+{
+  "excluded": "coal_conveyor-Level02-SuspendedRail-002314",
+  "neutral_anomalous_candidates": 15,
+  "previous_anomalous_contribution": "-58/1175",
+  "revised_anomalous_contribution": "-58/1225",
+  "remaining_test": 809,
+  "remaining_candidates": 382,
+  "reusable_proposals": 112,
+  "floor_at_one_fewer": "-26/169275",
+  "minimum_clean_locks": 123,
+  "normal_locks": 12,
+  "anomalous_locks": 111,
+  "guaranteed_gap_if_all_eligible": "11/271950",
+  "additional_proposals": [
+    "power-Level04-Wheeled-000456",
+    "tunnel-Level02-SuspendedRail-002456",
+    "tunnel-Level02-SuspendedRail-002458",
+    "tunnel-Level02-SuspendedRail-002459",
+    "tunnel-Level02-SuspendedRail-002460",
+    "tunnel-Level02-SuspendedRail-002462",
+    "tunnel-Level02-SuspendedRail-002464",
+    "tunnel-Level02-SuspendedRail-002465",
+    "tunnel-Level02-SuspendedRail-002467",
+    "tunnel-Level02-SuspendedRail-002468",
+    "tunnel-Level02-SuspendedRail-002469"
+  ]
+}

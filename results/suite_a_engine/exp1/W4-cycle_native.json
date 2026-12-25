@@ -1,0 +1,14 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "39",
+    "<REPO_ROOT>/work_suite_a/engine/pace_cpp",
+    "audit"
+  ],
+  "binary_sha256": "1d45a42c07838e1fdb1030188fc998169b0045664a0d35cffd439494c2785dcb",
+  "elapsed_s": 467.66420002300003,
+  "exit": 0,
+  "stdout": "[{\"id\":\"W4-cycle\",\"support\":\"UNSUPPORTED\",\"scores\":null}]\n",
+  "stderr": ""
+}

@@ -1,0 +1,161 @@
+\section{Sequential verification and inspection schedules}\label{sec:s4}
+
+\subsection{Recomputing a plan after a match}
+
+After excluding a match, we recompute the class profiles; to assess reuse, we treat pending proposals as eligible and remove them from the optional prefixes. Excluding \#002314 leaves 382 candidates among 809 units. Of the 113 proposals (11 normals and 102 anomalies), retaining all 112 survivors attains the unrestricted optimum at 122 and 123 checks. At 123, add normal \#000456 and ten tunnel anomalies for totals of 12 and 111. The ten have zero correct-count differences but change the anomaly term in the worst BA gap from $-58/1175$ to $-58/1225$.
+
+\subsection{Decisions during acquisition (Theorem~9)}
+
+Success restricts the family while retaining the true mask, whereas failure leaves it unchanged; by induction, any statement valid at issuance holds on the true mask and every later family at any finite stopping time. With $\eta=10^{-12}$, first test $L>\eta$ or $H<-\eta$ for direction. At positive tolerance require $L\ge-\varepsilon+\eta$ and $H\le\varepsilon-\eta$ for indifference. For membership require the lower test on every boundary pair, or $L>\eta$ at zero tolerance. Acquisition uses the first decision on each pair. Recompute at termination so a direction can refine earlier indifference.
+
+Targets are a BA leader, 34 BA pairs and 102 joint comparisons across BA, Brier and $F_1$. Filter the joint log by \texttt{primary\_pairs}. Two extra BA rows serve only the leader test against all eight rivals. Drop contenders certain to lose beyond tolerance. Use rows still needed by a contender for leadership and undecided primary rows otherwise. Normalize Excess by initial excess, skipping zeros. Break gain ties within $10^{-12}$ by ledger index. Uncertainty uses vote entropy across fits and configurations.
+
+Similarity orders units by maximum cosine over byte-distinct view pairs against all 2,341 staged training units. G3, Expected and the patrol prior use the same values. Screening and training removals use 2,334 fit-eligible units. Both pools yield the same broad screen. For \#002472 the maxima 0.990959 and 0.988421 change the simulated outcome in world 12.
+
+G1 and G2 exclude $S_1$ and $S_2$. For world $j=0,\ldots,19$ seed NumPy PCG64 with $616100+j$. G3 uses one uniform per candidate in panel order and match log odds $(c-0.98)/0.008$ at cosine $c$. G4 draws 192 of 383 by \texttt{choice} without replacement. Expected retains the G3 prior. Bounds omit the G4 count. Draw 810 random priorities with seed $861400+j$, then rank candidates in descending order. At tolerances $0,0.002,0.005,0.01,0.02,0.05$ we obtain
+\begin{equation}
+ [2(5+20)+2(6\cdot20)]\cdot3\cdot6=5{,}220.
+\end{equation}
+For fixed masks only random ordering is replicated. Stop at the target or after 383 observations. At $\varepsilon=0.01$ count each joint comparison at its first decision. Average the times to decisions 92 and 102 over the same 20 worlds. Figure~\ref{fig:wait} follows one comparison beyond decision 92.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{.50\linewidth}
+\centering\includegraphics[scale=1]{figures/figS5_wait.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}
+\caption{Time to a specific BA decision under joint Minimax with nine configurations. Each strip runs from the 92nd of 102 decisions (circle) to the first certificate for MIL versus the ResNet-18 linear probe (R18 LP). Worlds are sorted independently by certificate time in each regime. Their lengths give the additional wait. In (a) G3, the mean counts are 43.90 and 262.70 observations. The first certificate favors the probe in 18 worlds and establishes indifference in two. In (b) G4, the means are 44.65 and 266.45. All 20 worlds yield indifference.}
+\label{fig:wait}
+\end{minipage}
+\end{figure}
+
+\subsection{Two platforms and competing claims (Proposition~10)}
+
+Assign each of 3,234 release units to its recorded platform, allowing repeated visits. Each scene requires reacquisition with the platform's sensor suite and recovery of an image and log pair. Headers are missing on 1,001 records. With seed $733100+j$, permute the five scenes. In each of the first three, select full-suite failures with probability $0.018+0.14m$, where $m$ is the missing fraction of the platform's sensor types. If none fail, choose one uniformly. In the first two scenes, immediately draw pair failures among the selected records with probability 0.40, taking the first selected record if none fail. Use the G3 mask for ranking.
+
+Start each platform at its first task in full-key order (indices 0 and 1,112). With $d=\min(1,|i-j|/250)$ for site sequence numbers $i,j$, travel costs $1+2d$ within scenes and $10+|s_i-s_j|+d$ between indexed scenes. Sequence numbers need not reflect distance. Service costs one plus capability charges $(0.8,0.7,0.5,1.4,0.3)$ for visible video, infrared video, audio, point cloud and sensor log, plus 0.65 for each original $S_3$ member. Multiply both rail costs by $\gamma\in\{0.5,1,2\}$. Share a PCG64 uniform array of shape $(32,3234)$, indexed by attempt then task, with seed $490100+j$. A failed attempt costs the full amount. Fixed routes append retries to the queue. Adaptive dispatch can retry immediately.
+
+For a live requirement at a site with missing-header indicator $z$ and $n_s$ remaining sites, the priority contribution is $0.015+0.14m+0.23z+1/n_s$. Add these terms to 13 times the expected fractional reduction in BA width and divide by travel plus service cost. Here the normalizer is the current width floored at $10^{-12}$. Include an unresolved pair when at least one member has fewer than three certified superiors. Double its weight if either member could lead. The available platform takes the eligible site with the highest ratio. Both platforms may work concurrently.
+
+Completions can be serialized by finish time and platform index. Each successful counterexample refutes the corresponding universal claim permanently within that history. Removing an outstanding action serving only refuted claims neither retracts an observation nor prevents a live requirement from using it. Work already in progress is charged. The adaptive policy stops dispatching after it has a strict leader, a strict top-three set and all scene verdicts. The fixed route ranks visits by their initial scene risk and ranking gain. Fixed-order cancellation follows the same order and skips redundant scene visits but retains every ranking candidate. Adaptive dispatch without scene pruning keeps both scene terms and visits every site to success. This comparison changes the order of visits and the termination rule.
+
+Seven schedules, three cost ratios, three failure probabilities and 20 paired worlds give 1,260 missions. Replay six tolerances per mission. BA progress uses 34 pairs. Set and leader tests use all 36. Integrate BA and scene progress as right-continuous percentages to the paired open-loop cost, extending the last state for shorter routes. Active simulations check 75,266,638 pair and 451,342 set decisions, patrols 851,748,503 and 62,887,204. These 990,353,687 checks include repeated decisions on the same history.
+
+At first issuance under the guard in S4.2, count completed work on both platforms. With $\varepsilon=0.01$, admitting exact equality changes 13 leader and five shortlist times in the patrols, with no change to the one-fifth counts. It changes the number of joint runs where uncertainty sampling issues a shortlist before Minimax from 30 to 31. Under the guard, fixed-order cancellation costs 201--1,664 units less on average than adaptive dispatch up to the first qualifying shortlist across the nine conditions. The fixed schedule costs less in 117 of 180 pairings. Conditions reuse the same 20 worlds.
+
+\section{Screening, reselection and replication}\label{sec:s5}
+
+\subsection{What the register can leave unresolved}
+
+\paragraph{Image matches.}
+Test units \#002322 and \#002353 each share an image digest with a staged training unit but lie outside $S_3$. Adding them as candidates reduces $c_1$ from 134 to 132. Proposition~S1 then requires $101,105,109,113$ anomalous confirmations for the four conflict counts, with the normal requirements unchanged. The strict minima for membership and order rise to 351 and 359. At one percentage point the corresponding anomalous bounds are $61,63,66,69$, giving a minimum of 172 for either criterion. Appending the two records to the respective lists attains these bounds. For first place the original pair still gives a floor of $39/127840$. Enlarging the candidate set cannot reduce the minimum since the new records can always be retained.
+
+\paragraph{Testing the original lists.}
+For each $i\notin S_3$ keep the original list $X$ and allow exclusions from $(S_3\setminus X)\cup\{i\}$. Count $i$ once if any boundary gap can become negative. The counts are 46 for the leader and 403 for membership. Adding \#002309 gives $-569/193120$ for ranks 1 and 6. Adding \#000004 gives $-2/76555$ for ranks 2 and 4. Both examples permit further exclusions. For an isolated exclusion use only $D=\{i\}$.
+
+\paragraph{At most one unflagged exclusion.}
+Suppose checks are restricted to $S_3$. Permit any candidate exclusions and at most one unflagged exclusion. For ranks 1 and 6, excluding \#002309 makes even the best five checks insufficient. Across the six class splits in Theorem~7, the highest floor is $-323/776740$ at three normals and two anomalies. Add \#000016, \#000034, \#000106 and \#000110 to the original winning pair. The minimum over 14 comparisons and 428 cases (no additional exclusion or one specified exclusion) is $41/97270$. Six checks therefore suffice. Conversely, excluding \#002235 alone defeats membership regardless of any confirmations within $S_3$.
+
+\paragraph{No screening assumption.}
+Set $S=T$. To bound the number that can remain unconfirmed, first retain only three of the 36 comparisons. Let $(p,b,c)$ be the vector of correct-count differences for ranks $(2,4),(3,6),(3,5)$. Within either class, if a free record equals or exceeds a confirmed one in each coordinate and exceeds it in at least one, exchange them. Any new exclusion of the smaller vector can be matched by an old exclusion of the larger one, which gives no larger gap in any of the three comparisons. Group identical vectors. Each strict exchange increases the sum of the confirmed coordinates, so it suffices to consider free sets closed downwards in this order.
+
+If 58 or more records can remain free, so can exactly 58. For each class, visit distinct triples in increasing order of coordinate sum. Try each free count from zero to its multiplicity, up to a total of 58. Before freeing a record of type $v$, every type $w\ne v$ with $w_i\le v_i$ for each coordinate must be wholly free. Drop a branch if its current free records alone allow a tie or defeat with the other class intact. Further releases of confirmed records can only enlarge the family of exclusions. For each remaining choice retain the free count and three worst class means, computed by descending deletion. After deduplication there are 1,344 such summaries for normals and 506 for anomalies. No two with counts summing to 58 have strictly positive sums in all three mean coordinates.
+
+For attainment, leave free all normals with $p<0,b\le0,c<5$ and all anomalies with $p\le0,b<0$. Among records with $p=b=0$, $c\le0$ and nonpositive difference for ranks 3 and 4, also leave free the first nine normals and first 18 anomalies in lexicographic order of full ledger keys. This leaves 29 normals and 28 anomalies free. With the other 753 confirmed, the minimum across all 36 gaps is $19/690250>0$.
+
+\subsection{Choosing three configurations before verification}
+
+We use the original $S_3$ and allow each selected configuration to trail any outsider by at most $0.01$ in BA. The intact population is admissible, so the nominal scores require rank 1 and restrict the other two places to ranks 2 through 7. This leaves 15 triples.
+
+\paragraph{Lower bound.}
+For each triple $K$ take the minimum of $F_k(72)$ over its 36 boundary rows, with $F_k$ as in Section~S3.1. This allows separate plans for the rows. Among the 14 triples other than $\{1,3,4\}$, the largest such minimum is $-11899/936230<-0.01$, for ranks 2 against 3 in $\{1,2,4\}$.
+
+For $\{1,3,4\}$ let $d_{ab,i}$ be the difference in correct seed counts between ranks $a$ and $b$. At 72 confirmations the only normal and anomalous quotas satisfying the row for 3 against 6 are $(10,62),(11,61),(12,60)$. The normal sums for 3 against 6 and 3 against 2 remain at least $267-57=210$ and $144-36=108$ after removing any positive contributions from the screen. A minimizing deletion can therefore leave all nonpositive normals in place. For each anomalous quota $a$ above, take the least $r$ with $U_0(r)+U_1(a)\ge-0.1$. This requires at least $10,11,12$ positive normals for 3 against 6, and $4,5,5$ for 3 against 2, respectively. Only \#000016, \#000119 and \#000136 contribute positively to both. The union needs at least $11,13,14$ normals, exceeding each proposed quota. Since a shorter feasible plan could be extended to 72, at least 73 confirmations are necessary.
+
+\paragraph{Attainment.}
+Choose the ten flagged normals with $d_{36,i}\ge4$, plus \#000123. Add anomaly \#002314 and the first 61 of the 102 flagged anomalies with $d_{46,i}=0$, using lexicographic order of full ledger keys. All 73 lie among the 224 units where correct counts differ. If all qualify, the smallest floor is $-11453/1155770$ for 4 against 2. The same confirmations do not suffice for the original shortlist. Excluding the 159 unanimously correct normals leaves 2 behind 4 by $5531/502000>0.01$.
+
+\paragraph{Checking the plans.}
+Compare two orders under favorable replies, increasing $|2v-75|$ for $v$ anomaly votes (decreasing entropy) and decreasing staged cosine. Break ties by full ledger key. First place takes 3 or 39 queries and membership 374 or 372. At one point the original three take 235 or 228 and the alternative 86 or 230. Counts include all earlier queries.
+
+For each of the 73 possible single matches, fix the other 72 as eligible and leave unchecked candidates open. Maximize the least of the 36 floors over 455 triples. Even the best result is $-259/25675<-0.01$. For \#002314 it is $-1949/154050$. Among the 170 possible single matches in the original plan the best result is $-5161/514550$. In contrast, 19 single matches among the first 86 by entropy permit a triple.
+
+If all seven test units with identical training files are excluded, 69 and 166 checks survive in the two plans. Even with favorable replies their best floors over all triples are $-1067/75050$ and $-821/61915$, respectively.
+
+\subsection{Choosing after mixed answers}
+
+Multiple matches can restore a guarantee. In the 170, exclude units 16, 17, 18, 20, 22, 23, 25 and 32 (numeric suffixes). Leave 35, 73, 77 and 78 unresolved and confirm the other 158. With all other candidates open the weakest of the 39 original rows gives $-2119/212686>-0.01$.
+
+\paragraph{One adverse reply.}
+Require a certificate on every path with at most one match among the replies. Unchecked candidates stay free even after a match. Only $K=\{1,3,4\}$ can qualify within 82 checks. To see this, extend shorter paths favorably and optimize 82 answers separately per row. In each class, assign contributions in descending order to confirmed, free and excluded positions. Swapping an inverted pair weakly increases every retained sum for the same choice of free positions, at fixed denominators. Thus a match gets the smallest value in its class. Maximize over class counts and match location, then take each triple's weakest row. Among the other 454 triples the best bounds are $-11249/961330$ without a match and $-5062/478155$ with one. Both fall below $-0.01$.
+
+A fixed batch $X$ of size 82 must therefore protect $K$ against all $D$ with $|D\cap X|\le1$. A smaller batch can be extended. For each row query the largest contributions per class. Replacing a smaller value by a larger one admits new masks only if they remove the smaller and retain the larger. Removing the larger instead was admissible before and gave no larger gap. Of $r_y$ queried in class $y$, let $b_y$ match. The adverse choice removes the largest $b_y$ queried values. In $A_j$ of S3.1 subtract $P(b_y)$ in the numerator and $b_y$ in the denominator. Minimize the sum of class minima over $b_y\le r_y$ with $b_0+b_1\le1$.
+
+Only $r_0=10,11,12,13$ can protect 3 against 6. The positive residuals in S5.2 let the adversary retain all nonpositive normals, so querying them cannot help either row. Applying the same test to the positive counts requires all $r_0$ for 3 against 6 and at least four for 3 against 2. Only three overlap. At 83, extend the 73 by taking 71 tied anomalies instead of 61. The minimum over 84 patterns and 36 rows is $-1579/161950$.
+
+Query \#002314 first and then 81 more from that batch. If it matches, omit \#000123. Otherwise omit the 71st tied anomaly (\#002436). The respective floors are $-1579/161950$ and $-10607/1139180$. To rule out 81 queries, answer favorably except on \#002314. With that match even the best 80 confirmations give only $-202/20145$ for 3 against 6. The same bound rules out completing the 73 and adding nine, since \#000123 contributes zero to this row and can remain free. If \#002314 is unqueried after 80 favorable replies, exclusion remains possible. Either answer to the last query is allowed. Both must certify the same $K$, so their combined sets of completions would certify it before that query, a contradiction.
+
+\begin{suppprop}[Unresolved agreements]\label{prop:mixed}
+Suppose $n>0$ normals and at least one anomaly are known to be retained. The only unresolved units are $u$ normals with identical correct counts across configurations on each unit. Let $d_{ab}$ be the sum of correct-count differences for the retained normals over $R_s$ seeds. Rank models by the average of their BA scores at the two endpoints, retaining none and all of the $u$ units. In every completion each selected model $a$ in the first $k$ places trails each outsider $b$ by at most
+\begin{equation}
+ \frac{|d_{ab}|\,u}{4R_s n(n+u)} .
+\end{equation}
+\end{suppprop}
+\begin{proof}
+Retaining $t$ unresolved units gives the gap $d_{ab}/[2R_s(n+t)]$ plus a constant anomaly term. It is monotone in $t$. The average of the endpoint gaps is nonnegative for a selected model against an outsider. The displayed bound is half the endpoint range.
+\end{proof}
+
+\paragraph{A sufficient budget for any replies.}
+Complete the checks on the 224 flagged units where correct counts differ, including all 83 above. These comprise 107 normals and 117 anomalies. Query the remaining normals in ledger order. After each reply test all 455 triples. For an upper bound it suffices to consider the current three highest endpoint averages.
+
+Ranks 1, 3 and 4 each beat ranks 9--15 throughout $S_3$ (minimum of 21 floors $67/3675$). These seven lower ranks cannot enter the first three by endpoint average. Each is covered directly if all three dominators enter. Otherwise one dominator is outside, and meeting the tolerance against it suffices. Consider the 56 ordered pairs among ranks 1--8.
+
+At $u=83$, a violation by the endpoint choice in Proposition~\ref{prop:mixed} would require opposite endpoint gaps both exceeding $0.01$ in magnitude. Orient the pair so that $d=d_{ab}>0$. With anomaly mean difference $A$ in correct counts, this requires $d/n+A>0.1$ and $d/(n+u)+A<-0.1$. Set $B=-\min A$ over admissible anomaly subsets. With $j$ eligible normals among the 107, $n\ge n_j=293+j$. Bound $d$ by $D_j$, the fixed normal sum plus the $j$ largest differences among the 107. Hence
+\[
+ \tfrac15 < \frac{u d}{n(n+u)}
+ \le \frac{u}{n_j}\min\left\{\frac{D_j}{n_j+u}, B-0.1\right\}.
+\]
+Over $56\times108$ cases the right side peaks at $23489/118340<1/5$ (ranks 4 and 6, $j=12$, $D_j=283$, $B=43/49$). Thus $224+76=300$ replies suffice. The minimum worst-case cost remains open.
+
+\paragraph{Replay.}
+Reveal only queried outcomes. The 73 and 170 are separate batches. Neither suffices in any G3 or G4 world. The 170 include 74--100 matches in G3 and 69--95 in G4. Completing all disagreements takes 224 checks from the first batch or $170+65=235$ from the second. At 235 every world has a qualifying triple. With just the 224, full search succeeds in 20 G3 and 18 G4 worlds, the original three in zero and five, ranks 1, 3 and 4 in zero and six, and the endpoint choice in 16 and 13. G4 worlds 1 and 10 need four and six further checks for any triple. Testing only the updated endpoint choice can take 17 more checks.
+
+For an equal budget, take the first 224 queries from each nine-configuration joint run at $\varepsilon=0.01$. Test all triples on the 15-configuration panel. Minimax, Expected, Excess and uncertainty sampling succeed in 35, 38, 34 and 32 of 40 worlds. Similarity and random ordering both fail throughout. These recorded paths use the smaller panel to choose queries.
+
+On the full panel the 224 units have positive vote entropy and the others have zero. Test all triples after every answer in entropy order. Moving the 73 to the front, preserving relative order within both groups, changes the G3 and G4 mean counts from 184.00 and 199.15 to 181.90 and 197.50. The change brings issuance forward in 18 worlds, leaves it unchanged in 11 and delays it in 11. Mean costs at the prices in Section~S3 change from 992.00 and 1,073.85 to 994.55 and 1,072.85.
+
+At full disclosure G1 gives ranks $(1,4,2)$ and G2 gives $(1,6,2)$. The leader survives all G3 and G4 masks. In 15 G3 and 20 G4 worlds the original three meet the tolerance. In G3 worlds 9 and 15 the first three become $(1,6,4)$ despite this. Some of the 170 are ineligible, so the two-place guarantee of S3 does not apply.
+
+\paragraph{Changing the operating point.}
+Raising the decision threshold from 0.500 to 0.501 changes 13 of 60,750 classifications. The order is unchanged. The best floor for ranks 1 and 6 with two confirmations becomes $-3/70720$. Adding \#000016 to the original pair gives a minimum of $57/70850$ across all 14 rows. This perturbation illustrates the need to recompute the plan when the threshold changes.
+
+\subsection{Replaying the calculations}
+
+\paragraph{Release records and predictions.}
+Use the \href{https://github.com/perceptie/pace-industrial-inspection-audit}{public repository}. From its root, check the inventory, rebuild Tables~S1--S14 from frozen results and replay the conveyor case.
+\par\noindent\verb|python scripts/verify_repository.py --check-sha256|\newline
+\verb|python scripts/replay_case.py|\par
+\noindent For bounds and plans see \texttt{paired\_budgets.csv}, \texttt{shortlist.json}, \texttt{case\_frontier.csv} and \texttt{case\_replan.json} under supplementary figures. The intervention check uses unit scores. Refitting needs the upstream data. The nine screens use 31,388 pairs at cosine $\ge0.97$. Repeating the search over 5,741,873 pairs needs staged images and features.
+
+\paragraph{Decisions and routes.}
+These C++20 runs replay acquisition, decisions on recorded routes and dispatch, respectively.
+\par\noindent\verb|python scripts/replay_active.py --all|\newline
+\verb|python scripts/replay_patrols.py|\newline
+\verb|python scripts/replay_dispatch.py 1.0 --all|\par
+\noindent For the other rail costs replace 1.0 by 0.5 and 2.0. Predictions and simulation seeds are fixed.
+
+\paragraph{Companion analyses.}
+In the extracted \texttt{Inspection\_sensitivity\_checks.zip} replace \texttt{ROOT} with the repository path. The guide lists dependencies and reference outputs.
+\par\noindent\verb|python -B recheck_text.py --repository ROOT|\newline
+\verb|python -B check_scope.py --repository ROOT|\newline
+\verb|python -B verify_choices.py --repository ROOT|\newline
+\verb|python -B replan.py --repository ROOT|\newline
+\verb|python -B decision_times.py --repository ROOT --routes|\newline
+\verb|python -B replay_nonlinear.py --repository ROOT --auroc --f1 all|\par
+\noindent The first three check comparisons, screens and $S=T$. The fourth tests shortlist plans, mixed replies and Proposition~\ref{prop:mixed}. The fifth recomputes first decisions and costs. The last rebuilds $F_1$ and AUROC proofs with C++20 and HiGHS. The inventory check reads stored results.
+
+Python passes the recorded values to TikZ and PGFPlots. Blender Cycles rendered the illustrative rail sections in Fig.~1. TikZ overlays the labels and PGFPlots places the unit scores from the archived predictions. The acquisition diagrams illustrate possible site histories rather than field surveys, and the photographs retain the original JPEG data and timestamps.
+
+\clearpage
+\phantomsection\label{sec:stables}
+Tables~S1--S3 cover the release and its validation. Tables~S4--S8 compare measurement and training choices. Tables~S9--S11 report selection, cost and patrol results. Tables~S12 and S13 give the full shared-population comparison and training interventions. Table~S14 compares strict and tolerance criteria for the three trial decisions. Eco.\ denotes the release claims and Ctrl.\ the controls. FT5 and LP2 omit the three matched backbones. Scores and interactions use raw units unless indicated. OPT denotes the verified optimum, IVM means incremental view maintenance, and TP, FP and FN count true positives, false positives and false negatives. In Table~S11, AUC integrates progress against cost.

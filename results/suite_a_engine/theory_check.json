@@ -1,0 +1,30 @@
+{
+  "command": [
+    "<WORKSTATION_PATH>",
+    "-u",
+    "<REPO_ROOT>/v2_artifact_ref/theory/verify_theorems_v2_sympy.py"
+  ],
+  "host": "<LINUX_WORKSTATION>",
+  "utc": "2026-12-09T15:37:08.062818+00:00",
+  "elapsed_s": 3.433806355,
+  "sympy": "1.13.1",
+  "numpy": "1.26.4",
+  "python": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+  "source_sha256": "c290699e3a11a7b5e676d61557be999b72f6d9510673cb1d1bd16fd08b3743df",
+  "v1_checks_sha256": "35b90aa2f5946f6a6544603e46d8c2c63a9fd1069aac27ef1066ff8a5ac4d2a1",
+  "assertions_enabled": true,
+  "exit": 0,
+  "results": [
+    "PASS T1 epistemic",
+    "PASS T2 delta",
+    "PASS T3 distortion",
+    "PASS T4 minimax",
+    "PASS T5 merge_missing",
+    "PASS T6 complexity",
+    "PASS T7 margin",
+    "PASS T8 indifference",
+    "PASS T9 robot"
+  ],
+  "stdout": "PASS T1 epistemic\nPASS T2 delta\nPASS T3 distortion\n  AeBAD lower endpoint: float64 -1.215e-12, exact 0; strict kappa = infinity\nPASS T4 minimax\nPASS T5 merge_missing\nPASS T6 complexity\nPASS T7 margin\nPASS T8 indifference\nPASS T9 robot\n",
+  "stderr": ""
+}

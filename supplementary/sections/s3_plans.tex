@@ -1,0 +1,107 @@
+\section{Minimum verification plans}\label{sec:s3}
+
+\subsection{What a certificate must cover (Proposition~6 and Theorem~7)}
+
+A plan must hit each minimal adverse mask because an unhit mask remains feasible. This suffices by finiteness even when more exclusions can restore a lead. For a pooled mean with positive even $m$, take $m$ candidates of contribution $1/m$ and one fixed term $-(m+1)/(2m)$. After $j$ exclusions the retained mean has sign $\operatorname{sgn}(m-1-2j)$. All $\binom{m}{m/2}$ masks of size $m/2$ are minimal failures.
+
+For $K$ explicit lists requiring one hit each, charge each newly covered list an equal share of the action cost. With $q$ lists left, some action in an optimal cover of cost $C^*$ costs at most $C^*/q$ per new hit, by averaging. Greedy pays no more. Summing in order gives $C^*\sum_{j=1}^K1/j$. This bound counts lists, not comparisons, and does not apply to greedy reduction of margin deficits.
+
+\paragraph{The two class profiles.}
+Order candidate contributions in one class as $v_1\ge\cdots\ge v_m$ with prefix sums $P$. Exchange a smaller confirmed value $v$ for a larger free one $u$. For each new mask excluding $v$, the old mask excluding $u$ in its place gives a weakly smaller retained sum. All other new masks were feasible before. Confirming the first $r$ entries therefore maximizes the worst mean at every feasible exclusion count.
+
+Let $A_j=(s-P(r+j)+P(r))/(n-j)$. When a further deletion is possible,
+\begin{equation}
+ A_{j+1}-A_j=\frac{A_j-v_{r+j+1}}{n-j-1}.
+\end{equation}
+If $A_j\ge v_{r+j+1}$, then $A_{j+1}\ge A_j\ge v_{r+j+2}$ whenever the next entry exists. This proves the binary search rule, including the case where no record in the class is fixed. The last allowed $j$ is $\min(m-r,n-1)$. Increasing $r$ only removes possible masks, so $U_y(r)=\min_j A_j$ is nondecreasing. At total $r$ the best BA guarantee is
+\begin{equation}
+ F_k(r)=\max_{\substack{r_0+r_1=r\\0\le r_y\le |S^{(y)}|}}
+ [U_0(r_0)+U_1(r_1)]/(2R_s).
+\end{equation}
+\paragraph{Linear scan for the three thresholds.}
+For an alternative to binary search, index the candidates in \emph{increasing} order $w_1\le\cdots\le w_m$. The following procedure uses integer comparisons and rational outputs. At entry, $s'$ and $n'$ are the sum and count of all fixed records. The index $j$ counts free entries retained at the low end. The last $r$ entries are mandatory.
+\begin{quote}\small
+Set $j=0$. For $r=0,\ldots,m$ do the following.\\
+\hspace*{1em}While $j<m-r$ and either $n'=0$ or $w_{j+1}n'<s'$,\\
+\hspace*{2em}increase $j$ by one and add $w_j$ to $(s',n')$ as one record.\\
+\hspace*{1em}Set $U(r)=s'/n'$.\\
+\hspace*{1em}If $j=m-r$, fill all remaining entries with $U(r)$ and stop.\\
+\hspace*{1em}Otherwise add $w_{m-r}$ to $(s',n')$ as one mandatory record.
+\end{quote}
+
+When the loop ends, each retained optional value is at most the mean and each excluded value is at least the mean. Removing any of the former and adding any of the latter cannot lower a nonempty mean. With no fixed records the least value ensures nonemptiness. Making an excluded value mandatory cannot lower the optimum. Hence previously retained low values can still be kept in some optimum, including ties. We need only add successive least values until the test fails. Once the ends meet, the full class remains a minimizer.
+
+Computing correct counts costs $O(NR_s)$. With words holding signed products of order $R_sN^2$, bucketing costs $O(N+R_s)$ and each end moves at most $m$ times. General real contributions require $O(N\log N)$ comparison sorting. Initialize the anomalous pointer once per scan, just past the last index. In increasing order of normal quotas, move it left while the preceding index satisfies the positive sum test. Carry its position forward and minimize the sum of feasible indices. Repeat on nonincreasing running deletion minima with tests $\le0$ and $<0$. This proves the bound for three thresholds, excluding tabulation of all $F_k(r)$. We checked the scan against binary search on 700 BA comparisons and enumeration on 248 small panels.
+
+\subsection{A lower bound for two comparisons with conflicting records}
+
+The common quota calculation uses the largest of the row-specific minimum anomalous quotas at each normal quota. It drops the requirement that the confirmed units be identical across rows. A second lower bound restores that requirement on selected records.
+
+\begin{suppprop}\label{prop:conflict}
+Let $c_y=n_y-|S^{(y)}|>0$. Suppose comparison $p$ has class sums $p_0<0<p_1$ and $a$ negative normal candidates. Comparison $b$ has sums $b_0>0>b_1$, with nonnegative contributions on every candidate anomaly. Among the $a$ records, suppose $u$ contribute at least $\delta>0$ each to $b$, where $b_0>u\delta$. Put
+\begin{equation}
+ H=\max\{0,\lfloor -p_0 n_1/p_1\rfloor+1-c_0-a\}.
+\end{equation}
+For a common plan that strictly protects both comparisons, let $t$ of these $u$ records be unconfirmed. Its class counts satisfy
+\begin{equation}
+ r_0\ge H+u-t,\qquad
+ r_1\ge \max\{0,\lfloor -b_1(n_0-t)/(b_0-\delta t)\rfloor+1-c_1\}.
+\end{equation}
+\end{suppprop}
+\begin{proof}
+For $p$, remove all free nonnegative normal candidates, retaining the $h$ confirmed ones and all negative normals. The remaining normal sum is at most $p_0$. Strict positivity requires $p_0/(c_0+a+h)+p_1/n_1>0$. Consequently $h\ge H$, and the $u-t$ confirmed conflicts are additional. For $b$, remove the $t$ free conflicts and all free anomalies. The remaining sums are at most $b_0-\delta t$ and $b_1$. Strict positivity of the sum of their means forces the second inequality. Both masks are feasible because each class has a fixed member. The integer rounding excludes equality.
+\end{proof}
+
+\paragraph{Application to InspecSafe-V1.}
+In $S_3$, $(c_0,c_1)=(293,134)$. For ranks 3 and 6, $(b_0,b_1)=(267,-111)$. The three conveyor records \#000016, \#000119 and \#000136 have contributions $+5$ for this comparison. Each has a negative contribution to both comparisons considered below. For $t=0,1,2,3$, the anomalous minima are $99,103,107,111$.
+
+For membership use ranks 2 and 4 with $(p_0,p_1,a)=(-162,74,10)$. This gives $H=247$ and total lower bounds $349,352,355,358$. For strict order use ranks 2 and 3 with $(-144,65,9)$. Then $H=255$ and the bounds are $357,360,363,366$. The only class split of size 357 permitted by the latter inequalities is $(258,99)$.
+
+\paragraph{Attainment and extension.}
+The released script \texttt{shortlist.py} constructs the matching lists. Work separately within each class. For order give priority to the selected membership list. In the two conflict calculations, postpone negative normals for $p$ that are outside the three conflicts. Within these groups sort by decreasing maximum contribution over initially unprotected rows, then decreasing sum over those rows, then lexicographic order of the full ledger key. The sorting rule proposes a list. The certificate comes from minimizing the retained mean in each class for every row with that \emph{same} list. These tests include rows already protected at the outset.
+
+For membership the smallest of 36 floors is $19/690250$. Holding the same list fixed and minimizing the first model's correct rate and the negative of the second's independently by class establishes only 30 strict leads (article Eq.~(7)). For order the smallest of 39 floors is $61/1398070$. The membership list leaves ten free normals with zero difference for ranks 2 and 3. Excluding any three gives $(-144/556+65/251)/10<0$. Adding conveyor units \#000112 and \#000113 and tunnel units \#000550 through \#000554 and \#000559 from those ten attains the lower bound of 357.
+
+Replace anomaly \#002347 by \#002374 in the proposed membership plan. Its 36 floors still have minimum $19/690250$. Excluding \#002347 alone now reverses ranks 2 and 3 with gap $-123/69875$. Any extension must therefore restore this unit and have at least 100 anomalies. This precludes the only possible split at 357. Taking the union with the first ordered plan gives 358 records with strictly positive floors, establishing an extension cost of nine.
+
+\paragraph{First defeat and uniqueness of the winning pair.}
+For ranks 1 and 6, the minimum gap over at most 98 deletions is $137/902550$. Only class splits $(11,88)$ and $(12,87)$ among 99 deletions permit defeat. The anomalous candidates have two contributions of $+5$, 108 zeros and seven negatives. At each split, enumerate the counts of positive, zero and negative contributions deleted, using the largest of each sign and the largest normal terms. Only $(2,86,0)$ and $(2,85,0)$, respectively, allow a negative gap. Thus every \emph{first} defeat removes at least 85 neutral anomalies. The second split removes class sums $(53,10)$ and yields $-19/224270$. For two confirmations, bar either of the two positive anomalies and optimize the remaining choice over all three class splits by exchange. The best floor is $-65/30956$. Only confirming both can suffice.
+
+The quota procedure certifies the other screens without a conflict correction. Removing the seven byte-matched test units, including five in $S_3$, gives attainable quotas $(4,2)$ for first place and $(256,111)$ for membership. The minimum floors on the remaining 803 units are $49/386340$ and $1/167750$.
+
+
+\paragraph{Agreement and tolerance.}
+Let $Z$ be the 159 unanimously correct normal candidates. Deleting just the $q$ unconfirmed elements of $Z$ preserves both sums. For membership the retained normal count must exceed $162\cdot251/74$, hence must be at least 550. For order it must exceed $144\cdot251/65$, hence must be at least 557. This proves the requirements of 150 and 157 confirmations from $Z$ for any strict plan. The exported lists include 153 and 159. In each list replace enough members of $Z$, starting with \#000489, to include all free normal candidates outside $Z$ with nonnegative contribution to the respective comparison. The modified lists still attain the original minimum margins, as checked row by row in \texttt{boundary\_checks.py}.
+
+At tolerance $\varepsilon=0.01$ each sum of means must be at least $-2R_s\varepsilon=-0.1$. The worst lead of rank 1 before any confirmation is $-2603/383520$. For the two membership witnesses, replace the strict bounds by
+\begin{equation}
+ h\ge\left\lceil\frac{162}{74/251+0.1}\right\rceil-303,\qquad
+ r_1\ge\left\lceil\frac{111}{(267-5t)/(559-t)+0.1}\right\rceil-134.
+\end{equation}
+These give $h\ge108$, $r_0\ge111-t$ and totals of at least $170,171,173,175$. Deleting only unconfirmed members of $Z$ must leave at least 411 normals, so 11 members are necessary. For both tolerance tasks use $p$ from ranks 2 and 4 and $b$ from 3 and 6. Postpone the same negative normals as for membership, then prefer non-$Z$ records within each group. Rank by maximum and total contribution as above, using only those of the 39 rows initially below $-0.01$. The first 111 normals include 11 from $Z$. Adding the first 59 anomalies gives a minimum of $-1708/171935$ over all 39 rows, proving attainment for both tasks.
+
+\paragraph{Simultaneous losses.}
+For this 170-unit list, 31 of the 36 boundary comparisons have positive floors. In each of the other five, all unconfirmed anomalies contribute zero. Let $\lambda$ be the ratio of retained normal to anomalous counts, $a$ the fixed anomalous sum and $b$ the normal sum less all positive contributions of unconfirmed normals. A tie or reversal requires $b+\lambda a\le0$. For ranks $(2,4)$ and $(3,4)$ the pairs $(b,a)$ are $(-162,74)$ and $(-18,9)$, so either event requires $\lambda\le81/37$. For $(2,6),(3,5),(3,6)$ the pairs $(123,-46),(134,-54),(267,-111)$ require $\lambda\ge89/37$. The ranges are disjoint. Excluding just the 148 unconfirmed members of $Z$ reverses the first two comparisons. Excluding just the 58 unconfirmed anomalies reverses the other three. The resulting shortlists, in original ranks, are $(1,4,3)$ and $(1,6,2)$. Two new entrants would require four nonpositive gaps. Thus at most one place changes, and the bound is sharp.
+
+\subsection{Pricing several margins (Theorem~8)}
+
+For a pooled mean, subtracting the threshold from every contribution turns the test into a sign test on the numerator. The adversary retains fixed terms, all negative terms and confirmed nonnegative terms, giving the covering inequality in the article. For BA put $v_i=d_i/R_s$. Every retained class mean is at least $\theta_y$ if and only if every feasible retained set in the class has a nonnegative sum of $v_i-\theta_y$. Write $C_y$ for fixed units and let $P$ run over ascending prefixes of $S^{(y)}$ grouped by equal $v_i$, including the empty prefix. Use the inequalities
+\begin{align}
+ \sum_{i\in C_y\cup P}(v_i-\theta_y)+
+ \sum_{i\in S^{(y)}\setminus P}(v_ix_i-z_i)&\ge0,\qquad \theta_0+\theta_1\ge2\tau_k,\\
+ l_yx_i\le z_i&\le u_yx_i,\\
+ \theta_y-u_y(1-x_i)\le z_i&\le\theta_y-l_y(1-x_i).
+\end{align}
+Each comparison $k$ has its own $\theta_y,z_i,l_y,u_y$. Only $x_i$ is shared across comparisons. Here $l_y\le\theta_y\le u_y$, with $l_y$ the worst mean before any confirmation and $u_y$ the full mean. The product bounds force $z_i=x_i\theta_y$. Each prefix with the remaining confirmed entries is a possible retained set, together with $C_y$. The prefix containing exactly the negative shifted contributions attains the worst shifted sum. This proves equivalence. The minima for the two classes can be reached simultaneously.
+
+A fixed record in each class matters even for a pooled mean. Consider a fixed normal of contribution $-1/2$ and a single candidate anomaly of contribution $1$. Requiring both classes forces the pooled mean to be $1/4$. At threshold zero the empty plan is feasible. The unconstrained sign test would allow an empty anomalous class and demand one confirmation.
+
+Base prices are 2, 4, 5, 3 and 4 for conveyor, metallurgy, oil and chemical, power and tunnel. Add two for wheeled service or one for rail, plus the identifier modulo three. On 22 and 79 rows we check every chosen unit for redundancy.
+
+For synthetic covers, independently assign each row and candidate to one of five regions. Every entry starts at one. Add an integer drawn from 1--11 plus a candidate effect from 1--9 within a region and with probability 0.055 across regions. Prices are uniform integers from 1 to 30. Round 11\% of each row sum up for its quota. For $K$ rows, $M$ candidates and replicate $j$ starting at zero, seed PCG64 with $410500+10000K+100M+j$. Take the first maximizer and test equal-cost removals in order of addition. HiGHS uses the greedy start, four threads, seed 41 and a 600~s limit (Fig.~\ref{fig:s-cost}). Times include solver initialization, loading and optimization, excluding construction of the constraints and the greedy run.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[scale=1]{figures/figS4_cost.pdf}
+\caption{Covering cost and runtime on 50 synthetic instances (Table~S10). Each row groups $n$ instances by constraints $K$ and candidates $M$. (a) Greedy and (b) the union of single-row optima use separate scales for cost relative to the optimum. (c) Mean times on a log scale. H/G divides the mean HiGHS time by the mean greedy time. All optima were proved within 600~s per instance.}
+\label{fig:s-cost}
+\end{figure}

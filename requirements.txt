@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+Pillow>=10.0
+sympy>=1.12
+rdflib>=7.0
+pyshacl>=0.25
+highspy>=1.7

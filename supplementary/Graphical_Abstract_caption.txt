@@ -1,0 +1,4 @@
+The photographs illustrate site ambiguity. Each grid covers 383 flagged test units, assuming the other 427 are eligible. Confirming the highlighted units protects the balanced accuracy (BA) winner (2 checks) or the original top three in any order (349). Allowing a shortfall of one BA percentage point requires 170 confirmations for the original trio or 73 for ranks 1, 3 and 4. Complete InspecSafe-V1 frames by Liu et al. (CC BY 4.0).
+
+https://doi.org/10.1038/s41597-026-07796-x
+https://creativecommons.org/licenses/by/4.0/

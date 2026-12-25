@@ -1,0 +1,102 @@
+[
+  {
+    "mutation": "asset",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:physical_asset/a0",
+        "shape": "urn:pace:aei:struct/Asset-provType"
+      }
+    ]
+  },
+  {
+    "mutation": "mission",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:mission/m0",
+        "shape": "urn:pace:aei:struct/Mission-provType"
+      }
+    ]
+  },
+  {
+    "mutation": "platform",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:mission/m8",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      },
+      {
+        "focus": "urn:pace:aei:mission/m10",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      },
+      {
+        "focus": "urn:pace:aei:mission/m6",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      },
+      {
+        "focus": "urn:pace:aei:mission/m4",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      },
+      {
+        "focus": "urn:pace:aei:mission/m2",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      },
+      {
+        "focus": "urn:pace:aei:mission/m0",
+        "shape": "urn:pace:aei:struct/Mission%2FwasAssociatedWith/property"
+      }
+    ]
+  },
+  {
+    "mutation": "sensor",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:claim/sensor_paired",
+        "shape": "urn:pace:aei:shape/sensor_paired-zero"
+      }
+    ]
+  },
+  {
+    "mutation": "capture",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:capture/0%2F0",
+        "shape": "urn:pace:aei:struct/Capture-provType"
+      }
+    ]
+  },
+  {
+    "mutation": "ledger",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:entry/3",
+        "shape": "urn:pace:aei:struct/Entry%2FwasDerivedFrom/property"
+      }
+    ]
+  },
+  {
+    "mutation": "evaluation",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:claim/rgb_policy",
+        "shape": "urn:pace:aei:struct/Contract%2Fused/property"
+      }
+    ]
+  },
+  {
+    "mutation": "scoring",
+    "detected": true,
+    "shape_results": [
+      {
+        "focus": "urn:pace:aei:claim/fixed_scorer",
+        "shape": "urn:pace:aei:shape/fixed_scorer-unequalInverseMass"
+      }
+    ]
+  }
+]

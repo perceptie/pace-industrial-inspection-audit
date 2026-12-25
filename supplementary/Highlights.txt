@@ -1,0 +1,5 @@
+We flag 383 of 810 test units for possible site overlap in a 15-model comparison.
+A linear scan finds the fewest exclusions that reverse a balanced accuracy lead.
+With 427 units fixed, two specific eligibility confirmations secure first place.
+With the same 427 fixed, preserving the top three takes 349 favorable checks.
+At a one-point tolerance, an alternative trio needs 73 favorable checks versus 170.

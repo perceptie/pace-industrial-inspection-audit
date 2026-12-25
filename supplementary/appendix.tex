@@ -1,0 +1,41 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{lmodern,amsmath,amssymb,amsthm,array,booktabs,longtable,graphicx,url,microtype}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Certifying model selection for industrial inspection under uncertain asset identity. Online technical appendix},pdfauthor={Zixi Wang, Weimin Wu}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newtheorem{suppprop}{Proposition}
+\renewcommand{\thesuppprop}{S\arabic{suppprop}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\paragraph}[1]{\par\vspace{1.5mm}\noindent\textbf{#1}\;}
+\setlength{\LTcapwidth}{.98\linewidth}
+\setlength{\emergencystretch}{1.7em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Certifying model selection for industrial inspection\\under uncertain asset identity}\\[3pt]
+{\large Online technical appendix}\\[3pt]
+\href{https://orcid.org/0009-0005-0050-1598}{Zixi Wang} and
+\href{https://orcid.org/0000-0002-1958-1920}{Weimin Wu}\\
+{\small The State Key Laboratory of Industrial Control Technology, Institute of Cyber-Systems and Control,\\ Zhejiang University, Hangzhou 310027, China}
+\end{center}
+{\small\noindent\textbf{Contents.}\;
+\hyperref[sec:s1]{S1. Release records and scoring} (Figs.~\ref{fig:s-scale}--\ref{fig:retrain});\;
+\hyperref[sec:s2]{S2. Shared-population extrema};\;
+\hyperref[sec:s3]{S3. Minimum verification plans} (Fig.~\ref{fig:s-cost});\;
+\hyperref[sec:s4]{S4. Sequential verification and schedules} (Fig.~\ref{fig:wait});\;
+\hyperref[sec:s5]{S5. Screening, reselection and replication};\;
+\hyperref[sec:stables]{Tables~S1--S14}.}\par\vspace{-2pt}
+
+\input{sections/s1_provenance}
+\input{sections/s2_extrema}
+\input{sections/s3_plans}
+\input{sections/s4_observation}
+\input{appendix_tables}
+\end{document}
